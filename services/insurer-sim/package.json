@@ -1,0 +1,11 @@
+{
+  "name": "@coverageos/insurer-sim",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "test": "vitest run"
+  },
+  "dependencies": { "fastify": "^5.0.0" },
+  "devDependencies": { "tsx": "^4.19.0", "typescript": "^5.6.0", "vitest": "^2.1.0", "@types/node": "^22.7.0" }
+}

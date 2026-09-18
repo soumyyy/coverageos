@@ -1,0 +1,9 @@
+{
+  "name": "coverageos",
+  "private": true,
+  "packageManager": "pnpm@12.4.2",
+  "scripts": {
+    "test": "pnpm -r --if-present test",
+    "contracts:generate": "pnpm --filter @coverageos/contracts generate"
+  }
+}
