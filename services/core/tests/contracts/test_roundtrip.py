@@ -24,3 +24,8 @@ def test_tier_a_fields_exist_on_policy_terms():
 def test_s00_4_examples_registered():
     for name in ["MaskedDocument", "PolicySchedule", "Household", "PolicyRecord", "ContinuityReport"]:
         assert name in builders.EXAMPLES
+
+def test_s00_5_examples_registered():
+    for name in ["Candidate", "Recommendation", "ComparableTerms", "ApprovalSnapshot", "FinalTerms",
+                 "TermDiff", "GateRecord", "Receipt", "AuditEvent", "Job", "VerificationTask"]:
+        assert name in builders.EXAMPLES

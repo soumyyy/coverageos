@@ -13,8 +13,16 @@ from app.contracts.memory import (
     MoveType, PolicyRecord, PolicySchedule, Preferences, Relationship, ScheduleMember, SiTranche,
 )
 from app.contracts.continuity import (
-    Action, ContinuityReport, CreditType, MemberContinuity, RiskLevel, TrancheState, WaitState, WindowStatus,
+    Action, ContinuityReport, CreditType, MemberContinuity, Reset, RiskLevel, TrancheState, Unknown, WaitState, WindowStatus,
 )
+from app.contracts.decision import (
+    Candidate, Comparison, Confidence, ConstraintEval, ConstraintResult, Dimension, DimensionDiff, ReasonItem, Recommendation,
+)
+from app.contracts.gate import (
+    ApprovalSnapshot, ComparableTerms, Direction, FinalTerms, GateRecord, GateState, MemberTerms, Receipt, Severity, TermChange, TermDiff,
+)
+from app.contracts.audit import Actor, AuditEvent, Job, JobStatus
+from app.contracts.verification import VerificationTask
 
 TS = "2026-09-17T10:00:00.000000Z"
 
@@ -209,6 +217,102 @@ def continuity_report_renew_a() -> ContinuityReport:
         risk_level=RiskLevel.low,
     )
 
+def comparable_terms_flagship_10l() -> ComparableTerms:
+    t = terms_flagship()
+    return ComparableTerms(
+        action=Action.migrate, insurer_id="test-insurer-1", product_id="test-flagship", uin="TSTHLIP00002V012526",
+        policy_type=PolicyType.floater, member_tokens=["MEMBER_01", "MEMBER_02", "MEMBER_03"],
+        sum_insured_paise=lakh(10), cumulative_bonus_paise=lakh(3), premium_paise=5_200_000, gst_included=True,
+        room_rent=t.room_rent.value, copays=[], deductible_paise=0, restoration=t.restoration.value, bonus=t.bonus.value,
+        sublimits=[],
+        members=[MemberTerms(member_token="MEMBER_01", copay_percent_effective=0, ped_waiting_remaining_months=0, specific_waiting_remaining_months=24),
+                 MemberTerms(member_token="MEMBER_02", copay_percent_effective=0, ped_waiting_remaining_months=36, specific_waiting_remaining_months=24),
+                 MemberTerms(member_token="MEMBER_03", copay_percent_effective=0, ped_waiting_remaining_months=0, specific_waiting_remaining_months=24)],
+        credits_carried=sorted([CreditType.bonus, CreditType.initial_waiting, CreditType.moratorium, CreditType.ped_waiting,
+                                CreditType.specific_waiting, CreditType.sum_insured]),
+        period_start="2026-11-01",
+    )
+
+def continuity_report_migrate_a_10l() -> ContinuityReport:
+    base = continuity_report_renew_a()
+    return base.model_copy(update=dict(
+        action=Action.migrate, target_product_id="test-flagship", target_sum_insured_paise=lakh(10),
+        resets=[Reset(credit=CreditType.moratorium, member_token=m, portion_paise=lakh(5), reason="Enhanced sum insured starts fresh", rule_id="R-SI-ENH")
+                for m in ("MEMBER_01", "MEMBER_02", "MEMBER_03")],
+        unknowns=[Unknown(code="BONUS_TRANSFER_TERMS", description="How accrued bonus transfers on migration", rule_id="R-MIG-CARRY", resolvable_by="insurer_call"),
+                  Unknown(code="ENHANCEMENT_UNDERWRITING", description="Insurer may underwrite the enhanced portion", rule_id="R-SI-ENH-UW", resolvable_by="none")],
+        risk_level=RiskLevel.medium,
+    ))
+
+def candidate_migrate_a() -> Candidate:
+    return Candidate(
+        candidate_id="cand_FIXTURE_MIG", action=Action.migrate, product_id="test-flagship", sum_insured_paise=lakh(10),
+        quote_id="q_test-flagship_10L", premium_paise=5_200_000, eligible=True,
+        constraints=[ConstraintEval(constraint_id="c_min_si", result=ConstraintResult.pass_, detail="₹10,00,000 ≥ ₹10,00,000"),
+                     ConstraintEval(constraint_id="c_no_room_cap", result=ConstraintResult.pass_, detail="Any room")],
+        diffs=[DimensionDiff(dimension=Dimension.room_rent, result=Comparison.better, material=False,
+                             current_display="Up to ₹5,000/day", candidate_display="Any room", evidence_ids=["ev_TEST_0001"])],
+        continuity=continuity_report_migrate_a_10l(),
+        fixes_material_issues=["MI-HARD-FAIL:c_min_si", "MI-ROOM-CAP"], introduces_material_issues=[], qualifies=True,
+    )
+
+def recommendation_a() -> Recommendation:
+    cand = candidate_migrate_a()
+    return Recommendation(
+        recommendation_id="rec_FIXTURE_A", policy_id="pol_FIXTURE_A", household_id="hh_FIXTURE_A", action=Action.migrate,
+        chosen_candidate_id=cand.candidate_id,
+        current_issues=[ReasonItem(code="MI-ROOM-CAP", text="Room rent capped at ₹5,000/day", evidence_ids=["ev_TEST_0001"])],
+        reasons=[ReasonItem(code="FIXES_ROOM_CAP", text="Any room eligibility", evidence_ids=["ev_TEST_0001"]),
+                 ReasonItem(code="KEEPS_MORATORIUM", text="84 months served; moratorium complete", evidence_ids=[])],
+        counter_risks=[ReasonItem(code="RESETS_ON_ENHANCED_PORTION", text="Fresh waiting periods on the additional ₹5,00,000")],
+        unknowns=cand.continuity.unknowns, confidence=Confidence.medium, candidates=[cand],
+        explanation=None, explanation_source="template", created_at=TS, inputs_hash="sha256:" + "0" * 64,
+    )
+
+def approval_a() -> ApprovalSnapshot:
+    terms = comparable_terms_flagship_10l()
+    return ApprovalSnapshot(
+        approval_id="apr_FIXTURE_A", recommendation_id="rec_FIXTURE_A", candidate_id="cand_FIXTURE_MIG", household_id="hh_FIXTURE_A",
+        terms=terms, terms_hash="sha256:" + "1" * 64, acknowledged_unknowns=["BONUS_TRANSFER_TERMS", "ENHANCEMENT_UNDERWRITING"],
+        max_payable_paise=terms.premium_paise, approved_by_member_token="MEMBER_03", approved_at=TS, expires_at="2026-09-20T10:00:00.000000Z",
+    )
+
+def final_terms_match_a() -> FinalTerms:
+    return FinalTerms(quote_ref="qr_FIXTURE_A", terms=comparable_terms_flagship_10l(), terms_hash="sha256:" + "1" * 64,
+                      pay_url="http://localhost:8200/v1/quotes/qr_FIXTURE_A/pay", fetched_at=TS)
+
+def term_diff_room_rent() -> TermDiff:
+    return TermDiff(matched=False, changes=[
+        TermChange(path="room_rent", approved="any_room", final="single_private_ac", severity=Severity.material, direction=Direction.worse,
+                   message="Room eligibility changed: Any room → Single private A/C room"),
+        TermChange(path="premium_paise", approved=5_200_000, final=4_940_000, severity=Severity.informational, direction=Direction.better,
+                   message="Premium: ₹52,000 → ₹49,400 (₹2,600 lower)"),
+    ])
+
+def receipt_mock() -> Receipt:
+    return Receipt(payment_id="pay_FIXTURE_A", pine_order_id=None, amount_paise=5_200_000, status="succeeded",
+                   p3p_receipt="mock-receipt", mode="mock", created_at=TS)
+
+def gate_record_paused_a() -> GateRecord:
+    return GateRecord(approval=approval_a(), state=GateState.paused_terms_changed, consent_id="consent_FIXTURE", mandate_id="mandate_FIXTURE",
+                      last_final_terms=final_terms_match_a(), last_diff=term_diff_room_rent(),
+                      history=[{"from": "ready", "to": "rechecking", "at": TS, "reason": "execute"},
+                               {"from": "rechecking", "to": "paused_terms_changed", "at": TS, "reason": "material change"}])
+
+def audit_event() -> AuditEvent:
+    return AuditEvent(seq=1, audit_id="aud_FIXTURE_1", household_id="hh_FIXTURE_A", at=TS, actor=Actor.system, type="privacy.masked",
+                      summary="PII masked: 6 names, 1 phone, 1 email", data={"counts": {"person_name": 6}},
+                      prev_hash="sha256:0", hash="sha256:" + "2" * 64)
+
+def job() -> Job:
+    return Job(job_id="job_FIXTURE_1", kind="upload", status=JobStatus.succeeded, result_ref="pol_FIXTURE_A")
+
+def verification_task() -> VerificationTask:
+    return VerificationTask(verification_id="ver_FIXTURE_1", household_id="hh_FIXTURE_A", unknown_code="BONUS_TRANSFER_TERMS",
+                            question="Will the accumulated bonus carry over if the policy migrates?", status="completed",
+                            answer="carried", answer_structured={"resolved": True, "answer": "carried"}, evidence_id="ev_VOICE_1",
+                            transcript_ref="data/voice/ver_FIXTURE_1.json", simulated_counterparty=True)
+
 EXAMPLES: dict[str, Callable[[], BaseModel]] = {
     "Evidence": evidence,
     "PolicyTerms": terms_legacy,
@@ -224,4 +328,10 @@ EXAMPLES.update({
     "Household": household_a,
     "PolicyRecord": policy_record_a,
     "ContinuityReport": continuity_report_renew_a,
+})
+
+EXAMPLES.update({
+    "Candidate": candidate_migrate_a, "Recommendation": recommendation_a, "ComparableTerms": comparable_terms_flagship_10l,
+    "ApprovalSnapshot": approval_a, "FinalTerms": final_terms_match_a, "TermDiff": term_diff_room_rent, "GateRecord": gate_record_paused_a,
+    "Receipt": receipt_mock, "AuditEvent": audit_event, "Job": job, "VerificationTask": verification_task,
 })
