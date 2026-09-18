@@ -1,0 +1,4089 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "Action": {
+      "enum": [
+        "renew",
+        "si_change",
+        "migrate",
+        "port"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "Actor": {
+      "enum": [
+        "user",
+        "agent",
+        "system",
+        "insurer_sim",
+        "pine",
+        "gnani"
+      ],
+      "title": "Actor",
+      "type": "string"
+    },
+    "ApprovalSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "acknowledged_unknowns": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Acknowledged Unknowns",
+          "type": "array"
+        },
+        "approval_id": {
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "approved_at": {
+          "title": "Approved At",
+          "type": "string"
+        },
+        "approved_by_member_token": {
+          "title": "Approved By Member Token",
+          "type": "string"
+        },
+        "candidate_id": {
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "expires_at": {
+          "title": "Expires At",
+          "type": "string"
+        },
+        "household_id": {
+          "title": "Household Id",
+          "type": "string"
+        },
+        "max_payable_paise": {
+          "minimum": 0,
+          "title": "Max Payable Paise",
+          "type": "integer"
+        },
+        "recommendation_id": {
+          "title": "Recommendation Id",
+          "type": "string"
+        },
+        "supersedes_approval_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes Approval Id"
+        },
+        "terms": {
+          "$ref": "#/definitions/ComparableTerms"
+        },
+        "terms_hash": {
+          "title": "Terms Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "approval_id",
+        "recommendation_id",
+        "candidate_id",
+        "household_id",
+        "terms",
+        "terms_hash",
+        "max_payable_paise",
+        "approved_by_member_token",
+        "approved_at",
+        "expires_at"
+      ],
+      "title": "ApprovalSnapshot",
+      "type": "object"
+    },
+    "AuditEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "$ref": "#/definitions/Actor"
+        },
+        "at": {
+          "title": "At",
+          "type": "string"
+        },
+        "audit_id": {
+          "title": "Audit Id",
+          "type": "string"
+        },
+        "data": {
+          "additionalProperties": true,
+          "title": "Data",
+          "type": "object"
+        },
+        "hash": {
+          "title": "Hash",
+          "type": "string"
+        },
+        "household_id": {
+          "title": "Household Id",
+          "type": "string"
+        },
+        "prev_hash": {
+          "title": "Prev Hash",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "audit_id",
+        "household_id",
+        "at",
+        "actor",
+        "type",
+        "summary",
+        "data",
+        "prev_hash",
+        "hash"
+      ],
+      "title": "AuditEvent",
+      "type": "object"
+    },
+    "BonusKind": {
+      "enum": [
+        "cumulative_bonus",
+        "loyalty_bonus",
+        "multiplier",
+        "carry_forward",
+        "none"
+      ],
+      "title": "BonusKind",
+      "type": "string"
+    },
+    "BonusRule": {
+      "additionalProperties": false,
+      "properties": {
+        "cap_percent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cap Percent"
+        },
+        "kind": {
+          "$ref": "#/definitions/BonusKind"
+        },
+        "percent_per_year": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Percent Per Year"
+        },
+        "reduction_after_claim_percent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reduction After Claim Percent"
+        },
+        "regardless_of_claims": {
+          "title": "Regardless Of Claims",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "regardless_of_claims"
+      ],
+      "title": "BonusRule",
+      "type": "object"
+    },
+    "Candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "$ref": "#/definitions/Action"
+        },
+        "candidate_id": {
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "constraints": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/ConstraintEval"
+          },
+          "title": "Constraints",
+          "type": "array"
+        },
+        "continuity": {
+          "$ref": "#/definitions/ContinuityReport"
+        },
+        "diffs": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/DimensionDiff"
+          },
+          "title": "Diffs",
+          "type": "array"
+        },
+        "eligible": {
+          "title": "Eligible",
+          "type": "boolean"
+        },
+        "fixes_material_issues": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Fixes Material Issues",
+          "type": "array"
+        },
+        "ineligible_reasons": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Ineligible Reasons",
+          "type": "array"
+        },
+        "introduces_material_issues": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Introduces Material Issues",
+          "type": "array"
+        },
+        "premium_paise": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Premium Paise"
+        },
+        "product_id": {
+          "title": "Product Id",
+          "type": "string"
+        },
+        "qualifies": {
+          "title": "Qualifies",
+          "type": "boolean"
+        },
+        "quote_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote Id"
+        },
+        "sum_insured_paise": {
+          "minimum": 0,
+          "title": "Sum Insured Paise",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "action",
+        "product_id",
+        "sum_insured_paise",
+        "eligible",
+        "continuity",
+        "qualifies"
+      ],
+      "title": "Candidate",
+      "type": "object"
+    },
+    "ClaimRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "amount_paise": {
+          "minimum": 0,
+          "title": "Amount Paise",
+          "type": "integer"
+        },
+        "date": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Date",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "member_token": {
+          "title": "Member Token",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "settled",
+            "rejected",
+            "pending"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "member_token",
+        "date",
+        "amount_paise",
+        "status"
+      ],
+      "title": "ClaimRecord",
+      "type": "object"
+    },
+    "ComparableTerms": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "$ref": "#/definitions/Action"
+        },
+        "bonus": {
+          "$ref": "#/definitions/BonusRule"
+        },
+        "copays": {
+          "items": {
+            "$ref": "#/definitions/CopayRule"
+          },
+          "title": "Copays",
+          "type": "array"
+        },
+        "credits_carried": {
+          "items": {
+            "$ref": "#/definitions/CreditType"
+          },
+          "title": "Credits Carried",
+          "type": "array"
+        },
+        "cumulative_bonus_paise": {
+          "minimum": 0,
+          "title": "Cumulative Bonus Paise",
+          "type": "integer"
+        },
+        "deductible_paise": {
+          "minimum": 0,
+          "title": "Deductible Paise",
+          "type": "integer"
+        },
+        "gst_included": {
+          "title": "Gst Included",
+          "type": "boolean"
+        },
+        "insurer_id": {
+          "title": "Insurer Id",
+          "type": "string"
+        },
+        "member_tokens": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Member Tokens",
+          "type": "array"
+        },
+        "members": {
+          "items": {
+            "$ref": "#/definitions/MemberTerms"
+          },
+          "title": "Members",
+          "type": "array"
+        },
+        "period_start": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Period Start",
+          "type": "string"
+        },
+        "policy_type": {
+          "$ref": "#/definitions/PolicyType"
+        },
+        "premium_paise": {
+          "minimum": 0,
+          "title": "Premium Paise",
+          "type": "integer"
+        },
+        "product_id": {
+          "title": "Product Id",
+          "type": "string"
+        },
+        "restoration": {
+          "$ref": "#/definitions/RestorationRule"
+        },
+        "room_rent": {
+          "$ref": "#/definitions/RoomRentRule"
+        },
+        "sublimits": {
+          "items": {
+            "$ref": "#/definitions/Sublimit"
+          },
+          "title": "Sublimits",
+          "type": "array"
+        },
+        "sum_insured_paise": {
+          "minimum": 0,
+          "title": "Sum Insured Paise",
+          "type": "integer"
+        },
+        "uin": {
+          "title": "Uin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "insurer_id",
+        "product_id",
+        "uin",
+        "policy_type",
+        "member_tokens",
+        "sum_insured_paise",
+        "cumulative_bonus_paise",
+        "premium_paise",
+        "gst_included",
+        "room_rent",
+        "copays",
+        "deductible_paise",
+        "restoration",
+        "bonus",
+        "sublimits",
+        "members",
+        "credits_carried",
+        "period_start"
+      ],
+      "title": "ComparableTerms",
+      "type": "object"
+    },
+    "Comparison": {
+      "enum": [
+        "better",
+        "worse",
+        "same",
+        "unknown"
+      ],
+      "title": "Comparison",
+      "type": "string"
+    },
+    "Confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "ConstraintEval": {
+      "additionalProperties": false,
+      "properties": {
+        "constraint_id": {
+          "title": "Constraint Id",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "result": {
+          "$ref": "#/definitions/ConstraintResult"
+        }
+      },
+      "required": [
+        "constraint_id",
+        "result",
+        "detail"
+      ],
+      "title": "ConstraintEval",
+      "type": "object"
+    },
+    "ConstraintResult": {
+      "enum": [
+        "pass",
+        "fail",
+        "unknown"
+      ],
+      "title": "ConstraintResult",
+      "type": "string"
+    },
+    "ContinuityReport": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "$ref": "#/definitions/Action"
+        },
+        "as_of": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "As Of",
+          "type": "string"
+        },
+        "credits_carried": {
+          "items": {
+            "$ref": "#/definitions/CreditType"
+          },
+          "title": "Credits Carried",
+          "type": "array"
+        },
+        "days_to_renewal": {
+          "title": "Days To Renewal",
+          "type": "integer"
+        },
+        "members": {
+          "items": {
+            "$ref": "#/definitions/MemberContinuity"
+          },
+          "title": "Members",
+          "type": "array"
+        },
+        "portability_window": {
+          "$ref": "#/definitions/WindowStatus"
+        },
+        "renewal_date": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Renewal Date",
+          "type": "string"
+        },
+        "resets": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/Reset"
+          },
+          "title": "Resets",
+          "type": "array"
+        },
+        "risk_level": {
+          "$ref": "#/definitions/RiskLevel"
+        },
+        "target_product_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Product Id"
+        },
+        "target_sum_insured_paise": {
+          "minimum": 0,
+          "title": "Target Sum Insured Paise",
+          "type": "integer"
+        },
+        "trace": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/RuleTrace"
+          },
+          "title": "Trace",
+          "type": "array"
+        },
+        "unknowns": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/Unknown"
+          },
+          "title": "Unknowns",
+          "type": "array"
+        }
+      },
+      "required": [
+        "action",
+        "target_sum_insured_paise",
+        "as_of",
+        "renewal_date",
+        "days_to_renewal",
+        "portability_window",
+        "members",
+        "credits_carried",
+        "risk_level"
+      ],
+      "title": "ContinuityReport",
+      "type": "object"
+    },
+    "CopayRule": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "mandatory": {
+          "title": "Mandatory",
+          "type": "boolean"
+        },
+        "percent": {
+          "title": "Percent",
+          "type": "number"
+        },
+        "threshold_age": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold Age"
+        },
+        "trigger": {
+          "$ref": "#/definitions/CopayTrigger"
+        }
+      },
+      "required": [
+        "percent",
+        "trigger",
+        "mandatory",
+        "description"
+      ],
+      "title": "CopayRule",
+      "type": "object"
+    },
+    "CopayTrigger": {
+      "enum": [
+        "always",
+        "entry_age_gte",
+        "age_gte",
+        "outside_network",
+        "zone_mismatch",
+        "room_category",
+        "late_intimation",
+        "optional_opted"
+      ],
+      "title": "CopayTrigger",
+      "type": "string"
+    },
+    "CorpusDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "doc_id": {
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "fetched_at": {
+          "title": "Fetched At",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/definitions/DocumentKind"
+        },
+        "pages": {
+          "title": "Pages",
+          "type": "integer"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "uin_in_pdf": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uin In Pdf"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "doc_id",
+        "kind",
+        "url",
+        "path",
+        "sha256",
+        "pages",
+        "fetched_at"
+      ],
+      "title": "CorpusDocument",
+      "type": "object"
+    },
+    "CreditType": {
+      "enum": [
+        "ped_waiting",
+        "specific_waiting",
+        "initial_waiting",
+        "moratorium",
+        "bonus",
+        "sum_insured"
+      ],
+      "title": "CreditType",
+      "type": "string"
+    },
+    "DeductibleKind": {
+      "enum": [
+        "none",
+        "aggregate",
+        "per_claim",
+        "daily"
+      ],
+      "title": "DeductibleKind",
+      "type": "string"
+    },
+    "DeductibleOption": {
+      "additionalProperties": false,
+      "properties": {
+        "amounts_paise": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Amounts Paise",
+          "type": "array"
+        },
+        "kind": {
+          "$ref": "#/definitions/DeductibleKind"
+        },
+        "mandatory": {
+          "title": "Mandatory",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "amounts_paise",
+        "mandatory"
+      ],
+      "title": "DeductibleOption",
+      "type": "object"
+    },
+    "Dimension": {
+      "enum": [
+        "premium",
+        "effective_sum_insured",
+        "room_rent",
+        "copay",
+        "deductible",
+        "ped_waiting_remaining",
+        "specific_waiting_remaining",
+        "restoration",
+        "bonus",
+        "sublimits",
+        "pre_post_hospitalisation",
+        "preferred_hospital_network",
+        "continuity_risk"
+      ],
+      "title": "Dimension",
+      "type": "string"
+    },
+    "DimensionDiff": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_display": {
+          "title": "Candidate Display",
+          "type": "string"
+        },
+        "current_display": {
+          "title": "Current Display",
+          "type": "string"
+        },
+        "delta_display": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delta Display"
+        },
+        "dimension": {
+          "$ref": "#/definitions/Dimension"
+        },
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "material": {
+          "title": "Material",
+          "type": "boolean"
+        },
+        "member_token": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Member Token"
+        },
+        "result": {
+          "$ref": "#/definitions/Comparison"
+        }
+      },
+      "required": [
+        "dimension",
+        "result",
+        "material",
+        "current_display",
+        "candidate_display"
+      ],
+      "title": "DimensionDiff",
+      "type": "object"
+    },
+    "Direction": {
+      "enum": [
+        "worse",
+        "better",
+        "neutral"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "DocumentKind": {
+      "enum": [
+        "wording",
+        "cis",
+        "prospectus",
+        "brochure"
+      ],
+      "title": "DocumentKind",
+      "type": "string"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "captured_at": {
+          "title": "Captured At",
+          "type": "string"
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Citation"
+        },
+        "clause": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clause"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "excerpt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Excerpt"
+        },
+        "excerpt_verified": {
+          "default": false,
+          "title": "Excerpt Verified",
+          "type": "boolean"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "method": {
+          "$ref": "#/definitions/ExtractionMethod"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "rule_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Id"
+        },
+        "source_type": {
+          "$ref": "#/definitions/SourceType"
+        }
+      },
+      "required": [
+        "id",
+        "source_type",
+        "method",
+        "confidence",
+        "captured_at"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "ExtractionMethod": {
+      "enum": [
+        "deterministic_parser",
+        "llm_extraction",
+        "human_entry",
+        "voice_transcript",
+        "rule_engine",
+        "ocr_llm"
+      ],
+      "title": "ExtractionMethod",
+      "type": "string"
+    },
+    "FactStatus": {
+      "enum": [
+        "known",
+        "unknown",
+        "not_applicable"
+      ],
+      "title": "FactStatus",
+      "type": "string"
+    },
+    "Fact_Annotated_str__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_pattern_____d_4_-__d_2_-__d_2________": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/definitions/FactStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "verified_by_human": {
+          "default": false,
+          "title": "Verified By Human",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Fact[Annotated[str, FieldInfo(annotation=NoneType, required=True, metadata=[_PydanticGeneralMetadata(pattern='^\\\\d{4}-\\\\d{2}-\\\\d{2}$')])]]",
+      "type": "object"
+    },
+    "Fact_BonusRule_": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/definitions/FactStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/BonusRule"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "verified_by_human": {
+          "default": false,
+          "title": "Verified By Human",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Fact[BonusRule]",
+      "type": "object"
+    },
+    "Fact_PolicyType_": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/definitions/FactStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PolicyType"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "verified_by_human": {
+          "default": false,
+          "title": "Verified By Human",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Fact[PolicyType]",
+      "type": "object"
+    },
+    "Fact_Relationship_": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/definitions/FactStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Relationship"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "verified_by_human": {
+          "default": false,
+          "title": "Verified By Human",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Fact[Relationship]",
+      "type": "object"
+    },
+    "Fact_RestorationRule_": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/definitions/FactStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RestorationRule"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "verified_by_human": {
+          "default": false,
+          "title": "Verified By Human",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Fact[RestorationRule]",
+      "type": "object"
+    },
+    "Fact_RoomRentRule_": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/definitions/FactStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RoomRentRule"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "verified_by_human": {
+          "default": false,
+          "title": "Verified By Human",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Fact[RoomRentRule]",
+      "type": "object"
+    },
+    "Fact_bool_": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/definitions/FactStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "verified_by_human": {
+          "default": false,
+          "title": "Verified By Human",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Fact[bool]",
+      "type": "object"
+    },
+    "Fact_dict_str__str__": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/definitions/FactStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "verified_by_human": {
+          "default": false,
+          "title": "Verified By Human",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Fact[dict[str, str]]",
+      "type": "object"
+    },
+    "Fact_float_": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/definitions/FactStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "verified_by_human": {
+          "default": false,
+          "title": "Verified By Human",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Fact[float]",
+      "type": "object"
+    },
+    "Fact_int_": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/definitions/FactStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "verified_by_human": {
+          "default": false,
+          "title": "Verified By Human",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Fact[int]",
+      "type": "object"
+    },
+    "Fact_list_CopayRule__": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/definitions/FactStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/CopayRule"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "verified_by_human": {
+          "default": false,
+          "title": "Verified By Human",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Fact[list[CopayRule]]",
+      "type": "object"
+    },
+    "Fact_list_DeductibleOption__": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/definitions/FactStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/DeductibleOption"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "verified_by_human": {
+          "default": false,
+          "title": "Verified By Human",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Fact[list[DeductibleOption]]",
+      "type": "object"
+    },
+    "Fact_list_PolicyType__": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/definitions/FactStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/PolicyType"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "verified_by_human": {
+          "default": false,
+          "title": "Verified By Human",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Fact[list[PolicyType]]",
+      "type": "object"
+    },
+    "Fact_list_Sublimit__": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/definitions/FactStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/Sublimit"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "verified_by_human": {
+          "default": false,
+          "title": "Verified By Human",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Fact[list[Sublimit]]",
+      "type": "object"
+    },
+    "Fact_list_str__": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/definitions/FactStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "verified_by_human": {
+          "default": false,
+          "title": "Verified By Human",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Fact[list[str]]",
+      "type": "object"
+    },
+    "Fact_str_": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/definitions/FactStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "verified_by_human": {
+          "default": false,
+          "title": "Verified By Human",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Fact[str]",
+      "type": "object"
+    },
+    "FinalTerms": {
+      "additionalProperties": false,
+      "properties": {
+        "fetched_at": {
+          "title": "Fetched At",
+          "type": "string"
+        },
+        "pay_url": {
+          "title": "Pay Url",
+          "type": "string"
+        },
+        "quote_ref": {
+          "title": "Quote Ref",
+          "type": "string"
+        },
+        "source_type": {
+          "const": "simulated_insurer",
+          "default": "simulated_insurer",
+          "title": "Source Type",
+          "type": "string"
+        },
+        "terms": {
+          "$ref": "#/definitions/ComparableTerms"
+        },
+        "terms_hash": {
+          "title": "Terms Hash",
+          "type": "string"
+        },
+        "underwriting_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Underwriting Note"
+        }
+      },
+      "required": [
+        "quote_ref",
+        "terms",
+        "terms_hash",
+        "pay_url",
+        "fetched_at"
+      ],
+      "title": "FinalTerms",
+      "type": "object"
+    },
+    "GateRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "approval": {
+          "$ref": "#/definitions/ApprovalSnapshot"
+        },
+        "consent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Consent Id"
+        },
+        "history": {
+          "default": [],
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "History",
+          "type": "array"
+        },
+        "last_diff": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/TermDiff"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "last_final_terms": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/FinalTerms"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "mandate_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mandate Id"
+        },
+        "receipt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Receipt"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "state": {
+          "$ref": "#/definitions/GateState"
+        }
+      },
+      "required": [
+        "approval",
+        "state"
+      ],
+      "title": "GateRecord",
+      "type": "object"
+    },
+    "GateState": {
+      "enum": [
+        "approved",
+        "consent_pending",
+        "mandate_pending",
+        "ready",
+        "rechecking",
+        "matched",
+        "paused_terms_changed",
+        "paying",
+        "paid",
+        "payment_failed",
+        "memory_updated",
+        "reapproval_required",
+        "cancelled",
+        "expired"
+      ],
+      "title": "GateState",
+      "type": "string"
+    },
+    "HardConstraint": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/definitions/HardConstraintKind"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "params"
+      ],
+      "title": "HardConstraint",
+      "type": "object"
+    },
+    "HardConstraintKind": {
+      "enum": [
+        "max_annual_premium",
+        "min_sum_insured",
+        "no_room_rent_cap",
+        "no_mandatory_copay_for_age_gte",
+        "preferred_hospital_cashless"
+      ],
+      "title": "HardConstraintKind",
+      "type": "string"
+    },
+    "Household": {
+      "additionalProperties": false,
+      "properties": {
+        "city": {
+          "title": "City",
+          "type": "string"
+        },
+        "constraints": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/HardConstraint"
+          },
+          "title": "Constraints",
+          "type": "array"
+        },
+        "household_id": {
+          "title": "Household Id",
+          "type": "string"
+        },
+        "members": {
+          "items": {
+            "$ref": "#/definitions/HouseholdMember"
+          },
+          "title": "Members",
+          "type": "array"
+        },
+        "persona_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Persona Id"
+        },
+        "preferences": {
+          "$ref": "#/definitions/Preferences",
+          "default": {
+            "port_min_saving_paise": 500000,
+            "port_min_saving_percent": 15.0,
+            "prefer_lower_premium": true
+          }
+        }
+      },
+      "required": [
+        "household_id",
+        "city",
+        "members"
+      ],
+      "title": "Household",
+      "type": "object"
+    },
+    "HouseholdMember": {
+      "additionalProperties": false,
+      "properties": {
+        "age": {
+          "title": "Age",
+          "type": "integer"
+        },
+        "is_insured": {
+          "title": "Is Insured",
+          "type": "boolean"
+        },
+        "is_manager": {
+          "title": "Is Manager",
+          "type": "boolean"
+        },
+        "is_policyholder": {
+          "title": "Is Policyholder",
+          "type": "boolean"
+        },
+        "member_token": {
+          "title": "Member Token",
+          "type": "string"
+        },
+        "relationship_to_manager": {
+          "$ref": "#/definitions/Relationship"
+        }
+      },
+      "required": [
+        "member_token",
+        "relationship_to_manager",
+        "age",
+        "is_policyholder",
+        "is_manager",
+        "is_insured"
+      ],
+      "title": "HouseholdMember",
+      "type": "object"
+    },
+    "InsurerSpell": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "insurer_name": {
+          "title": "Insurer Name",
+          "type": "string"
+        },
+        "move_type": {
+          "$ref": "#/definitions/MoveType"
+        },
+        "product_uin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Uin"
+        },
+        "start": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Start",
+          "type": "string"
+        }
+      },
+      "required": [
+        "insurer_name",
+        "start",
+        "move_type"
+      ],
+      "title": "InsurerSpell",
+      "type": "object"
+    },
+    "Job": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "job_id": {
+          "title": "Job Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "result_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Result Ref"
+        },
+        "status": {
+          "$ref": "#/definitions/JobStatus"
+        }
+      },
+      "required": [
+        "job_id",
+        "kind",
+        "status"
+      ],
+      "title": "Job",
+      "type": "object"
+    },
+    "JobStatus": {
+      "enum": [
+        "queued",
+        "running",
+        "succeeded",
+        "failed"
+      ],
+      "title": "JobStatus",
+      "type": "string"
+    },
+    "MaskedDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "doc_type": {
+          "enum": [
+            "policy_schedule",
+            "renewal_notice",
+            "policy_document",
+            "unknown"
+          ],
+          "title": "Doc Type",
+          "type": "string"
+        },
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "household_id": {
+          "title": "Household Id",
+          "type": "string"
+        },
+        "pages": {
+          "items": {
+            "$ref": "#/definitions/PageText"
+          },
+          "title": "Pages",
+          "type": "array"
+        },
+        "report": {
+          "$ref": "#/definitions/RedactionReport"
+        },
+        "tokens": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tokens",
+          "type": "array"
+        }
+      },
+      "required": [
+        "document_id",
+        "household_id",
+        "doc_type",
+        "pages",
+        "tokens",
+        "report"
+      ],
+      "title": "MaskedDocument",
+      "type": "object"
+    },
+    "MatchStatus": {
+      "enum": [
+        "exact",
+        "family_version_mismatch",
+        "unmatched"
+      ],
+      "title": "MatchStatus",
+      "type": "string"
+    },
+    "MemberContinuity": {
+      "additionalProperties": false,
+      "properties": {
+        "continuous_months": {
+          "title": "Continuous Months",
+          "type": "integer"
+        },
+        "member_token": {
+          "title": "Member Token",
+          "type": "string"
+        },
+        "tranches": {
+          "items": {
+            "$ref": "#/definitions/TrancheState"
+          },
+          "title": "Tranches",
+          "type": "array"
+        }
+      },
+      "required": [
+        "member_token",
+        "continuous_months",
+        "tranches"
+      ],
+      "title": "MemberContinuity",
+      "type": "object"
+    },
+    "MemberContinuityLedger": {
+      "additionalProperties": false,
+      "properties": {
+        "claims": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/ClaimRecord"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "continuous_since": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Continuous Since",
+          "type": "string"
+        },
+        "declared_conditions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Declared Conditions",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "member_token": {
+          "title": "Member Token",
+          "type": "string"
+        },
+        "spells": {
+          "items": {
+            "$ref": "#/definitions/InsurerSpell"
+          },
+          "title": "Spells",
+          "type": "array"
+        },
+        "tranches": {
+          "items": {
+            "$ref": "#/definitions/SiTranche"
+          },
+          "title": "Tranches",
+          "type": "array"
+        }
+      },
+      "required": [
+        "member_token",
+        "continuous_since",
+        "tranches",
+        "spells"
+      ],
+      "title": "MemberContinuityLedger",
+      "type": "object"
+    },
+    "MemberTerms": {
+      "additionalProperties": false,
+      "properties": {
+        "copay_percent_effective": {
+          "title": "Copay Percent Effective",
+          "type": "number"
+        },
+        "member_token": {
+          "title": "Member Token",
+          "type": "string"
+        },
+        "ped_waiting_remaining_months": {
+          "title": "Ped Waiting Remaining Months",
+          "type": "integer"
+        },
+        "specific_waiting_remaining_months": {
+          "title": "Specific Waiting Remaining Months",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "member_token",
+        "copay_percent_effective",
+        "ped_waiting_remaining_months",
+        "specific_waiting_remaining_months"
+      ],
+      "title": "MemberTerms",
+      "type": "object"
+    },
+    "MoveType": {
+      "enum": [
+        "fresh",
+        "renewal",
+        "migration",
+        "portability",
+        "si_enhancement"
+      ],
+      "title": "MoveType",
+      "type": "string"
+    },
+    "NetworkHospital": {
+      "additionalProperties": false,
+      "properties": {
+        "captured_at": {
+          "title": "Captured At",
+          "type": "string"
+        },
+        "cashless": {
+          "title": "Cashless",
+          "type": "boolean"
+        },
+        "hospital_name": {
+          "title": "Hospital Name",
+          "type": "string"
+        },
+        "insurer_id": {
+          "title": "Insurer Id",
+          "type": "string"
+        },
+        "pincode": {
+          "title": "Pincode",
+          "type": "string"
+        },
+        "source_url": {
+          "title": "Source Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "insurer_id",
+        "hospital_name",
+        "pincode",
+        "cashless",
+        "source_url",
+        "captured_at"
+      ],
+      "title": "NetworkHospital",
+      "type": "object"
+    },
+    "PageText": {
+      "additionalProperties": false,
+      "properties": {
+        "ocr": {
+          "title": "Ocr",
+          "type": "boolean"
+        },
+        "page": {
+          "title": "Page",
+          "type": "integer"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "page",
+        "text",
+        "ocr"
+      ],
+      "title": "PageText",
+      "type": "object"
+    },
+    "PiiCategory": {
+      "enum": [
+        "person_name",
+        "phone",
+        "email",
+        "policy_number",
+        "address",
+        "pan",
+        "aadhaar",
+        "bank_account",
+        "ifsc",
+        "dob",
+        "signature",
+        "other_identifier"
+      ],
+      "title": "PiiCategory",
+      "type": "string"
+    },
+    "PolicyRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "household_id": {
+          "title": "Household Id",
+          "type": "string"
+        },
+        "ledgers": {
+          "items": {
+            "$ref": "#/definitions/MemberContinuityLedger"
+          },
+          "title": "Ledgers",
+          "type": "array"
+        },
+        "match_status": {
+          "$ref": "#/definitions/MatchStatus"
+        },
+        "policy_id": {
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "product_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Id"
+        },
+        "renewal_date": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Renewal Date",
+          "type": "string"
+        },
+        "resolved_terms": {
+          "$ref": "#/definitions/PolicyTerms"
+        },
+        "schedule": {
+          "$ref": "#/definitions/PolicySchedule"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "superseded",
+            "expired"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "policy_id",
+        "household_id",
+        "version",
+        "match_status",
+        "schedule",
+        "resolved_terms",
+        "ledgers",
+        "renewal_date",
+        "status"
+      ],
+      "title": "PolicyRecord",
+      "type": "object"
+    },
+    "PolicySchedule": {
+      "additionalProperties": false,
+      "properties": {
+        "city": {
+          "$ref": "#/definitions/Fact_str_"
+        },
+        "claims": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/ClaimRecord"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "cumulative_bonus_paise": {
+          "$ref": "#/definitions/Fact_int_"
+        },
+        "deductible_paise": {
+          "$ref": "#/definitions/Fact_int_"
+        },
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "first_enrolled": {
+          "$ref": "#/definitions/Fact_Annotated_str__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_pattern_____d_4_-__d_2_-__d_2________"
+        },
+        "insurer_name": {
+          "$ref": "#/definitions/Fact_str_"
+        },
+        "members": {
+          "items": {
+            "$ref": "#/definitions/ScheduleMember"
+          },
+          "title": "Members",
+          "type": "array"
+        },
+        "needs_confirmation": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Needs Confirmation",
+          "type": "array"
+        },
+        "opted_covers": {
+          "$ref": "#/definitions/Fact_list_str__"
+        },
+        "period_end": {
+          "$ref": "#/definitions/Fact_Annotated_str__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_pattern_____d_4_-__d_2_-__d_2________"
+        },
+        "period_start": {
+          "$ref": "#/definitions/Fact_Annotated_str__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_pattern_____d_4_-__d_2_-__d_2________"
+        },
+        "policy_token": {
+          "title": "Policy Token",
+          "type": "string"
+        },
+        "policy_type": {
+          "$ref": "#/definitions/Fact_PolicyType_"
+        },
+        "premium_gst_included": {
+          "$ref": "#/definitions/Fact_bool_"
+        },
+        "premium_paise": {
+          "$ref": "#/definitions/Fact_int_"
+        },
+        "previous_policies": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/PreviousPolicy"
+          },
+          "title": "Previous Policies",
+          "type": "array"
+        },
+        "product_name": {
+          "$ref": "#/definitions/Fact_str_"
+        },
+        "sum_insured_paise": {
+          "$ref": "#/definitions/Fact_int_"
+        },
+        "uin": {
+          "$ref": "#/definitions/Fact_str_"
+        },
+        "voluntary_copay_percent": {
+          "$ref": "#/definitions/Fact_float_"
+        },
+        "zone": {
+          "$ref": "#/definitions/Fact_str_"
+        }
+      },
+      "required": [
+        "document_id",
+        "policy_token",
+        "insurer_name",
+        "product_name",
+        "uin",
+        "policy_type",
+        "sum_insured_paise",
+        "cumulative_bonus_paise",
+        "premium_paise",
+        "premium_gst_included",
+        "period_start",
+        "period_end",
+        "first_enrolled",
+        "city",
+        "zone",
+        "members",
+        "opted_covers",
+        "deductible_paise",
+        "voluntary_copay_percent"
+      ],
+      "title": "PolicySchedule",
+      "type": "object"
+    },
+    "PolicyTerms": {
+      "additionalProperties": false,
+      "properties": {
+        "bonus": {
+          "$ref": "#/definitions/Fact_BonusRule_"
+        },
+        "consumables_covered": {
+          "$ref": "#/definitions/Fact_bool_"
+        },
+        "copays": {
+          "$ref": "#/definitions/Fact_list_CopayRule__"
+        },
+        "day_care_covered": {
+          "$ref": "#/definitions/Fact_bool_"
+        },
+        "deductible_options": {
+          "$ref": "#/definitions/Fact_list_DeductibleOption__"
+        },
+        "domiciliary_covered": {
+          "$ref": "#/definitions/Fact_bool_"
+        },
+        "initial_waiting_days": {
+          "$ref": "#/definitions/Fact_int_"
+        },
+        "major_exclusions": {
+          "$ref": "#/definitions/Fact_list_str__"
+        },
+        "migration_clause": {
+          "$ref": "#/definitions/Fact_str_"
+        },
+        "network_note": {
+          "$ref": "#/definitions/Fact_str_"
+        },
+        "optional_covers": {
+          "$ref": "#/definitions/Fact_list_str__"
+        },
+        "ped_waiting_months": {
+          "$ref": "#/definitions/Fact_int_"
+        },
+        "policy_types": {
+          "$ref": "#/definitions/Fact_list_PolicyType__"
+        },
+        "portability_clause": {
+          "$ref": "#/definitions/Fact_str_"
+        },
+        "post_hospitalisation_days": {
+          "$ref": "#/definitions/Fact_int_"
+        },
+        "pre_hospitalisation_days": {
+          "$ref": "#/definitions/Fact_int_"
+        },
+        "restoration": {
+          "$ref": "#/definitions/Fact_RestorationRule_"
+        },
+        "room_rent": {
+          "$ref": "#/definitions/Fact_RoomRentRule_"
+        },
+        "specific_waiting_months": {
+          "$ref": "#/definitions/Fact_int_"
+        },
+        "sublimits": {
+          "$ref": "#/definitions/Fact_list_Sublimit__"
+        },
+        "zone_of_city": {
+          "$ref": "#/definitions/Fact_dict_str__str__"
+        }
+      },
+      "required": [
+        "policy_types",
+        "room_rent",
+        "copays",
+        "deductible_options",
+        "initial_waiting_days",
+        "ped_waiting_months",
+        "specific_waiting_months",
+        "restoration",
+        "bonus",
+        "sublimits",
+        "pre_hospitalisation_days",
+        "post_hospitalisation_days",
+        "consumables_covered",
+        "zone_of_city",
+        "day_care_covered",
+        "domiciliary_covered",
+        "major_exclusions",
+        "migration_clause",
+        "portability_clause",
+        "optional_covers",
+        "network_note"
+      ],
+      "title": "PolicyTerms",
+      "type": "object"
+    },
+    "PolicyType": {
+      "enum": [
+        "individual",
+        "floater"
+      ],
+      "title": "PolicyType",
+      "type": "string"
+    },
+    "Preferences": {
+      "additionalProperties": false,
+      "properties": {
+        "port_min_saving_paise": {
+          "default": 500000,
+          "minimum": 0,
+          "title": "Port Min Saving Paise",
+          "type": "integer"
+        },
+        "port_min_saving_percent": {
+          "default": 15.0,
+          "title": "Port Min Saving Percent",
+          "type": "number"
+        },
+        "prefer_lower_premium": {
+          "default": true,
+          "title": "Prefer Lower Premium",
+          "type": "boolean"
+        }
+      },
+      "title": "Preferences",
+      "type": "object"
+    },
+    "PreviousPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "insurer_name": {
+          "title": "Insurer Name",
+          "type": "string"
+        },
+        "move_type": {
+          "$ref": "#/definitions/MoveType"
+        },
+        "period_end": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Period End",
+          "type": "string"
+        },
+        "period_start": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Period Start",
+          "type": "string"
+        },
+        "product_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Name"
+        },
+        "sum_insured_paise": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sum Insured Paise"
+        },
+        "uin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uin"
+        }
+      },
+      "required": [
+        "insurer_name",
+        "period_start",
+        "period_end",
+        "move_type"
+      ],
+      "title": "PreviousPolicy",
+      "type": "object"
+    },
+    "ProductStatus": {
+      "enum": [
+        "on_offer",
+        "withdrawn",
+        "unknown"
+      ],
+      "title": "ProductStatus",
+      "type": "string"
+    },
+    "ProductVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "documents": {
+          "items": {
+            "$ref": "#/definitions/CorpusDocument"
+          },
+          "title": "Documents",
+          "type": "array"
+        },
+        "effective_from": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective From"
+        },
+        "insurer_id": {
+          "title": "Insurer Id",
+          "type": "string"
+        },
+        "insurer_name": {
+          "title": "Insurer Name",
+          "type": "string"
+        },
+        "product_family_id": {
+          "title": "Product Family Id",
+          "type": "string"
+        },
+        "product_id": {
+          "title": "Product Id",
+          "type": "string"
+        },
+        "product_name": {
+          "title": "Product Name",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/definitions/ProductStatus"
+        },
+        "terms": {
+          "$ref": "#/definitions/PolicyTerms"
+        },
+        "tier_a_verified": {
+          "title": "Tier A Verified",
+          "type": "boolean"
+        },
+        "uin": {
+          "title": "Uin",
+          "type": "string"
+        },
+        "verified_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified At"
+        },
+        "verified_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified By"
+        },
+        "version_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version Label"
+        }
+      },
+      "required": [
+        "product_id",
+        "product_family_id",
+        "insurer_id",
+        "insurer_name",
+        "product_name",
+        "uin",
+        "status",
+        "documents",
+        "terms",
+        "tier_a_verified"
+      ],
+      "title": "ProductVersion",
+      "type": "object"
+    },
+    "QuoteMember": {
+      "additionalProperties": false,
+      "properties": {
+        "age": {
+          "title": "Age",
+          "type": "integer"
+        },
+        "member_token": {
+          "title": "Member Token",
+          "type": "string"
+        },
+        "relationship": {
+          "title": "Relationship",
+          "type": "string"
+        }
+      },
+      "required": [
+        "member_token",
+        "relationship",
+        "age"
+      ],
+      "title": "QuoteMember",
+      "type": "object"
+    },
+    "QuoteSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "captured_at": {
+          "title": "Captured At",
+          "type": "string"
+        },
+        "captured_by": {
+          "title": "Captured By",
+          "type": "string"
+        },
+        "city": {
+          "title": "City",
+          "type": "string"
+        },
+        "deductible_paise": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deductible Paise"
+        },
+        "gst_included": {
+          "title": "Gst Included",
+          "type": "boolean"
+        },
+        "members": {
+          "items": {
+            "$ref": "#/definitions/QuoteMember"
+          },
+          "title": "Members",
+          "type": "array"
+        },
+        "opted_covers": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Opted Covers",
+          "type": "array"
+        },
+        "persona_id": {
+          "title": "Persona Id",
+          "type": "string"
+        },
+        "policy_type": {
+          "$ref": "#/definitions/PolicyType"
+        },
+        "premium_paise": {
+          "minimum": 0,
+          "title": "Premium Paise",
+          "type": "integer"
+        },
+        "product_id": {
+          "title": "Product Id",
+          "type": "string"
+        },
+        "quote_id": {
+          "title": "Quote Id",
+          "type": "string"
+        },
+        "screenshot_path": {
+          "title": "Screenshot Path",
+          "type": "string"
+        },
+        "source": {
+          "const": "official_insurer_quote",
+          "default": "official_insurer_quote",
+          "title": "Source",
+          "type": "string"
+        },
+        "source_url": {
+          "title": "Source Url",
+          "type": "string"
+        },
+        "sum_insured_paise": {
+          "minimum": 0,
+          "title": "Sum Insured Paise",
+          "type": "integer"
+        },
+        "uin": {
+          "title": "Uin",
+          "type": "string"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid Until"
+        },
+        "zone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zone"
+        }
+      },
+      "required": [
+        "quote_id",
+        "product_id",
+        "uin",
+        "persona_id",
+        "policy_type",
+        "members",
+        "city",
+        "sum_insured_paise",
+        "premium_paise",
+        "gst_included",
+        "captured_at",
+        "source_url",
+        "screenshot_path",
+        "captured_by"
+      ],
+      "title": "QuoteSnapshot",
+      "type": "object"
+    },
+    "ReasonItem": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "text"
+      ],
+      "title": "ReasonItem",
+      "type": "object"
+    },
+    "Receipt": {
+      "additionalProperties": false,
+      "properties": {
+        "amount_paise": {
+          "minimum": 0,
+          "title": "Amount Paise",
+          "type": "integer"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "sandbox",
+            "mock",
+            "fallback_checkout"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "p3p_receipt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P3P Receipt"
+        },
+        "payment_id": {
+          "title": "Payment Id",
+          "type": "string"
+        },
+        "pine_order_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pine Order Id"
+        },
+        "status": {
+          "enum": [
+            "succeeded",
+            "pending",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "payment_id",
+        "amount_paise",
+        "status",
+        "mode",
+        "created_at"
+      ],
+      "title": "Receipt",
+      "type": "object"
+    },
+    "Recommendation": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "$ref": "#/definitions/Action"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/definitions/Candidate"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "chosen_candidate_id": {
+          "title": "Chosen Candidate Id",
+          "type": "string"
+        },
+        "confidence": {
+          "$ref": "#/definitions/Confidence"
+        },
+        "counter_risks": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/ReasonItem"
+          },
+          "title": "Counter Risks",
+          "type": "array"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "current_issues": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/ReasonItem"
+          },
+          "title": "Current Issues",
+          "type": "array"
+        },
+        "decision_trace": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/RuleTrace"
+          },
+          "title": "Decision Trace",
+          "type": "array"
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Explanation"
+        },
+        "explanation_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "llm",
+                "template"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Explanation Source"
+        },
+        "household_id": {
+          "title": "Household Id",
+          "type": "string"
+        },
+        "inputs_hash": {
+          "title": "Inputs Hash",
+          "type": "string"
+        },
+        "policy_id": {
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "$ref": "#/definitions/ReasonItem"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "recommendation_id": {
+          "title": "Recommendation Id",
+          "type": "string"
+        },
+        "unknowns": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/Unknown"
+          },
+          "title": "Unknowns",
+          "type": "array"
+        }
+      },
+      "required": [
+        "recommendation_id",
+        "policy_id",
+        "household_id",
+        "action",
+        "chosen_candidate_id",
+        "reasons",
+        "confidence",
+        "candidates",
+        "created_at",
+        "inputs_hash"
+      ],
+      "title": "Recommendation",
+      "type": "object"
+    },
+    "RedactionItem": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "tokenised",
+            "redacted",
+            "generalised"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/definitions/PiiCategory"
+        },
+        "count": {
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "category",
+        "count",
+        "action"
+      ],
+      "title": "RedactionItem",
+      "type": "object"
+    },
+    "RedactionReport": {
+      "additionalProperties": false,
+      "properties": {
+        "detected": {
+          "items": {
+            "$ref": "#/definitions/RedactionItem"
+          },
+          "title": "Detected",
+          "type": "array"
+        },
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "low_confidence_spans": {
+          "title": "Low Confidence Spans",
+          "type": "integer"
+        },
+        "residual_scan_passed": {
+          "title": "Residual Scan Passed",
+          "type": "boolean"
+        },
+        "retained": {
+          "items": {
+            "$ref": "#/definitions/RetainedCategory"
+          },
+          "title": "Retained",
+          "type": "array"
+        }
+      },
+      "required": [
+        "document_id",
+        "detected",
+        "retained",
+        "residual_scan_passed",
+        "low_confidence_spans"
+      ],
+      "title": "RedactionReport",
+      "type": "object"
+    },
+    "Relationship": {
+      "enum": [
+        "self",
+        "spouse",
+        "father",
+        "mother",
+        "son",
+        "daughter",
+        "father_in_law",
+        "mother_in_law",
+        "other"
+      ],
+      "title": "Relationship",
+      "type": "string"
+    },
+    "Reset": {
+      "additionalProperties": false,
+      "properties": {
+        "credit": {
+          "$ref": "#/definitions/CreditType"
+        },
+        "member_token": {
+          "title": "Member Token",
+          "type": "string"
+        },
+        "portion_paise": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Portion Paise"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "credit",
+        "member_token",
+        "reason",
+        "rule_id"
+      ],
+      "title": "Reset",
+      "type": "object"
+    },
+    "RestorationRule": {
+      "additionalProperties": false,
+      "properties": {
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "percent_of_base_si": {
+          "title": "Percent Of Base Si",
+          "type": "number"
+        },
+        "same_illness_allowed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Same Illness Allowed"
+        },
+        "times": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Times"
+        },
+        "trigger": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RestorationTrigger"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "available",
+        "percent_of_base_si"
+      ],
+      "title": "RestorationRule",
+      "type": "object"
+    },
+    "RestorationTrigger": {
+      "enum": [
+        "partial_or_full_exhaustion",
+        "full_exhaustion",
+        "from_second_claim",
+        "first_claim"
+      ],
+      "title": "RestorationTrigger",
+      "type": "string"
+    },
+    "RetainedCategory": {
+      "enum": [
+        "age",
+        "relationship",
+        "sex",
+        "city",
+        "sum_insured",
+        "premium",
+        "policy_dates",
+        "declared_condition_category",
+        "claims_metadata",
+        "tenure"
+      ],
+      "title": "RetainedCategory",
+      "type": "string"
+    },
+    "RiskLevel": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "RiskLevel",
+      "type": "string"
+    },
+    "RoomRentBand": {
+      "additionalProperties": false,
+      "properties": {
+        "icu_percent_of_si": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Icu Percent Of Si"
+        },
+        "kind": {
+          "$ref": "#/definitions/RoomRentKind"
+        },
+        "per_day_limit_paise": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Per Day Limit Paise"
+        },
+        "percent_of_si": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Percent Of Si"
+        },
+        "si_max_paise": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Si Max Paise"
+        },
+        "si_min_paise": {
+          "minimum": 0,
+          "title": "Si Min Paise",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "si_min_paise",
+        "kind"
+      ],
+      "title": "RoomRentBand",
+      "type": "object"
+    },
+    "RoomRentKind": {
+      "enum": [
+        "no_limit",
+        "any_room",
+        "single_private_ac",
+        "twin_sharing",
+        "general_ward",
+        "per_day_amount",
+        "percent_of_si"
+      ],
+      "title": "RoomRentKind",
+      "type": "string"
+    },
+    "RoomRentRule": {
+      "additionalProperties": false,
+      "properties": {
+        "bands": {
+          "items": {
+            "$ref": "#/definitions/RoomRentBand"
+          },
+          "title": "Bands",
+          "type": "array"
+        },
+        "proportionate_deduction": {
+          "title": "Proportionate Deduction",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "bands",
+        "proportionate_deduction"
+      ],
+      "title": "RoomRentRule",
+      "type": "object"
+    },
+    "RuleTrace": {
+      "additionalProperties": false,
+      "properties": {
+        "citation": {
+          "title": "Citation",
+          "type": "string"
+        },
+        "inputs": {
+          "additionalProperties": true,
+          "title": "Inputs",
+          "type": "object"
+        },
+        "output": {
+          "additionalProperties": true,
+          "title": "Output",
+          "type": "object"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "citation",
+        "inputs",
+        "output"
+      ],
+      "title": "RuleTrace",
+      "type": "object"
+    },
+    "ScheduleMember": {
+      "additionalProperties": false,
+      "properties": {
+        "age": {
+          "$ref": "#/definitions/Fact_int_"
+        },
+        "declared_conditions": {
+          "$ref": "#/definitions/Fact_list_str__"
+        },
+        "entry_age": {
+          "$ref": "#/definitions/Fact_int_"
+        },
+        "member_since": {
+          "$ref": "#/definitions/Fact_Annotated_str__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_pattern_____d_4_-__d_2_-__d_2________"
+        },
+        "member_token": {
+          "title": "Member Token",
+          "type": "string"
+        },
+        "relationship": {
+          "$ref": "#/definitions/Fact_Relationship_"
+        },
+        "sex": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Fact_str_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "member_token",
+        "relationship",
+        "age",
+        "entry_age",
+        "member_since",
+        "declared_conditions"
+      ],
+      "title": "ScheduleMember",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "material",
+        "informational"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SiTranche": {
+      "additionalProperties": false,
+      "properties": {
+        "amount_paise": {
+          "minimum": 0,
+          "title": "Amount Paise",
+          "type": "integer"
+        },
+        "since": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Since",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/definitions/MoveType"
+        }
+      },
+      "required": [
+        "amount_paise",
+        "since",
+        "source"
+      ],
+      "title": "SiTranche",
+      "type": "object"
+    },
+    "SourceType": {
+      "enum": [
+        "user_document",
+        "official_policy_wording",
+        "official_cis",
+        "official_prospectus",
+        "official_brochure",
+        "regulatory_rule",
+        "external_quote",
+        "insurer_communication",
+        "user_input",
+        "agent_inference",
+        "simulated_insurer"
+      ],
+      "title": "SourceType",
+      "type": "string"
+    },
+    "Sublimit": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "enum": [
+            "per_eye",
+            "per_claim",
+            "per_policy_year"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/definitions/SublimitCategory"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "limit_paise": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Limit Paise"
+        },
+        "percent_of_si": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Percent Of Si"
+        },
+        "si_max_paise": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Si Max Paise"
+        },
+        "si_min_paise": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Si Min Paise"
+        }
+      },
+      "required": [
+        "category",
+        "basis",
+        "description"
+      ],
+      "title": "Sublimit",
+      "type": "object"
+    },
+    "SublimitCategory": {
+      "enum": [
+        "cataract",
+        "modern_treatment",
+        "joint_replacement",
+        "other"
+      ],
+      "title": "SublimitCategory",
+      "type": "string"
+    },
+    "TermChange": {
+      "additionalProperties": false,
+      "properties": {
+        "approved": {
+          "title": "Approved"
+        },
+        "direction": {
+          "$ref": "#/definitions/Direction"
+        },
+        "final": {
+          "title": "Final"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/definitions/Severity"
+        }
+      },
+      "required": [
+        "path",
+        "approved",
+        "final",
+        "severity",
+        "direction",
+        "message"
+      ],
+      "title": "TermChange",
+      "type": "object"
+    },
+    "TermDiff": {
+      "additionalProperties": false,
+      "properties": {
+        "changes": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/TermChange"
+          },
+          "title": "Changes",
+          "type": "array"
+        },
+        "matched": {
+          "title": "Matched",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "matched"
+      ],
+      "title": "TermDiff",
+      "type": "object"
+    },
+    "TrancheState": {
+      "additionalProperties": false,
+      "properties": {
+        "amount_paise": {
+          "minimum": 0,
+          "title": "Amount Paise",
+          "type": "integer"
+        },
+        "moratorium_complete": {
+          "title": "Moratorium Complete",
+          "type": "boolean"
+        },
+        "moratorium_months_served": {
+          "title": "Moratorium Months Served",
+          "type": "integer"
+        },
+        "ped_wait": {
+          "$ref": "#/definitions/WaitState"
+        },
+        "since": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Since",
+          "type": "string"
+        },
+        "specific_wait": {
+          "$ref": "#/definitions/WaitState"
+        }
+      },
+      "required": [
+        "amount_paise",
+        "since",
+        "moratorium_months_served",
+        "moratorium_complete",
+        "ped_wait",
+        "specific_wait"
+      ],
+      "title": "TrancheState",
+      "type": "object"
+    },
+    "Unknown": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "member_token": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Member Token"
+        },
+        "resolvable_by": {
+          "enum": [
+            "insurer_call",
+            "user_input",
+            "document",
+            "none"
+          ],
+          "title": "Resolvable By",
+          "type": "string"
+        },
+        "rule_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Id"
+        }
+      },
+      "required": [
+        "code",
+        "description",
+        "resolvable_by"
+      ],
+      "title": "Unknown",
+      "type": "object"
+    },
+    "VerificationTask": {
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Answer"
+        },
+        "answer_structured": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Answer Structured"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        },
+        "household_id": {
+          "title": "Household Id",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "simulated_counterparty": {
+          "title": "Simulated Counterparty",
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "calling",
+            "completed",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "transcript_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Transcript Ref"
+        },
+        "unknown_code": {
+          "title": "Unknown Code",
+          "type": "string"
+        },
+        "verification_id": {
+          "title": "Verification Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "verification_id",
+        "household_id",
+        "unknown_code",
+        "question",
+        "status",
+        "simulated_counterparty"
+      ],
+      "title": "VerificationTask",
+      "type": "object"
+    },
+    "WaitState": {
+      "additionalProperties": false,
+      "properties": {
+        "remaining_months": {
+          "title": "Remaining Months",
+          "type": "integer"
+        },
+        "required_months": {
+          "title": "Required Months",
+          "type": "integer"
+        },
+        "served_months": {
+          "title": "Served Months",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "required_months",
+        "served_months",
+        "remaining_months"
+      ],
+      "title": "WaitState",
+      "type": "object"
+    },
+    "WindowStatus": {
+      "enum": [
+        "not_applicable",
+        "before_window",
+        "open",
+        "late_insurer_discretion",
+        "closed"
+      ],
+      "title": "WindowStatus",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "ApprovalSnapshot": {
+      "$ref": "#/definitions/ApprovalSnapshot"
+    },
+    "AuditEvent": {
+      "$ref": "#/definitions/AuditEvent"
+    },
+    "Candidate": {
+      "$ref": "#/definitions/Candidate"
+    },
+    "ComparableTerms": {
+      "$ref": "#/definitions/ComparableTerms"
+    },
+    "ContinuityReport": {
+      "$ref": "#/definitions/ContinuityReport"
+    },
+    "Evidence": {
+      "$ref": "#/definitions/Evidence"
+    },
+    "FinalTerms": {
+      "$ref": "#/definitions/FinalTerms"
+    },
+    "GateRecord": {
+      "$ref": "#/definitions/GateRecord"
+    },
+    "Household": {
+      "$ref": "#/definitions/Household"
+    },
+    "Job": {
+      "$ref": "#/definitions/Job"
+    },
+    "MaskedDocument": {
+      "$ref": "#/definitions/MaskedDocument"
+    },
+    "NetworkHospital": {
+      "$ref": "#/definitions/NetworkHospital"
+    },
+    "PolicyRecord": {
+      "$ref": "#/definitions/PolicyRecord"
+    },
+    "PolicySchedule": {
+      "$ref": "#/definitions/PolicySchedule"
+    },
+    "PolicyTerms": {
+      "$ref": "#/definitions/PolicyTerms"
+    },
+    "ProductVersion": {
+      "$ref": "#/definitions/ProductVersion"
+    },
+    "QuoteSnapshot": {
+      "$ref": "#/definitions/QuoteSnapshot"
+    },
+    "Receipt": {
+      "$ref": "#/definitions/Receipt"
+    },
+    "Recommendation": {
+      "$ref": "#/definitions/Recommendation"
+    },
+    "RedactionReport": {
+      "$ref": "#/definitions/RedactionReport"
+    },
+    "TermDiff": {
+      "$ref": "#/definitions/TermDiff"
+    },
+    "VerificationTask": {
+      "$ref": "#/definitions/VerificationTask"
+    }
+  },
+  "title": "CoverageOSContracts",
+  "type": "object"
+}
