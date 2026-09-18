@@ -17,8 +17,8 @@ Put your name in "Claimed by" before starting, and push.
 | Section | Wave | Claimed by | Status |
 |---|---|---|---|
 | S00 Contracts and skeleton | 0 | Claude session | S00.1–S00.7 + R1 contracts done; S00.8 fixtures next |
-| S07.1 Pine sandbox spike | 0 (now) | | not started; needs Pine keys |
-| S11.1 Gnani access spike | 0 (now) | | not started; keys in `.env` |
+| S07.1 Pine sandbox spike | 0 (now) | Claude session | docs + runbook in progress; live run needs Pine keys |
+| S11.1 Gnani access spike | 0 (now) | Claude session | in progress |
 | S07 Payments (Pine), **rail slice** | 1 | | not started |
 | S10 Insurer-sim, **rail slice** | 1 | | not started |
 | S06 Approval and gate, **rail slice** | 1 | | not started |
