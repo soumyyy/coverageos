@@ -65,8 +65,8 @@ class Direction(StrEnum):
 
 class TermChange(Model):
     path: str
-    approved: Any = None
-    final: Any = None
+    approved: Any
+    final: Any
     severity: Severity
     direction: Direction
     message: str
