@@ -20,3 +20,7 @@ def test_tier_a_fields_exist_on_policy_terms():
     from app.contracts.terms import TIER_A_FIELDS, PolicyTerms
     assert len(TIER_A_FIELDS) == 14
     assert set(TIER_A_FIELDS) <= set(PolicyTerms.model_fields)
+
+def test_s00_4_examples_registered():
+    for name in ["MaskedDocument", "PolicySchedule", "Household", "PolicyRecord", "ContinuityReport"]:
+        assert name in builders.EXAMPLES
