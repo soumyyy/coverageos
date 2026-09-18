@@ -8,6 +8,7 @@ export type CandidateId = string;
 export type ExpiresAt = string;
 export type HouseholdId = string;
 export type MaxPayablePaise = number;
+export type PolicyholderConfirmationEvidenceId = string | null;
 export type RecommendationId = string;
 export type SupersedesApprovalId = string | null;
 /**
@@ -207,6 +208,10 @@ export type ProductId1 = string;
 export type Qualifies = boolean;
 export type QuoteId = string | null;
 export type SumInsuredPaise1 = number;
+export type Code1 = string;
+export type EvidenceIds2 = string[];
+export type Text = string;
+export type VerdictReasons = ReasonItem[];
 export type CapturedAt = string;
 export type Citation1 = string | null;
 export type Clause = string | null;
@@ -238,7 +243,8 @@ export type SourceType =
   | "insurer_communication"
   | "user_input"
   | "agent_inference"
-  | "simulated_insurer";
+  | "simulated_insurer"
+  | "household_communication";
 export type FetchedAt = string;
 export type PayUrl = string;
 export type QuoteRef = string;
@@ -336,7 +342,7 @@ export type DocumentId1 = string;
 export type HouseholdId3 = string;
 export type Ocr = boolean;
 export type Page1 = number;
-export type Text = string;
+export type Text1 = string;
 export type Pages = PageText[];
 export type Action1 = "tokenised" | "redacted" | "generalised";
 /**
@@ -387,13 +393,13 @@ export type SourceUrl = string;
 export type HouseholdId4 = string;
 export type AmountPaise2 = number;
 export type Date = string;
-export type EvidenceIds2 = string[];
+export type EvidenceIds3 = string[];
 export type MemberToken6 = string;
 export type Status1 = "settled" | "rejected" | "pending";
 export type Claims = ClaimRecord[];
 export type ContinuousSince = string;
 export type DeclaredConditions = string[];
-export type EvidenceIds3 = string[];
+export type EvidenceIds4 = string[];
 export type MemberToken7 = string;
 export type End = string | null;
 export type InsurerName = string;
@@ -417,20 +423,20 @@ export type MatchStatus = "exact" | "family_version_mismatch" | "unmatched";
 export type PolicyId = string;
 export type ProductId2 = string | null;
 export type RenewalDate1 = string;
-export type EvidenceIds4 = string[];
+export type EvidenceIds5 = string[];
 /**
  * This interface was referenced by `CoverageOSContracts`'s JSON-Schema
  * via the `definition` "FactStatus".
  */
 export type FactStatus = "known" | "unknown" | "not_applicable";
 export type VerifiedByHuman = boolean;
-export type EvidenceIds5 = string[];
+export type EvidenceIds6 = string[];
 export type Value = boolean | null;
 export type VerifiedByHuman1 = boolean;
-export type EvidenceIds6 = string[];
+export type EvidenceIds7 = string[];
 export type Value1 = CopayRule[] | null;
 export type VerifiedByHuman2 = boolean;
-export type EvidenceIds7 = string[];
+export type EvidenceIds8 = string[];
 export type Value2 = DeductibleOption[] | null;
 export type AmountsPaise = number[];
 /**
@@ -440,44 +446,44 @@ export type AmountsPaise = number[];
 export type DeductibleKind = "none" | "aggregate" | "per_claim" | "daily";
 export type Mandatory1 = boolean;
 export type VerifiedByHuman3 = boolean;
-export type EvidenceIds8 = string[];
+export type EvidenceIds9 = string[];
 export type Value3 = number | null;
 export type VerifiedByHuman4 = boolean;
-export type EvidenceIds9 = string[];
+export type EvidenceIds10 = string[];
 export type Value4 = string[] | null;
 export type VerifiedByHuman5 = boolean;
-export type EvidenceIds10 = string[];
+export type EvidenceIds11 = string[];
 export type Value5 = string | null;
 export type VerifiedByHuman6 = boolean;
-export type EvidenceIds11 = string[];
+export type EvidenceIds12 = string[];
 export type Value6 = PolicyType[] | null;
 export type VerifiedByHuman7 = boolean;
-export type EvidenceIds12 = string[];
-export type VerifiedByHuman8 = boolean;
 export type EvidenceIds13 = string[];
-export type VerifiedByHuman9 = boolean;
+export type VerifiedByHuman8 = boolean;
 export type EvidenceIds14 = string[];
+export type VerifiedByHuman9 = boolean;
+export type EvidenceIds15 = string[];
 export type Value7 = Sublimit[] | null;
 export type VerifiedByHuman10 = boolean;
-export type EvidenceIds15 = string[];
+export type EvidenceIds16 = string[];
 export type Value8 = {
   [k: string]: string;
 } | null;
 export type VerifiedByHuman11 = boolean;
 export type Claims1 = ClaimRecord[];
 export type DocumentId3 = string;
-export type EvidenceIds16 = string[];
+export type EvidenceIds17 = string[];
 export type Value9 = string | null;
 export type VerifiedByHuman12 = boolean;
 export type MemberToken8 = string;
-export type EvidenceIds17 = string[];
+export type EvidenceIds18 = string[];
 export type VerifiedByHuman13 = boolean;
 export type Members3 = ScheduleMember[];
 export type NeedsConfirmation = string[];
 export type PolicyToken = string;
-export type EvidenceIds18 = string[];
-export type VerifiedByHuman14 = boolean;
 export type EvidenceIds19 = string[];
+export type VerifiedByHuman14 = boolean;
+export type EvidenceIds20 = string[];
 export type InsurerName1 = string;
 export type PeriodEnd = string;
 export type PeriodStart1 = string;
@@ -485,7 +491,7 @@ export type ProductName = string | null;
 export type SumInsuredPaise2 = number | null;
 export type Uin1 = string | null;
 export type PreviousPolicies = PreviousPolicy[];
-export type EvidenceIds20 = string[];
+export type EvidenceIds21 = string[];
 export type Value10 = number | null;
 export type VerifiedByHuman15 = boolean;
 export type Status2 = "active" | "superseded" | "expired";
@@ -547,9 +553,6 @@ export type ChosenCandidateId = string;
  * via the `definition` "Confidence".
  */
 export type Confidence1 = "high" | "medium" | "low";
-export type Code1 = string;
-export type EvidenceIds21 = string[];
-export type Text1 = string;
 export type CounterRisks = ReasonItem[];
 export type CreatedAt1 = string;
 export type CurrentIssues = ReasonItem[];
@@ -562,17 +565,21 @@ export type PolicyId1 = string;
 export type Reasons = ReasonItem[];
 export type RecommendationId1 = string;
 export type Unknowns1 = Unknown[];
-export type Answer = string | null;
-export type AnswerStructured = {
-  [k: string]: unknown;
-} | null;
+export type ApprovalId1 = string | null;
+export type CalleeMemberToken = string;
+export type CandidateId2 = string | null;
+export type Channel = "gnani_outbound_call" | "gnani_browser_session" | "fake";
+export type Confidence2 = number | null;
 export type EvidenceId = string | null;
 export type HouseholdId6 = string;
-export type Question = string;
+export type Language = "hi-IN" | "en-IN";
+export type Outcome = ("confirmed" | "declined" | "unclear" | "no_answer") | null;
+export type Purpose = "household_confirmation" | "pause_notice";
+export type RecommendationId2 = string | null;
+export type Script = string;
 export type SimulatedCounterparty = boolean;
 export type Status3 = "pending" | "calling" | "completed" | "failed";
 export type TranscriptRef = string | null;
-export type UnknownCode = string;
 export type VerificationId = string;
 
 export interface CoverageOSContracts {
@@ -612,6 +619,7 @@ export interface ApprovalSnapshot {
   expires_at: ExpiresAt;
   household_id: HouseholdId;
   max_payable_paise: MaxPayablePaise;
+  policyholder_confirmation_evidence_id?: PolicyholderConfirmationEvidenceId;
   recommendation_id: RecommendationId;
   supersedes_approval_id?: SupersedesApprovalId;
   terms: ComparableTerms;
@@ -756,6 +764,7 @@ export interface Candidate {
   qualifies: Qualifies;
   quote_id?: QuoteId;
   sum_insured_paise: SumInsuredPaise1;
+  verdict_reasons?: VerdictReasons;
 }
 /**
  * This interface was referenced by `CoverageOSContracts`'s JSON-Schema
@@ -867,6 +876,15 @@ export interface DimensionDiff {
   material: Material;
   member_token?: MemberToken4;
   result: Comparison;
+}
+/**
+ * This interface was referenced by `CoverageOSContracts`'s JSON-Schema
+ * via the `definition` "ReasonItem".
+ */
+export interface ReasonItem {
+  code: Code1;
+  evidence_ids?: EvidenceIds2;
+  text: Text;
 }
 /**
  * This interface was referenced by `CoverageOSContracts`'s JSON-Schema
@@ -1023,7 +1041,7 @@ export interface MaskedDocument {
 export interface PageText {
   ocr: Ocr;
   page: Page1;
-  text: Text;
+  text: Text1;
 }
 /**
  * This interface was referenced by `CoverageOSContracts`'s JSON-Schema
@@ -1081,7 +1099,7 @@ export interface MemberContinuityLedger {
   claims?: Claims;
   continuous_since: ContinuousSince;
   declared_conditions?: DeclaredConditions;
-  evidence_ids?: EvidenceIds3;
+  evidence_ids?: EvidenceIds4;
   member_token: MemberToken7;
   spells: Spells;
   tranches: Tranches1;
@@ -1093,7 +1111,7 @@ export interface MemberContinuityLedger {
 export interface ClaimRecord {
   amount_paise: AmountPaise2;
   date: Date;
-  evidence_ids?: EvidenceIds2;
+  evidence_ids?: EvidenceIds3;
   member_token: MemberToken6;
   status: Status1;
 }
@@ -1149,7 +1167,7 @@ export interface PolicyTerms {
  * via the `definition` "Fact_BonusRule_".
  */
 export interface FactBonusRule {
-  evidence_ids?: EvidenceIds4;
+  evidence_ids?: EvidenceIds5;
   status: FactStatus;
   value?: BonusRule | null;
   verified_by_human?: VerifiedByHuman;
@@ -1159,7 +1177,7 @@ export interface FactBonusRule {
  * via the `definition` "Fact_bool_".
  */
 export interface FactBool {
-  evidence_ids?: EvidenceIds5;
+  evidence_ids?: EvidenceIds6;
   status: FactStatus;
   value?: Value;
   verified_by_human?: VerifiedByHuman1;
@@ -1169,7 +1187,7 @@ export interface FactBool {
  * via the `definition` "Fact_list_CopayRule__".
  */
 export interface FactListCopayRule {
-  evidence_ids?: EvidenceIds6;
+  evidence_ids?: EvidenceIds7;
   status: FactStatus;
   value?: Value1;
   verified_by_human?: VerifiedByHuman2;
@@ -1179,7 +1197,7 @@ export interface FactListCopayRule {
  * via the `definition` "Fact_list_DeductibleOption__".
  */
 export interface FactListDeductibleOption {
-  evidence_ids?: EvidenceIds7;
+  evidence_ids?: EvidenceIds8;
   status: FactStatus;
   value?: Value2;
   verified_by_human?: VerifiedByHuman3;
@@ -1198,7 +1216,7 @@ export interface DeductibleOption {
  * via the `definition` "Fact_int_".
  */
 export interface FactInt {
-  evidence_ids?: EvidenceIds8;
+  evidence_ids?: EvidenceIds9;
   status: FactStatus;
   value?: Value3;
   verified_by_human?: VerifiedByHuman4;
@@ -1208,7 +1226,7 @@ export interface FactInt {
  * via the `definition` "Fact_list_str__".
  */
 export interface FactListStr {
-  evidence_ids?: EvidenceIds9;
+  evidence_ids?: EvidenceIds10;
   status: FactStatus;
   value?: Value4;
   verified_by_human?: VerifiedByHuman5;
@@ -1218,7 +1236,7 @@ export interface FactListStr {
  * via the `definition` "Fact_str_".
  */
 export interface FactStr {
-  evidence_ids?: EvidenceIds10;
+  evidence_ids?: EvidenceIds11;
   status: FactStatus;
   value?: Value5;
   verified_by_human?: VerifiedByHuman6;
@@ -1228,7 +1246,7 @@ export interface FactStr {
  * via the `definition` "Fact_list_PolicyType__".
  */
 export interface FactListPolicyType {
-  evidence_ids?: EvidenceIds11;
+  evidence_ids?: EvidenceIds12;
   status: FactStatus;
   value?: Value6;
   verified_by_human?: VerifiedByHuman7;
@@ -1238,7 +1256,7 @@ export interface FactListPolicyType {
  * via the `definition` "Fact_RestorationRule_".
  */
 export interface FactRestorationRule {
-  evidence_ids?: EvidenceIds12;
+  evidence_ids?: EvidenceIds13;
   status: FactStatus;
   value?: RestorationRule | null;
   verified_by_human?: VerifiedByHuman8;
@@ -1248,7 +1266,7 @@ export interface FactRestorationRule {
  * via the `definition` "Fact_RoomRentRule_".
  */
 export interface FactRoomRentRule {
-  evidence_ids?: EvidenceIds13;
+  evidence_ids?: EvidenceIds14;
   status: FactStatus;
   value?: RoomRentRule | null;
   verified_by_human?: VerifiedByHuman9;
@@ -1258,7 +1276,7 @@ export interface FactRoomRentRule {
  * via the `definition` "Fact_list_Sublimit__".
  */
 export interface FactListSublimit {
-  evidence_ids?: EvidenceIds14;
+  evidence_ids?: EvidenceIds15;
   status: FactStatus;
   value?: Value7;
   verified_by_human?: VerifiedByHuman10;
@@ -1268,7 +1286,7 @@ export interface FactListSublimit {
  * via the `definition` "Fact_dict_str__str__".
  */
 export interface FactDictStrStr {
-  evidence_ids?: EvidenceIds15;
+  evidence_ids?: EvidenceIds16;
   status: FactStatus;
   value?: Value8;
   verified_by_human?: VerifiedByHuman11;
@@ -1306,7 +1324,7 @@ export interface PolicySchedule {
  * via the `definition` "Fact_Annotated_str__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_pattern_____d_4_-__d_2_-__d_2________".
  */
 export interface FactAnnotatedStrFieldInfoAnnotationNoneTypeRequiredTrueMetadata_PydanticGeneralMetadataPatternD4D2D2$ {
-  evidence_ids?: EvidenceIds16;
+  evidence_ids?: EvidenceIds17;
   status: FactStatus;
   value?: Value9;
   verified_by_human?: VerifiedByHuman12;
@@ -1329,7 +1347,7 @@ export interface ScheduleMember {
  * via the `definition` "Fact_Relationship_".
  */
 export interface FactRelationship {
-  evidence_ids?: EvidenceIds17;
+  evidence_ids?: EvidenceIds18;
   status: FactStatus;
   value?: Relationship | null;
   verified_by_human?: VerifiedByHuman13;
@@ -1339,7 +1357,7 @@ export interface FactRelationship {
  * via the `definition` "Fact_PolicyType_".
  */
 export interface FactPolicyType {
-  evidence_ids?: EvidenceIds18;
+  evidence_ids?: EvidenceIds19;
   status: FactStatus;
   value?: PolicyType | null;
   verified_by_human?: VerifiedByHuman14;
@@ -1349,7 +1367,7 @@ export interface FactPolicyType {
  * via the `definition` "PreviousPolicy".
  */
 export interface PreviousPolicy {
-  evidence_ids?: EvidenceIds19;
+  evidence_ids?: EvidenceIds20;
   insurer_name: InsurerName1;
   move_type: MoveType;
   period_end: PeriodEnd;
@@ -1363,7 +1381,7 @@ export interface PreviousPolicy {
  * via the `definition` "Fact_float_".
  */
 export interface FactFloat {
-  evidence_ids?: EvidenceIds20;
+  evidence_ids?: EvidenceIds21;
   status: FactStatus;
   value?: Value10;
   verified_by_human?: VerifiedByHuman15;
@@ -1459,28 +1477,27 @@ export interface Recommendation {
   unknowns?: Unknowns1;
 }
 /**
- * This interface was referenced by `CoverageOSContracts`'s JSON-Schema
- * via the `definition` "ReasonItem".
- */
-export interface ReasonItem {
-  code: Code1;
-  evidence_ids?: EvidenceIds21;
-  text: Text1;
-}
-/**
+ * A household voice confirmation (S11 after R1), not an insurer call.
+ *
  * This interface was referenced by `CoverageOSContracts`'s JSON-Schema
  * via the `definition` "VerificationTask".
  */
 export interface VerificationTask {
-  answer?: Answer;
-  answer_structured?: AnswerStructured;
+  approval_id?: ApprovalId1;
+  callee_member_token: CalleeMemberToken;
+  candidate_id?: CandidateId2;
+  channel: Channel;
+  confidence?: Confidence2;
   evidence_id?: EvidenceId;
   household_id: HouseholdId6;
-  question: Question;
+  language: Language;
+  outcome?: Outcome;
+  purpose: Purpose;
+  recommendation_id?: RecommendationId2;
+  script: Script;
   simulated_counterparty: SimulatedCounterparty;
   status: Status3;
   transcript_ref?: TranscriptRef;
-  unknown_code: UnknownCode;
   verification_id: VerificationId;
 }
 /**

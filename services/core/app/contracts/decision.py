@@ -45,6 +45,11 @@ class ConstraintEval(Model):
     detail: str
     evidence_ids: list[str] = []
 
+class ReasonItem(Model):
+    code: str
+    text: str
+    evidence_ids: list[str] = []
+
 class Candidate(Model):
     candidate_id: str
     action: Action
@@ -60,16 +65,12 @@ class Candidate(Model):
     fixes_material_issues: list[str] = []
     introduces_material_issues: list[str] = []
     qualifies: bool
+    verdict_reasons: list[ReasonItem] = []
 
 class Confidence(StrEnum):
     high = "high"
     medium = "medium"
     low = "low"
-
-class ReasonItem(Model):
-    code: str
-    text: str
-    evidence_ids: list[str] = []
 
 class Recommendation(Model):
     recommendation_id: str

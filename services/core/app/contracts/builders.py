@@ -254,6 +254,7 @@ def candidate_migrate_a() -> Candidate:
                              current_display="Up to ₹5,000/day", candidate_display="Any room", evidence_ids=["ev_TEST_0001"])],
         continuity=continuity_report_migrate_a_10l(),
         fixes_material_issues=["MI-HARD-FAIL:c_min_si", "MI-ROOM-CAP"], introduces_material_issues=[], qualifies=True,
+        verdict_reasons=[ReasonItem(code="FIXES_ROOM_CAP", text="Any room instead of up to ₹5,000/day", evidence_ids=["ev_TEST_0001"])],
     )
 
 def recommendation_a() -> Recommendation:
@@ -275,6 +276,7 @@ def approval_a() -> ApprovalSnapshot:
         approval_id="apr_FIXTURE_A", recommendation_id="rec_FIXTURE_A", candidate_id="cand_FIXTURE_MIG", household_id="hh_FIXTURE_A",
         terms=terms, terms_hash="sha256:" + "1" * 64, acknowledged_unknowns=["BONUS_TRANSFER_TERMS", "ENHANCEMENT_UNDERWRITING"],
         max_payable_paise=terms.premium_paise, approved_by_member_token="MEMBER_03", approved_at=TS, expires_at="2026-09-20T10:00:00.000000Z",
+        policyholder_confirmation_evidence_id="ev_VOICE_1",
     )
 
 def final_terms_match_a() -> FinalTerms:
@@ -308,9 +310,11 @@ def job() -> Job:
     return Job(job_id="job_FIXTURE_1", kind="upload", status=JobStatus.succeeded, result_ref="pol_FIXTURE_A")
 
 def verification_task() -> VerificationTask:
-    return VerificationTask(verification_id="ver_FIXTURE_1", household_id="hh_FIXTURE_A", unknown_code="BONUS_TRANSFER_TERMS",
-                            question="Will the accumulated bonus carry over if the policy migrates?", status="completed",
-                            answer="carried", answer_structured={"resolved": True, "answer": "carried"}, evidence_id="ev_VOICE_1",
+    return VerificationTask(verification_id="ver_FIXTURE_1", household_id="hh_FIXTURE_A", purpose="household_confirmation",
+                            callee_member_token="MEMBER_01", recommendation_id="rec_FIXTURE_A", candidate_id="cand_FIXTURE_MIG",
+                            language="hi-IN", channel="fake",
+                            script="Namaste. Aapki beti ne Super Star policy chuni hai, das lakh ka cover. Kya aap is badlaav ke liye haan kehte hain?",
+                            status="completed", outcome="confirmed", confidence=0.9, evidence_id="ev_VOICE_1",
                             transcript_ref="data/voice/ver_FIXTURE_1.json", simulated_counterparty=True)
 
 EXAMPLES: dict[str, Callable[[], BaseModel]] = {

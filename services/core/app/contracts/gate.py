@@ -44,6 +44,7 @@ class ApprovalSnapshot(Model):
     approved_at: str
     expires_at: str
     supersedes_approval_id: str | None = None
+    policyholder_confirmation_evidence_id: str | None = None
 
 class FinalTerms(Model):
     quote_ref: str

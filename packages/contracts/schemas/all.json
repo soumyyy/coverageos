@@ -63,6 +63,18 @@
           "title": "Max Payable Paise",
           "type": "integer"
         },
+        "policyholder_confirmation_evidence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Policyholder Confirmation Evidence Id"
+        },
         "recommendation_id": {
           "title": "Recommendation Id",
           "type": "string"
@@ -320,6 +332,14 @@
           "minimum": 0,
           "title": "Sum Insured Paise",
           "type": "integer"
+        },
+        "verdict_reasons": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/ReasonItem"
+          },
+          "title": "Verdict Reasons",
+          "type": "array"
         }
       },
       "required": [
@@ -3642,7 +3662,8 @@
         "insurer_communication",
         "user_input",
         "agent_inference",
-        "simulated_insurer"
+        "simulated_insurer",
+        "household_communication"
       ],
       "title": "SourceType",
       "type": "string"
@@ -3888,8 +3909,9 @@
     },
     "VerificationTask": {
       "additionalProperties": false,
+      "description": "A household voice confirmation (S11 after R1), not an insurer call.",
       "properties": {
-        "answer": {
+        "approval_id": {
           "anyOf": [
             {
               "type": "string"
@@ -3899,20 +3921,46 @@
             }
           ],
           "default": null,
-          "title": "Answer"
+          "title": "Approval Id"
         },
-        "answer_structured": {
+        "callee_member_token": {
+          "title": "Callee Member Token",
+          "type": "string"
+        },
+        "candidate_id": {
           "anyOf": [
             {
-              "additionalProperties": true,
-              "type": "object"
+              "type": "string"
             },
             {
               "type": "null"
             }
           ],
           "default": null,
-          "title": "Answer Structured"
+          "title": "Candidate Id"
+        },
+        "channel": {
+          "enum": [
+            "gnani_outbound_call",
+            "gnani_browser_session",
+            "fake"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
         },
         "evidence_id": {
           "anyOf": [
@@ -3930,8 +3978,54 @@
           "title": "Household Id",
           "type": "string"
         },
-        "question": {
-          "title": "Question",
+        "language": {
+          "enum": [
+            "hi-IN",
+            "en-IN"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "enum": [
+                "confirmed",
+                "declined",
+                "unclear",
+                "no_answer"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Outcome"
+        },
+        "purpose": {
+          "enum": [
+            "household_confirmation",
+            "pause_notice"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "recommendation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recommendation Id"
+        },
+        "script": {
+          "title": "Script",
           "type": "string"
         },
         "simulated_counterparty": {
@@ -3960,10 +4054,6 @@
           "default": null,
           "title": "Transcript Ref"
         },
-        "unknown_code": {
-          "title": "Unknown Code",
-          "type": "string"
-        },
         "verification_id": {
           "title": "Verification Id",
           "type": "string"
@@ -3972,8 +4062,11 @@
       "required": [
         "verification_id",
         "household_id",
-        "unknown_code",
-        "question",
+        "purpose",
+        "callee_member_token",
+        "language",
+        "channel",
+        "script",
         "status",
         "simulated_counterparty"
       ],

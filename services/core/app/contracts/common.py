@@ -25,6 +25,7 @@ class SourceType(StrEnum):
     user_input = "user_input"
     agent_inference = "agent_inference"
     simulated_insurer = "simulated_insurer"
+    household_communication = "household_communication"
 
 class ExtractionMethod(StrEnum):
     deterministic_parser = "deterministic_parser"
