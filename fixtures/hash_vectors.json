@@ -1,0 +1,139 @@
+[
+  {
+    "name": "key_order",
+    "input": {
+      "b": 2,
+      "a": 1
+    },
+    "canonical": "{\"a\":1,\"b\":2}",
+    "hash": "sha256:43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777"
+  },
+  {
+    "name": "nested_nulls",
+    "input": {
+      "x": null,
+      "y": {
+        "b": [
+          1,
+          null,
+          {
+            "k": null,
+            "j": true
+          }
+        ],
+        "a": "s"
+      }
+    },
+    "canonical": "{\"y\":{\"a\":\"s\",\"b\":[1,null,{\"j\":true}]}}",
+    "hash": "sha256:ab808ef04cb0d1c6876ac15a0d51f64dec8bdcc6da6ab2526497f3cba2362d02"
+  },
+  {
+    "name": "floats",
+    "input": {
+      "pct": 20.0,
+      "half": 12.5,
+      "q": 0.1
+    },
+    "canonical": "{\"half\":12.5,\"pct\":20,\"q\":0.1}",
+    "hash": "sha256:716f7e349c38345447847b71826386a6ff722591c45f78ac75e7b3cf599431ee"
+  },
+  {
+    "name": "unicode_and_escapes",
+    "input": {
+      "s": "₹5,00,000 \"quoted\"\nline\ttab"
+    },
+    "canonical": "{\"s\":\"₹5,00,000 \\\"quoted\\\"\\nline\\ttab\"}",
+    "hash": "sha256:39251b64eb7bcb294460020d72c0a7913095474387c75fdc100cafdc4aaf5825"
+  },
+  {
+    "name": "list_order_kept",
+    "input": {
+      "l": [
+        "MEMBER_02",
+        "MEMBER_01"
+      ]
+    },
+    "canonical": "{\"l\":[\"MEMBER_02\",\"MEMBER_01\"]}",
+    "hash": "sha256:3665275b772642496c093a0c8988b9ff201ce689fcece8ed99c77b46849d5bdf"
+  },
+  {
+    "name": "comparable_terms",
+    "input": {
+      "action": "migrate",
+      "insurer_id": "test-insurer-1",
+      "product_id": "test-flagship",
+      "uin": "TSTHLIP00002V012526",
+      "policy_type": "floater",
+      "member_tokens": [
+        "MEMBER_01",
+        "MEMBER_02",
+        "MEMBER_03"
+      ],
+      "sum_insured_paise": 100000000,
+      "cumulative_bonus_paise": 30000000,
+      "premium_paise": 5200000,
+      "gst_included": true,
+      "room_rent": {
+        "bands": [
+          {
+            "si_min_paise": 0,
+            "si_max_paise": null,
+            "kind": "any_room",
+            "per_day_limit_paise": null,
+            "percent_of_si": null,
+            "icu_percent_of_si": null
+          }
+        ],
+        "proportionate_deduction": false
+      },
+      "copays": [],
+      "deductible_paise": 0,
+      "restoration": {
+        "available": true,
+        "times": null,
+        "percent_of_base_si": 100.0,
+        "trigger": "partial_or_full_exhaustion",
+        "same_illness_allowed": true
+      },
+      "bonus": {
+        "kind": "cumulative_bonus",
+        "percent_per_year": 50.0,
+        "cap_percent": 100.0,
+        "regardless_of_claims": false,
+        "reduction_after_claim_percent": null
+      },
+      "sublimits": [],
+      "members": [
+        {
+          "member_token": "MEMBER_01",
+          "copay_percent_effective": 0.0,
+          "ped_waiting_remaining_months": 0,
+          "specific_waiting_remaining_months": 24
+        },
+        {
+          "member_token": "MEMBER_02",
+          "copay_percent_effective": 0.0,
+          "ped_waiting_remaining_months": 36,
+          "specific_waiting_remaining_months": 24
+        },
+        {
+          "member_token": "MEMBER_03",
+          "copay_percent_effective": 0.0,
+          "ped_waiting_remaining_months": 0,
+          "specific_waiting_remaining_months": 24
+        }
+      ],
+      "credits_carried": [
+        "bonus",
+        "initial_waiting",
+        "moratorium",
+        "ped_waiting",
+        "specific_waiting",
+        "sum_insured"
+      ],
+      "period_start": "2026-11-01"
+    },
+    "canonical": "{\"action\":\"migrate\",\"bonus\":{\"cap_percent\":100,\"kind\":\"cumulative_bonus\",\"percent_per_year\":50,\"regardless_of_claims\":false},\"copays\":[],\"credits_carried\":[\"bonus\",\"initial_waiting\",\"moratorium\",\"ped_waiting\",\"specific_waiting\",\"sum_insured\"],\"cumulative_bonus_paise\":30000000,\"deductible_paise\":0,\"gst_included\":true,\"insurer_id\":\"test-insurer-1\",\"member_tokens\":[\"MEMBER_01\",\"MEMBER_02\",\"MEMBER_03\"],\"members\":[{\"copay_percent_effective\":0,\"member_token\":\"MEMBER_01\",\"ped_waiting_remaining_months\":0,\"specific_waiting_remaining_months\":24},{\"copay_percent_effective\":0,\"member_token\":\"MEMBER_02\",\"ped_waiting_remaining_months\":36,\"specific_waiting_remaining_months\":24},{\"copay_percent_effective\":0,\"member_token\":\"MEMBER_03\",\"ped_waiting_remaining_months\":0,\"specific_waiting_remaining_months\":24}],\"period_start\":\"2026-11-01\",\"policy_type\":\"floater\",\"premium_paise\":5200000,\"product_id\":\"test-flagship\",\"restoration\":{\"available\":true,\"percent_of_base_si\":100,\"same_illness_allowed\":true,\"trigger\":\"partial_or_full_exhaustion\"},\"room_rent\":{\"bands\":[{\"kind\":\"any_room\",\"si_min_paise\":0}],\"proportionate_deduction\":false},\"sublimits\":[],\"sum_insured_paise\":100000000,\"uin\":\"TSTHLIP00002V012526\"}",
+    "hash": "sha256:292c74113cd66156e4b03b5edb139d3be21788eb4ce0bd4916cde6183e3ec894"
+  }
+]
