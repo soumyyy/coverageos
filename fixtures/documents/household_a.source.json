@@ -1,0 +1,29 @@
+{
+  "kind": "policy_schedule",
+  "synthetic_notice": "SYNTHETIC TEST DOCUMENT - NOT A REAL POLICY - ALL PERSONS FICTITIOUS",
+  "insurer": "Star Health and Allied Insurance Company Limited",
+  "product": "Family Health Optima Insurance Plan",
+  "uin": "SHAHLIP26046V092526",
+  "policy_number": "P/211300/01/2026/004512",
+  "customer_id": "CUST7788123",
+  "intermediary_name": "Suresh Nair",
+  "intermediary_code": "BA0000123456",
+  "policy_type": "Family Floater",
+  "sum_insured": "Rs. 5,00,000",
+  "loyalty_bonus": "Rs. 3,00,000",
+  "total_premium": "Rs. 36,500 (inclusive of taxes)",
+  "period": "01/11/2025 to 31/10/2026",
+  "first_enrolment": "01/11/2019",
+  "zone": "Zone B",
+  "phone": "9820012345",
+  "email": "ananya.iyer.test@example.com",
+  "address": "Flat 1204, Sunshine Heights, Andheri West, Mumbai 400058",
+  "pan": "AKZPI4821M",
+  "aadhaar": "5678 1234 9018",
+  "nominee": "Ananya Iyer",
+  "members": [
+    {"expected_token": "MEMBER_01", "name": "Rajesh Kumar Iyer", "relationship": "Self", "dob": "14/08/1962", "sex": "Male", "insured_since": "01/11/2019", "ped_declared": "None"},
+    {"expected_token": "MEMBER_02", "name": "Meena Rajesh Iyer", "relationship": "Spouse", "dob": "02/03/1964", "sex": "Female", "insured_since": "01/11/2019", "ped_declared": "Hypertension"},
+    {"expected_token": "MEMBER_03", "name": "Ananya Iyer", "relationship": "Daughter", "dob": "21/06/1997", "sex": "Female", "insured_since": "01/11/2019", "ped_declared": "None"}
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "household_id": "hh_FIXTURE_A",
+  "city": "mumbai",
+  "persona_id": "persona_a",
+  "members": [
+    {
+      "member_token": "MEMBER_01",
+      "relationship_to_manager": "father",
+      "age": 64,
+      "is_policyholder": true,
+      "is_manager": false,
+      "is_insured": true
+    },
+    {
+      "member_token": "MEMBER_02",
+      "relationship_to_manager": "mother",
+      "age": 62,
+      "is_policyholder": false,
+      "is_manager": false,
+      "is_insured": true
+    },
+    {
+      "member_token": "MEMBER_03",
+      "relationship_to_manager": "self",
+      "age": 29,
+      "is_policyholder": false,
+      "is_manager": true,
+      "is_insured": true
+    }
+  ],
+  "constraints": [
+    {
+      "id": "c_min_si",
+      "kind": "min_sum_insured",
+      "params": {
+        "amount_paise": 100000000
+      }
+    },
+    {
+      "id": "c_no_room_cap",
+      "kind": "no_room_rent_cap",
+      "params": {}
+    },
+    {
+      "id": "c_hospital",
+      "kind": "preferred_hospital_cashless",
+      "params": {
+        "hospital_name": "Kokilaben Dhirubhai Ambani Hospital",
+        "pincode": "400053"
+      }
+    }
+  ],
+  "preferences": {
+    "port_min_saving_percent": 15.0,
+    "port_min_saving_paise": 500000,
+    "prefer_lower_premium": true
+  }
+}

@@ -9,8 +9,8 @@ from app.contracts.terms import (
 from app.contracts.corpus import CorpusDocument, DocumentKind, NetworkHospital, ProductStatus, ProductVersion, QuoteMember, QuoteSnapshot
 from app.contracts.privacy import MaskedDocument, PageText, PiiCategory, RedactionItem, RedactionReport, RetainedCategory
 from app.contracts.memory import (
-    HardConstraint, HardConstraintKind, Household, HouseholdMember, InsurerSpell, MatchStatus, MemberContinuityLedger,
-    MoveType, PolicyRecord, PolicySchedule, Preferences, Relationship, ScheduleMember, SiTranche,
+    ClaimRecord, HardConstraint, HardConstraintKind, Household, HouseholdMember, InsurerSpell, MatchStatus,
+    MemberContinuityLedger, MoveType, PolicyRecord, PolicySchedule, Preferences, Relationship, ScheduleMember, SiTranche,
 )
 from app.contracts.continuity import (
     Action, ContinuityReport, CreditType, MemberContinuity, Reset, RiskLevel, TrancheState, Unknown, WaitState, WindowStatus,
@@ -200,6 +200,39 @@ def policy_record_a(product_id: str = "test-legacy", continuous_since: str = "20
         ledgers=[ledger("MEMBER_01", continuous_since), ledger("MEMBER_02", continuous_since, declared=("hypertension",)),
                  ledger("MEMBER_03", continuous_since)],
         renewal_date="2026-11-01", status="active",
+    )
+
+def household_b() -> Household:
+    return Household(
+        household_id="hh_FIXTURE_B", city="mumbai", persona_id="persona_b",
+        members=[HouseholdMember(member_token="MEMBER_01", relationship_to_manager=Relationship.self_, age=45, is_policyholder=True, is_manager=True, is_insured=True),
+                 HouseholdMember(member_token="MEMBER_02", relationship_to_manager=Relationship.spouse, age=42, is_policyholder=False, is_manager=False, is_insured=True)],
+        constraints=[], preferences=Preferences(),
+    )
+
+def schedule_b() -> PolicySchedule:
+    ev = "ev_FIXTURE_B_NOTICE"
+    k = lambda v: Fact(value=v, status=FactStatus.known, evidence_ids=[ev])
+    return PolicySchedule(
+        document_id="doc_FIXTURE_B", policy_token="POLICY_01",
+        insurer_name=k("Care Health Insurance Limited"), product_name=k("Care"), uin=k("CHIHLIP26055V092526"),
+        policy_type=k(PolicyType.floater), sum_insured_paise=k(lakh(5)), cumulative_bonus_paise=k(lakh(1)),
+        premium_paise=k(2_890_000), premium_gst_included=k(True), period_start=k("2025-10-01"), period_end=k("2026-09-30"),
+        first_enrolled=k("2022-10-01"), city=k("mumbai"), zone=k("Zone 2"),
+        members=[ScheduleMember(member_token="MEMBER_01", relationship=k(Relationship.self_), age=k(44), entry_age=k(41),
+                                member_since=k("2022-10-01"), declared_conditions=k([])),
+                 ScheduleMember(member_token="MEMBER_02", relationship=k(Relationship.spouse), age=k(41), entry_age=k(38),
+                                member_since=k("2022-10-01"), declared_conditions=k([]))],
+        opted_covers=k([]), deductible_paise=k(0), voluntary_copay_percent=k(0.0),
+        claims=[ClaimRecord(member_token="MEMBER_02", date="2026-09-10", amount_paise=8_500_000, status="settled", evidence_ids=["ev_FIXTURE_B_USER"])],
+    )
+
+def policy_record_b(product_id: str = "care-care") -> PolicyRecord:
+    return PolicyRecord(
+        policy_id="pol_FIXTURE_B", household_id="hh_FIXTURE_B", version=1, product_id=product_id, match_status=MatchStatus.exact,
+        schedule=schedule_b(), resolved_terms=terms_legacy(),
+        ledgers=[ledger("MEMBER_01", "2022-10-01"), ledger("MEMBER_02", "2022-10-01")],
+        renewal_date="2026-10-01", status="active",
     )
 
 def continuity_report_renew_a() -> ContinuityReport:

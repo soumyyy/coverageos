@@ -1,0 +1,7 @@
+{
+  "job_id": "job_FIXTURE_1",
+  "kind": "upload",
+  "status": "succeeded",
+  "result_ref": "pol_FIXTURE_A",
+  "error": null
+}

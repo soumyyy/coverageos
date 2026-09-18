@@ -1,0 +1,56 @@
+{
+  "document_id": "doc_FIXTURE_A",
+  "detected": [
+    {
+      "category": "person_name",
+      "count": 6,
+      "action": "tokenised"
+    },
+    {
+      "category": "phone",
+      "count": 1,
+      "action": "tokenised"
+    },
+    {
+      "category": "email",
+      "count": 1,
+      "action": "tokenised"
+    },
+    {
+      "category": "policy_number",
+      "count": 2,
+      "action": "tokenised"
+    },
+    {
+      "category": "address",
+      "count": 1,
+      "action": "generalised"
+    },
+    {
+      "category": "pan",
+      "count": 1,
+      "action": "redacted"
+    },
+    {
+      "category": "aadhaar",
+      "count": 1,
+      "action": "redacted"
+    },
+    {
+      "category": "dob",
+      "count": 3,
+      "action": "generalised"
+    }
+  ],
+  "retained": [
+    "age",
+    "relationship",
+    "city",
+    "sum_insured",
+    "premium",
+    "policy_dates",
+    "declared_condition_category"
+  ],
+  "residual_scan_passed": true,
+  "low_confidence_spans": 0
+}

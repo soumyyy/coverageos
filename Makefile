@@ -17,4 +17,4 @@ contracts:
 contracts-check: contracts
 	git diff --exit-code packages/contracts
 fixtures:
-	cd services/core && uv run python ../../fixtures/scripts/make_all.py
+	cd services/core && PYTHONPATH=. uv run python ../../fixtures/scripts/make_all.py

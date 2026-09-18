@@ -1,0 +1,21 @@
+{
+  "matched": false,
+  "changes": [
+    {
+      "path": "room_rent",
+      "approved": "any_room",
+      "final": "single_private_ac",
+      "severity": "material",
+      "direction": "worse",
+      "message": "Room eligibility changed: Any room → Single private A/C room"
+    },
+    {
+      "path": "premium_paise",
+      "approved": 5200000,
+      "final": 4940000,
+      "severity": "informational",
+      "direction": "better",
+      "message": "Premium: ₹52,000 → ₹49,400 (₹2,600 lower)"
+    }
+  ]
+}

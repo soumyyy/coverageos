@@ -1,0 +1,37 @@
+{
+  "quote_id": "q_test-other_5L",
+  "product_id": "test-other",
+  "uin": "OTHHLIP00003V012526",
+  "persona_id": "persona_a",
+  "policy_type": "floater",
+  "members": [
+    {
+      "member_token": "MEMBER_01",
+      "relationship": "father",
+      "age": 63
+    },
+    {
+      "member_token": "MEMBER_02",
+      "relationship": "mother",
+      "age": 61
+    },
+    {
+      "member_token": "MEMBER_03",
+      "relationship": "daughter",
+      "age": 28
+    }
+  ],
+  "city": "mumbai",
+  "zone": "Zone A",
+  "sum_insured_paise": 50000000,
+  "deductible_paise": null,
+  "opted_covers": [],
+  "premium_paise": 3300000,
+  "gst_included": true,
+  "captured_at": "2026-09-17T10:00:00.000000Z",
+  "source": "official_insurer_quote",
+  "source_url": "https://example.invalid/quote",
+  "screenshot_path": "fixtures/corpus_min/quote.png",
+  "valid_until": null,
+  "captured_by": "fixture"
+}

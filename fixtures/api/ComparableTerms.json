@@ -1,0 +1,75 @@
+{
+  "action": "migrate",
+  "insurer_id": "test-insurer-1",
+  "product_id": "test-flagship",
+  "uin": "TSTHLIP00002V012526",
+  "policy_type": "floater",
+  "member_tokens": [
+    "MEMBER_01",
+    "MEMBER_02",
+    "MEMBER_03"
+  ],
+  "sum_insured_paise": 100000000,
+  "cumulative_bonus_paise": 30000000,
+  "premium_paise": 5200000,
+  "gst_included": true,
+  "room_rent": {
+    "bands": [
+      {
+        "si_min_paise": 0,
+        "si_max_paise": null,
+        "kind": "any_room",
+        "per_day_limit_paise": null,
+        "percent_of_si": null,
+        "icu_percent_of_si": null
+      }
+    ],
+    "proportionate_deduction": false
+  },
+  "copays": [],
+  "deductible_paise": 0,
+  "restoration": {
+    "available": true,
+    "times": null,
+    "percent_of_base_si": 100.0,
+    "trigger": "partial_or_full_exhaustion",
+    "same_illness_allowed": true
+  },
+  "bonus": {
+    "kind": "cumulative_bonus",
+    "percent_per_year": 50.0,
+    "cap_percent": 100.0,
+    "regardless_of_claims": false,
+    "reduction_after_claim_percent": null
+  },
+  "sublimits": [],
+  "members": [
+    {
+      "member_token": "MEMBER_01",
+      "copay_percent_effective": 0.0,
+      "ped_waiting_remaining_months": 0,
+      "specific_waiting_remaining_months": 24
+    },
+    {
+      "member_token": "MEMBER_02",
+      "copay_percent_effective": 0.0,
+      "ped_waiting_remaining_months": 36,
+      "specific_waiting_remaining_months": 24
+    },
+    {
+      "member_token": "MEMBER_03",
+      "copay_percent_effective": 0.0,
+      "ped_waiting_remaining_months": 0,
+      "specific_waiting_remaining_months": 24
+    }
+  ],
+  "credits_carried": [
+    "bonus",
+    "initial_waiting",
+    "moratorium",
+    "ped_waiting",
+    "specific_waiting",
+    "sum_insured"
+  ],
+  "period_start": "2026-11-01"
+}

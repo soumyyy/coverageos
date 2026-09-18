@@ -1,0 +1,271 @@
+{
+  "document_id": "doc_FIXTURE_A",
+  "policy_token": "POLICY_01",
+  "insurer_name": {
+    "value": "Star Health and Allied Insurance Company Limited",
+    "status": "known",
+    "evidence_ids": [
+      "ev_FIXTURE_A_SCHED"
+    ],
+    "verified_by_human": false
+  },
+  "product_name": {
+    "value": "Family Health Optima Insurance Plan",
+    "status": "known",
+    "evidence_ids": [
+      "ev_FIXTURE_A_SCHED"
+    ],
+    "verified_by_human": false
+  },
+  "uin": {
+    "value": "SHAHLIP26046V092526",
+    "status": "known",
+    "evidence_ids": [
+      "ev_FIXTURE_A_SCHED"
+    ],
+    "verified_by_human": false
+  },
+  "policy_type": {
+    "value": "floater",
+    "status": "known",
+    "evidence_ids": [
+      "ev_FIXTURE_A_SCHED"
+    ],
+    "verified_by_human": false
+  },
+  "sum_insured_paise": {
+    "value": 50000000,
+    "status": "known",
+    "evidence_ids": [
+      "ev_FIXTURE_A_SCHED"
+    ],
+    "verified_by_human": false
+  },
+  "cumulative_bonus_paise": {
+    "value": 30000000,
+    "status": "known",
+    "evidence_ids": [
+      "ev_FIXTURE_A_SCHED"
+    ],
+    "verified_by_human": false
+  },
+  "premium_paise": {
+    "value": 3650000,
+    "status": "known",
+    "evidence_ids": [
+      "ev_FIXTURE_A_SCHED"
+    ],
+    "verified_by_human": false
+  },
+  "premium_gst_included": {
+    "value": true,
+    "status": "known",
+    "evidence_ids": [
+      "ev_FIXTURE_A_SCHED"
+    ],
+    "verified_by_human": false
+  },
+  "period_start": {
+    "value": "2025-11-01",
+    "status": "known",
+    "evidence_ids": [
+      "ev_FIXTURE_A_SCHED"
+    ],
+    "verified_by_human": false
+  },
+  "period_end": {
+    "value": "2026-10-31",
+    "status": "known",
+    "evidence_ids": [
+      "ev_FIXTURE_A_SCHED"
+    ],
+    "verified_by_human": false
+  },
+  "first_enrolled": {
+    "value": "2019-11-01",
+    "status": "known",
+    "evidence_ids": [
+      "ev_FIXTURE_A_SCHED"
+    ],
+    "verified_by_human": false
+  },
+  "city": {
+    "value": "mumbai",
+    "status": "known",
+    "evidence_ids": [
+      "ev_FIXTURE_A_SCHED"
+    ],
+    "verified_by_human": false
+  },
+  "zone": {
+    "value": "Zone B",
+    "status": "known",
+    "evidence_ids": [
+      "ev_FIXTURE_A_SCHED"
+    ],
+    "verified_by_human": false
+  },
+  "members": [
+    {
+      "member_token": "MEMBER_01",
+      "relationship": {
+        "value": "self",
+        "status": "known",
+        "evidence_ids": [
+          "ev_FIXTURE_A_SCHED"
+        ],
+        "verified_by_human": false
+      },
+      "age": {
+        "value": 63,
+        "status": "known",
+        "evidence_ids": [
+          "ev_FIXTURE_A_SCHED"
+        ],
+        "verified_by_human": false
+      },
+      "sex": null,
+      "entry_age": {
+        "value": 57,
+        "status": "known",
+        "evidence_ids": [
+          "ev_FIXTURE_A_SCHED"
+        ],
+        "verified_by_human": false
+      },
+      "member_since": {
+        "value": "2019-11-01",
+        "status": "known",
+        "evidence_ids": [
+          "ev_FIXTURE_A_SCHED"
+        ],
+        "verified_by_human": false
+      },
+      "declared_conditions": {
+        "value": [],
+        "status": "known",
+        "evidence_ids": [
+          "ev_FIXTURE_A_SCHED"
+        ],
+        "verified_by_human": false
+      }
+    },
+    {
+      "member_token": "MEMBER_02",
+      "relationship": {
+        "value": "spouse",
+        "status": "known",
+        "evidence_ids": [
+          "ev_FIXTURE_A_SCHED"
+        ],
+        "verified_by_human": false
+      },
+      "age": {
+        "value": 61,
+        "status": "known",
+        "evidence_ids": [
+          "ev_FIXTURE_A_SCHED"
+        ],
+        "verified_by_human": false
+      },
+      "sex": null,
+      "entry_age": {
+        "value": 55,
+        "status": "known",
+        "evidence_ids": [
+          "ev_FIXTURE_A_SCHED"
+        ],
+        "verified_by_human": false
+      },
+      "member_since": {
+        "value": "2019-11-01",
+        "status": "known",
+        "evidence_ids": [
+          "ev_FIXTURE_A_SCHED"
+        ],
+        "verified_by_human": false
+      },
+      "declared_conditions": {
+        "value": [
+          "hypertension"
+        ],
+        "status": "known",
+        "evidence_ids": [
+          "ev_FIXTURE_A_SCHED"
+        ],
+        "verified_by_human": false
+      }
+    },
+    {
+      "member_token": "MEMBER_03",
+      "relationship": {
+        "value": "daughter",
+        "status": "known",
+        "evidence_ids": [
+          "ev_FIXTURE_A_SCHED"
+        ],
+        "verified_by_human": false
+      },
+      "age": {
+        "value": 28,
+        "status": "known",
+        "evidence_ids": [
+          "ev_FIXTURE_A_SCHED"
+        ],
+        "verified_by_human": false
+      },
+      "sex": null,
+      "entry_age": {
+        "value": 22,
+        "status": "known",
+        "evidence_ids": [
+          "ev_FIXTURE_A_SCHED"
+        ],
+        "verified_by_human": false
+      },
+      "member_since": {
+        "value": "2019-11-01",
+        "status": "known",
+        "evidence_ids": [
+          "ev_FIXTURE_A_SCHED"
+        ],
+        "verified_by_human": false
+      },
+      "declared_conditions": {
+        "value": [],
+        "status": "known",
+        "evidence_ids": [
+          "ev_FIXTURE_A_SCHED"
+        ],
+        "verified_by_human": false
+      }
+    }
+  ],
+  "opted_covers": {
+    "value": [],
+    "status": "known",
+    "evidence_ids": [
+      "ev_FIXTURE_A_SCHED"
+    ],
+    "verified_by_human": false
+  },
+  "deductible_paise": {
+    "value": 0,
+    "status": "known",
+    "evidence_ids": [
+      "ev_FIXTURE_A_SCHED"
+    ],
+    "verified_by_human": false
+  },
+  "voluntary_copay_percent": {
+    "value": 0.0,
+    "status": "known",
+    "evidence_ids": [
+      "ev_FIXTURE_A_SCHED"
+    ],
+    "verified_by_human": false
+  },
+  "previous_policies": [],
+  "claims": [],
+  "needs_confirmation": []
+}

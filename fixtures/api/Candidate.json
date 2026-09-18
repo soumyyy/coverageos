@@ -1,0 +1,179 @@
+{
+  "candidate_id": "cand_FIXTURE_MIG",
+  "action": "migrate",
+  "product_id": "test-flagship",
+  "sum_insured_paise": 100000000,
+  "quote_id": "q_test-flagship_10L",
+  "premium_paise": 5200000,
+  "eligible": true,
+  "ineligible_reasons": [],
+  "constraints": [
+    {
+      "constraint_id": "c_min_si",
+      "result": "pass",
+      "detail": "₹10,00,000 ≥ ₹10,00,000",
+      "evidence_ids": []
+    },
+    {
+      "constraint_id": "c_no_room_cap",
+      "result": "pass",
+      "detail": "Any room",
+      "evidence_ids": []
+    }
+  ],
+  "diffs": [
+    {
+      "dimension": "room_rent",
+      "result": "better",
+      "material": false,
+      "current_display": "Up to ₹5,000/day",
+      "candidate_display": "Any room",
+      "delta_display": null,
+      "member_token": null,
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ]
+    }
+  ],
+  "continuity": {
+    "action": "migrate",
+    "target_product_id": "test-flagship",
+    "target_sum_insured_paise": 100000000,
+    "as_of": "2026-09-25",
+    "renewal_date": "2026-11-01",
+    "days_to_renewal": 37,
+    "portability_window": "not_applicable",
+    "members": [
+      {
+        "member_token": "MEMBER_01",
+        "continuous_months": 84,
+        "tranches": [
+          {
+            "amount_paise": 50000000,
+            "since": "2019-11-01",
+            "moratorium_months_served": 84,
+            "moratorium_complete": true,
+            "ped_wait": {
+              "required_months": 0,
+              "served_months": 84,
+              "remaining_months": 0
+            },
+            "specific_wait": {
+              "required_months": 24,
+              "served_months": 84,
+              "remaining_months": 0
+            }
+          }
+        ]
+      },
+      {
+        "member_token": "MEMBER_02",
+        "continuous_months": 84,
+        "tranches": [
+          {
+            "amount_paise": 50000000,
+            "since": "2019-11-01",
+            "moratorium_months_served": 84,
+            "moratorium_complete": true,
+            "ped_wait": {
+              "required_months": 36,
+              "served_months": 84,
+              "remaining_months": 0
+            },
+            "specific_wait": {
+              "required_months": 24,
+              "served_months": 84,
+              "remaining_months": 0
+            }
+          }
+        ]
+      },
+      {
+        "member_token": "MEMBER_03",
+        "continuous_months": 84,
+        "tranches": [
+          {
+            "amount_paise": 50000000,
+            "since": "2019-11-01",
+            "moratorium_months_served": 84,
+            "moratorium_complete": true,
+            "ped_wait": {
+              "required_months": 0,
+              "served_months": 84,
+              "remaining_months": 0
+            },
+            "specific_wait": {
+              "required_months": 24,
+              "served_months": 84,
+              "remaining_months": 0
+            }
+          }
+        ]
+      }
+    ],
+    "credits_carried": [
+      "bonus",
+      "initial_waiting",
+      "moratorium",
+      "ped_waiting",
+      "specific_waiting",
+      "sum_insured"
+    ],
+    "resets": [
+      {
+        "credit": "moratorium",
+        "member_token": "MEMBER_01",
+        "portion_paise": 50000000,
+        "reason": "Enhanced sum insured starts fresh",
+        "rule_id": "R-SI-ENH"
+      },
+      {
+        "credit": "moratorium",
+        "member_token": "MEMBER_02",
+        "portion_paise": 50000000,
+        "reason": "Enhanced sum insured starts fresh",
+        "rule_id": "R-SI-ENH"
+      },
+      {
+        "credit": "moratorium",
+        "member_token": "MEMBER_03",
+        "portion_paise": 50000000,
+        "reason": "Enhanced sum insured starts fresh",
+        "rule_id": "R-SI-ENH"
+      }
+    ],
+    "unknowns": [
+      {
+        "code": "BONUS_TRANSFER_TERMS",
+        "description": "How accrued bonus transfers on migration",
+        "rule_id": "R-MIG-CARRY",
+        "resolvable_by": "insurer_call",
+        "member_token": null
+      },
+      {
+        "code": "ENHANCEMENT_UNDERWRITING",
+        "description": "Insurer may underwrite the enhanced portion",
+        "rule_id": "R-SI-ENH-UW",
+        "resolvable_by": "none",
+        "member_token": null
+      }
+    ],
+    "risk_level": "medium",
+    "trace": []
+  },
+  "fixes_material_issues": [
+    "MI-HARD-FAIL:c_min_si",
+    "MI-ROOM-CAP"
+  ],
+  "introduces_material_issues": [],
+  "qualifies": true,
+  "verdict_reasons": [
+    {
+      "code": "FIXES_ROOM_CAP",
+      "text": "Any room instead of up to ₹5,000/day",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ]
+    }
+  ]
+}

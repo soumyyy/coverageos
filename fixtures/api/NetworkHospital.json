@@ -1,0 +1,8 @@
+{
+  "insurer_id": "test-insurer-1",
+  "hospital_name": "Kokilaben Dhirubhai Ambani Hospital",
+  "pincode": "400053",
+  "cashless": true,
+  "source_url": "https://example.invalid/network",
+  "captured_at": "2026-09-17T10:00:00.000000Z"
+}

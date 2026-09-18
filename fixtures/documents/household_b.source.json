@@ -1,0 +1,30 @@
+{
+  "kind": "renewal_notice",
+  "synthetic_notice": "SYNTHETIC TEST DOCUMENT - NOT A REAL POLICY - ALL PERSONS FICTITIOUS",
+  "insurer": "Care Health Insurance Limited",
+  "product": "Care",
+  "uin": "CHIHLIP26055V092526",
+  "notice_date": "20/08/2026",
+  "policy_number": "90012345678",
+  "customer_id": "CH55120981",
+  "intermediary_name": "Direct",
+  "intermediary_code": "DIRECT",
+  "policy_type": "Family Floater",
+  "sum_insured": "Rs. 5,00,000",
+  "no_claim_bonus": "20% (Rs. 1,00,000)",
+  "renewal_premium": "Rs. 28,900 (inclusive of taxes)",
+  "period": "01/10/2025 to 30/09/2026",
+  "first_enrolment": "01/10/2022",
+  "zone": "Zone 2",
+  "phone": "9867054321",
+  "email": "vikram.d.test@example.com",
+  "address": "B-702, Lakeview Residency, Powai, Mumbai 400076",
+  "pan": "BQWPD7314K",
+  "aadhaar": "8451 2093 3766",
+  "nominee": "Priya Deshpande",
+  "claims_as_on_notice": "Nil",
+  "members": [
+    {"expected_token": "MEMBER_01", "name": "Vikram Deshpande", "relationship": "Self", "dob": "11/01/1981", "sex": "Male", "insured_since": "01/10/2022", "ped_declared": "None"},
+    {"expected_token": "MEMBER_02", "name": "Priya Deshpande", "relationship": "Spouse", "dob": "05/07/1984", "sex": "Female", "insured_since": "01/10/2022", "ped_declared": "None"}
+  ]
+}

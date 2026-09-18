@@ -1,0 +1,9 @@
+{
+  "payment_id": "pay_FIXTURE_A",
+  "pine_order_id": null,
+  "amount_paise": 5200000,
+  "status": "succeeded",
+  "p3p_receipt": "mock-receipt",
+  "mode": "mock",
+  "created_at": "2026-09-17T10:00:00.000000Z"
+}

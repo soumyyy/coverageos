@@ -1,0 +1,532 @@
+{
+  "policy_id": "pol_FIXTURE_B",
+  "household_id": "hh_FIXTURE_B",
+  "version": 1,
+  "product_id": "care-care",
+  "match_status": "exact",
+  "schedule": {
+    "document_id": "doc_FIXTURE_B",
+    "policy_token": "POLICY_01",
+    "insurer_name": {
+      "value": "Care Health Insurance Limited",
+      "status": "known",
+      "evidence_ids": [
+        "ev_FIXTURE_B_NOTICE"
+      ],
+      "verified_by_human": false
+    },
+    "product_name": {
+      "value": "Care",
+      "status": "known",
+      "evidence_ids": [
+        "ev_FIXTURE_B_NOTICE"
+      ],
+      "verified_by_human": false
+    },
+    "uin": {
+      "value": "CHIHLIP26055V092526",
+      "status": "known",
+      "evidence_ids": [
+        "ev_FIXTURE_B_NOTICE"
+      ],
+      "verified_by_human": false
+    },
+    "policy_type": {
+      "value": "floater",
+      "status": "known",
+      "evidence_ids": [
+        "ev_FIXTURE_B_NOTICE"
+      ],
+      "verified_by_human": false
+    },
+    "sum_insured_paise": {
+      "value": 50000000,
+      "status": "known",
+      "evidence_ids": [
+        "ev_FIXTURE_B_NOTICE"
+      ],
+      "verified_by_human": false
+    },
+    "cumulative_bonus_paise": {
+      "value": 10000000,
+      "status": "known",
+      "evidence_ids": [
+        "ev_FIXTURE_B_NOTICE"
+      ],
+      "verified_by_human": false
+    },
+    "premium_paise": {
+      "value": 2890000,
+      "status": "known",
+      "evidence_ids": [
+        "ev_FIXTURE_B_NOTICE"
+      ],
+      "verified_by_human": false
+    },
+    "premium_gst_included": {
+      "value": true,
+      "status": "known",
+      "evidence_ids": [
+        "ev_FIXTURE_B_NOTICE"
+      ],
+      "verified_by_human": false
+    },
+    "period_start": {
+      "value": "2025-10-01",
+      "status": "known",
+      "evidence_ids": [
+        "ev_FIXTURE_B_NOTICE"
+      ],
+      "verified_by_human": false
+    },
+    "period_end": {
+      "value": "2026-09-30",
+      "status": "known",
+      "evidence_ids": [
+        "ev_FIXTURE_B_NOTICE"
+      ],
+      "verified_by_human": false
+    },
+    "first_enrolled": {
+      "value": "2022-10-01",
+      "status": "known",
+      "evidence_ids": [
+        "ev_FIXTURE_B_NOTICE"
+      ],
+      "verified_by_human": false
+    },
+    "city": {
+      "value": "mumbai",
+      "status": "known",
+      "evidence_ids": [
+        "ev_FIXTURE_B_NOTICE"
+      ],
+      "verified_by_human": false
+    },
+    "zone": {
+      "value": "Zone 2",
+      "status": "known",
+      "evidence_ids": [
+        "ev_FIXTURE_B_NOTICE"
+      ],
+      "verified_by_human": false
+    },
+    "members": [
+      {
+        "member_token": "MEMBER_01",
+        "relationship": {
+          "value": "self",
+          "status": "known",
+          "evidence_ids": [
+            "ev_FIXTURE_B_NOTICE"
+          ],
+          "verified_by_human": false
+        },
+        "age": {
+          "value": 44,
+          "status": "known",
+          "evidence_ids": [
+            "ev_FIXTURE_B_NOTICE"
+          ],
+          "verified_by_human": false
+        },
+        "sex": null,
+        "entry_age": {
+          "value": 41,
+          "status": "known",
+          "evidence_ids": [
+            "ev_FIXTURE_B_NOTICE"
+          ],
+          "verified_by_human": false
+        },
+        "member_since": {
+          "value": "2022-10-01",
+          "status": "known",
+          "evidence_ids": [
+            "ev_FIXTURE_B_NOTICE"
+          ],
+          "verified_by_human": false
+        },
+        "declared_conditions": {
+          "value": [],
+          "status": "known",
+          "evidence_ids": [
+            "ev_FIXTURE_B_NOTICE"
+          ],
+          "verified_by_human": false
+        }
+      },
+      {
+        "member_token": "MEMBER_02",
+        "relationship": {
+          "value": "spouse",
+          "status": "known",
+          "evidence_ids": [
+            "ev_FIXTURE_B_NOTICE"
+          ],
+          "verified_by_human": false
+        },
+        "age": {
+          "value": 41,
+          "status": "known",
+          "evidence_ids": [
+            "ev_FIXTURE_B_NOTICE"
+          ],
+          "verified_by_human": false
+        },
+        "sex": null,
+        "entry_age": {
+          "value": 38,
+          "status": "known",
+          "evidence_ids": [
+            "ev_FIXTURE_B_NOTICE"
+          ],
+          "verified_by_human": false
+        },
+        "member_since": {
+          "value": "2022-10-01",
+          "status": "known",
+          "evidence_ids": [
+            "ev_FIXTURE_B_NOTICE"
+          ],
+          "verified_by_human": false
+        },
+        "declared_conditions": {
+          "value": [],
+          "status": "known",
+          "evidence_ids": [
+            "ev_FIXTURE_B_NOTICE"
+          ],
+          "verified_by_human": false
+        }
+      }
+    ],
+    "opted_covers": {
+      "value": [],
+      "status": "known",
+      "evidence_ids": [
+        "ev_FIXTURE_B_NOTICE"
+      ],
+      "verified_by_human": false
+    },
+    "deductible_paise": {
+      "value": 0,
+      "status": "known",
+      "evidence_ids": [
+        "ev_FIXTURE_B_NOTICE"
+      ],
+      "verified_by_human": false
+    },
+    "voluntary_copay_percent": {
+      "value": 0.0,
+      "status": "known",
+      "evidence_ids": [
+        "ev_FIXTURE_B_NOTICE"
+      ],
+      "verified_by_human": false
+    },
+    "previous_policies": [],
+    "claims": [
+      {
+        "member_token": "MEMBER_02",
+        "date": "2026-09-10",
+        "amount_paise": 8500000,
+        "status": "settled",
+        "evidence_ids": [
+          "ev_FIXTURE_B_USER"
+        ]
+      }
+    ],
+    "needs_confirmation": []
+  },
+  "resolved_terms": {
+    "policy_types": {
+      "value": [
+        "floater"
+      ],
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "room_rent": {
+      "value": {
+        "bands": [
+          {
+            "si_min_paise": 0,
+            "si_max_paise": 30000000,
+            "kind": "per_day_amount",
+            "per_day_limit_paise": 200000,
+            "percent_of_si": null,
+            "icu_percent_of_si": null
+          },
+          {
+            "si_min_paise": 30000000,
+            "si_max_paise": 100000000,
+            "kind": "per_day_amount",
+            "per_day_limit_paise": 500000,
+            "percent_of_si": null,
+            "icu_percent_of_si": null
+          },
+          {
+            "si_min_paise": 100000000,
+            "si_max_paise": null,
+            "kind": "single_private_ac",
+            "per_day_limit_paise": null,
+            "percent_of_si": null,
+            "icu_percent_of_si": null
+          }
+        ],
+        "proportionate_deduction": true
+      },
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "copays": {
+      "value": [
+        {
+          "percent": 20.0,
+          "trigger": "entry_age_gte",
+          "threshold_age": 61,
+          "mandatory": true,
+          "description": "20% co-pay if entry age 61 or above"
+        }
+      ],
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "deductible_options": {
+      "value": [
+        {
+          "kind": "none",
+          "amounts_paise": [],
+          "mandatory": false
+        }
+      ],
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "initial_waiting_days": {
+      "value": 30,
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "ped_waiting_months": {
+      "value": 36,
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "specific_waiting_months": {
+      "value": 24,
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "restoration": {
+      "value": {
+        "available": true,
+        "times": 3,
+        "percent_of_base_si": 100.0,
+        "trigger": "partial_or_full_exhaustion",
+        "same_illness_allowed": false
+      },
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "bonus": {
+      "value": {
+        "kind": "loyalty_bonus",
+        "percent_per_year": 10.0,
+        "cap_percent": 100.0,
+        "regardless_of_claims": false,
+        "reduction_after_claim_percent": null
+      },
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "sublimits": {
+      "value": [
+        {
+          "category": "cataract",
+          "limit_paise": 4000000,
+          "percent_of_si": null,
+          "basis": "per_eye",
+          "si_min_paise": 30000000,
+          "si_max_paise": 100000000,
+          "description": "Cataract ₹40,000 per eye"
+        }
+      ],
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "pre_hospitalisation_days": {
+      "value": 30,
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "post_hospitalisation_days": {
+      "value": 60,
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "consumables_covered": {
+      "value": false,
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "zone_of_city": {
+      "value": {
+        "mumbai": "Zone B"
+      },
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "day_care_covered": {
+      "value": true,
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "domiciliary_covered": {
+      "value": true,
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "major_exclusions": {
+      "value": [
+        "Cosmetic treatment"
+      ],
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "migration_clause": {
+      "value": "Migration as per IRDAI norms.",
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "portability_clause": {
+      "value": "Portability as per IRDAI norms.",
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "optional_covers": {
+      "value": [],
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "network_note": {
+      "value": "Cashless at network hospitals.",
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    }
+  },
+  "ledgers": [
+    {
+      "member_token": "MEMBER_01",
+      "continuous_since": "2022-10-01",
+      "tranches": [
+        {
+          "amount_paise": 50000000,
+          "since": "2022-10-01",
+          "source": "fresh"
+        }
+      ],
+      "spells": [
+        {
+          "insurer_name": "Test Insurer One Ltd",
+          "product_uin": "TSTHLIP00001V012526",
+          "start": "2022-10-01",
+          "end": null,
+          "move_type": "fresh"
+        }
+      ],
+      "declared_conditions": [],
+      "claims": [],
+      "evidence_ids": []
+    },
+    {
+      "member_token": "MEMBER_02",
+      "continuous_since": "2022-10-01",
+      "tranches": [
+        {
+          "amount_paise": 50000000,
+          "since": "2022-10-01",
+          "source": "fresh"
+        }
+      ],
+      "spells": [
+        {
+          "insurer_name": "Test Insurer One Ltd",
+          "product_uin": "TSTHLIP00001V012526",
+          "start": "2022-10-01",
+          "end": null,
+          "move_type": "fresh"
+        }
+      ],
+      "declared_conditions": [],
+      "claims": [],
+      "evidence_ids": []
+    }
+  ],
+  "renewal_date": "2026-10-01",
+  "status": "active"
+}

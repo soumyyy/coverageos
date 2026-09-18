@@ -1,0 +1,29 @@
+{
+  "household_id": "hh_FIXTURE_B",
+  "city": "mumbai",
+  "persona_id": "persona_b",
+  "members": [
+    {
+      "member_token": "MEMBER_01",
+      "relationship_to_manager": "self",
+      "age": 45,
+      "is_policyholder": true,
+      "is_manager": true,
+      "is_insured": true
+    },
+    {
+      "member_token": "MEMBER_02",
+      "relationship_to_manager": "spouse",
+      "age": 42,
+      "is_policyholder": false,
+      "is_manager": false,
+      "is_insured": true
+    }
+  ],
+  "constraints": [],
+  "preferences": {
+    "port_min_saving_percent": 15.0,
+    "port_min_saving_paise": 500000,
+    "prefer_lower_premium": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "ev_TEST_0001",
+  "source_type": "official_cis",
+  "document_id": "test-legacy:cis",
+  "page": 3,
+  "clause": "II.13",
+  "excerpt": "Synthetic excerpt for tests.",
+  "excerpt_verified": true,
+  "rule_id": null,
+  "citation": null,
+  "method": "human_entry",
+  "confidence": 1.0,
+  "captured_at": "2026-09-17T10:00:00.000000Z"
+}

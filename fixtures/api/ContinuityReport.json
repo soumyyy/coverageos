@@ -1,0 +1,89 @@
+{
+  "action": "renew",
+  "target_product_id": "test-legacy",
+  "target_sum_insured_paise": 50000000,
+  "as_of": "2026-09-25",
+  "renewal_date": "2026-11-01",
+  "days_to_renewal": 37,
+  "portability_window": "not_applicable",
+  "members": [
+    {
+      "member_token": "MEMBER_01",
+      "continuous_months": 84,
+      "tranches": [
+        {
+          "amount_paise": 50000000,
+          "since": "2019-11-01",
+          "moratorium_months_served": 84,
+          "moratorium_complete": true,
+          "ped_wait": {
+            "required_months": 0,
+            "served_months": 84,
+            "remaining_months": 0
+          },
+          "specific_wait": {
+            "required_months": 24,
+            "served_months": 84,
+            "remaining_months": 0
+          }
+        }
+      ]
+    },
+    {
+      "member_token": "MEMBER_02",
+      "continuous_months": 84,
+      "tranches": [
+        {
+          "amount_paise": 50000000,
+          "since": "2019-11-01",
+          "moratorium_months_served": 84,
+          "moratorium_complete": true,
+          "ped_wait": {
+            "required_months": 36,
+            "served_months": 84,
+            "remaining_months": 0
+          },
+          "specific_wait": {
+            "required_months": 24,
+            "served_months": 84,
+            "remaining_months": 0
+          }
+        }
+      ]
+    },
+    {
+      "member_token": "MEMBER_03",
+      "continuous_months": 84,
+      "tranches": [
+        {
+          "amount_paise": 50000000,
+          "since": "2019-11-01",
+          "moratorium_months_served": 84,
+          "moratorium_complete": true,
+          "ped_wait": {
+            "required_months": 0,
+            "served_months": 84,
+            "remaining_months": 0
+          },
+          "specific_wait": {
+            "required_months": 24,
+            "served_months": 84,
+            "remaining_months": 0
+          }
+        }
+      ]
+    }
+  ],
+  "credits_carried": [
+    "bonus",
+    "initial_waiting",
+    "moratorium",
+    "ped_waiting",
+    "specific_waiting",
+    "sum_insured"
+  ],
+  "resets": [],
+  "unknowns": [],
+  "risk_level": "low",
+  "trace": []
+}

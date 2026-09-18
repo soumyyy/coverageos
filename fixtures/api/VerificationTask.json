@@ -1,0 +1,18 @@
+{
+  "verification_id": "ver_FIXTURE_1",
+  "household_id": "hh_FIXTURE_A",
+  "purpose": "household_confirmation",
+  "callee_member_token": "MEMBER_01",
+  "recommendation_id": "rec_FIXTURE_A",
+  "candidate_id": "cand_FIXTURE_MIG",
+  "approval_id": null,
+  "language": "hi-IN",
+  "channel": "fake",
+  "script": "Namaste. Aapki beti ne Super Star policy chuni hai, das lakh ka cover. Kya aap is badlaav ke liye haan kehte hain?",
+  "status": "completed",
+  "outcome": "confirmed",
+  "confidence": 0.9,
+  "evidence_id": "ev_VOICE_1",
+  "transcript_ref": "data/voice/ver_FIXTURE_1.json",
+  "simulated_counterparty": true
+}

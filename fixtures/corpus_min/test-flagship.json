@@ -1,0 +1,236 @@
+{
+  "product_id": "test-flagship",
+  "product_family_id": "test-flagship",
+  "insurer_id": "test-insurer-1",
+  "insurer_name": "Test Insurer One Ltd",
+  "product_name": "Test Flagship",
+  "uin": "TSTHLIP00002V012526",
+  "version_label": "V01",
+  "effective_from": "2025-04-01",
+  "status": "on_offer",
+  "documents": [
+    {
+      "doc_id": "test-flagship:cis",
+      "kind": "cis",
+      "url": "https://example.invalid/test-flagship/cis.pdf",
+      "path": "fixtures/corpus_min/test-flagship-cis.pdf",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "pages": 12,
+      "fetched_at": "2026-09-17T10:00:00.000000Z",
+      "uin_in_pdf": "TSTHLIP00002V012526"
+    }
+  ],
+  "terms": {
+    "policy_types": {
+      "value": [
+        "individual",
+        "floater"
+      ],
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "room_rent": {
+      "value": {
+        "bands": [
+          {
+            "si_min_paise": 0,
+            "si_max_paise": null,
+            "kind": "any_room",
+            "per_day_limit_paise": null,
+            "percent_of_si": null,
+            "icu_percent_of_si": null
+          }
+        ],
+        "proportionate_deduction": false
+      },
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "copays": {
+      "value": [],
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "deductible_options": {
+      "value": [
+        {
+          "kind": "aggregate",
+          "amounts_paise": [
+            1000000,
+            2500000
+          ],
+          "mandatory": false
+        }
+      ],
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "initial_waiting_days": {
+      "value": 30,
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "ped_waiting_months": {
+      "value": 36,
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "specific_waiting_months": {
+      "value": 24,
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "restoration": {
+      "value": {
+        "available": true,
+        "times": null,
+        "percent_of_base_si": 100.0,
+        "trigger": "partial_or_full_exhaustion",
+        "same_illness_allowed": true
+      },
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "bonus": {
+      "value": {
+        "kind": "cumulative_bonus",
+        "percent_per_year": 50.0,
+        "cap_percent": 100.0,
+        "regardless_of_claims": false,
+        "reduction_after_claim_percent": null
+      },
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "sublimits": {
+      "value": [],
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "pre_hospitalisation_days": {
+      "value": 60,
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "post_hospitalisation_days": {
+      "value": 180,
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "consumables_covered": {
+      "value": true,
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "zone_of_city": {
+      "value": {
+        "mumbai": "Zone A"
+      },
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "day_care_covered": {
+      "value": true,
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "domiciliary_covered": {
+      "value": true,
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "major_exclusions": {
+      "value": [
+        "Cosmetic treatment"
+      ],
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "migration_clause": {
+      "value": "Migration as per IRDAI norms.",
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "portability_clause": {
+      "value": "Portability as per IRDAI norms.",
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "optional_covers": {
+      "value": [],
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    },
+    "network_note": {
+      "value": "Cashless at network hospitals.",
+      "status": "known",
+      "evidence_ids": [
+        "ev_TEST_0001"
+      ],
+      "verified_by_human": true
+    }
+  },
+  "tier_a_verified": true,
+  "verified_by": "fixture",
+  "verified_at": "2026-09-17T10:00:00.000000Z"
+}

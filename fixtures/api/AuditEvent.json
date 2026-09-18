@@ -1,0 +1,16 @@
+{
+  "seq": 1,
+  "audit_id": "aud_FIXTURE_1",
+  "household_id": "hh_FIXTURE_A",
+  "at": "2026-09-17T10:00:00.000000Z",
+  "actor": "system",
+  "type": "privacy.masked",
+  "summary": "PII masked: 6 names, 1 phone, 1 email",
+  "data": {
+    "counts": {
+      "person_name": 6
+    }
+  },
+  "prev_hash": "sha256:0",
+  "hash": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+}
