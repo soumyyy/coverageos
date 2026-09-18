@@ -1,6 +1,7 @@
 # S10: Insurer-sim (simulated insurer and P3P merchant)
 
-- **Wave:** 1
+- **Wave:** 1, **rail slice** with S06 and S07 (revised in R1). The minimal P3P merchant route is needed by the S07 spike in Wave 0.
+- **Products:** the 4 core products only (master spec §7). Until S02 has verified terms, load `fixtures/corpus_min` and fixture quotes.
 - **Depends on:** S00 (TS types, `hash.ts`) and read access to `corpus/products/*/terms.verified.json` + `corpus/quotes/**`. Coordinate with the S07 spike for the P3P server SDK.
 - **Owns:** `services/insurer-sim/**`, `docs/demo/scenarios.md`
 
@@ -44,11 +45,11 @@ Document each one in `docs/demo/scenarios.md` with its real-world basis and cita
 |---|---|---|---|
 | `match` | always | none | — |
 | `room_rent_modified` | action ∈ {migrate, port}, and target product has an optional Room Rent Modification cover | `room_rent` → band `single_private_ac`; `premium_paise` × (1 − discount), where discount comes from the verified optional-cover evidence or defaults to 5% flagged "illustrative" | Super Star PW p.31 (optional Room Rent Modification) |
-| `bonus_reduced_after_claim` | action = renew, and the product bonus has `reduction_after_claim_percent` | `cumulative_bonus_paise` −= reduction × base SI; premium unchanged | Care CIS p.4 (NCB falls 10% after a claim) |
 | `port_underwriting_loading` | action = port | `premium_paise` × 1.18; `underwriting_note` = "Accepted with 18% loading for MEMBER_02 (declared condition)". The 18% is **illustrative** and labelled so. | REG 2024 Sch III 10.2 (port subject to underwriting) |
 | `version_revised` | any | `uin` → the same prefix with the version incremented (e.g. V02→V03); nothing else changes | Insurers file revised versions (corpus shows V09, V10) |
 
 - If a scenario doesn't apply to the action, return `match` terms and a `scenario_not_applicable` note. Never fake a mutation.
+- `bonus_reduced_after_claim` was cut in R1 (it needed household B on Care base). Do not build it.
 
 ## 5. P3P merchant route
 

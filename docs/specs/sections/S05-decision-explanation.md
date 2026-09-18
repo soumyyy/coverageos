@@ -3,6 +3,7 @@
 - **Wave:** 2. The LLM adapter and the comparison/decision units can start in Wave 1 against `corpus_min` and hand-built `ContinuityReport`s.
 - **Depends on:** S00. Integration needs S02 (registry), S03 (PolicyRecord) and S04 (`evaluate`).
 - **Owns:** `services/core/app/decision/**`, `services/core/app/explanation/**`, `services/core/app/llm/**`, `services/core/tests/{decision,explanation,llm}/**`
+- **R1 (2026-09-19):** the demo candidate set is the 4 core products (master spec §7), which gives 5 candidates for household A. Every candidate must say why it was or wasn't chosen, with evidence (§6.1). The logic below does not change with corpus size.
 
 ## 1. Purpose
 
@@ -44,7 +45,7 @@ def material_issues(candidate: Candidate, household) -> list[str]
 def decide(current: Candidate, candidates: list[Candidate], household) -> tuple[Action, str, list[ReasonItem], list[RuleTrace]]
 ```
 
-`extra_evidence` carries resolved verification answers (S11). An unknown whose code has a matching `insurer_communication` evidence with `answer_structured.resolved=true` is removed. Its evidence is attached to the reasons.
+`extra_evidence` carries documented answers that resolve an unknown. An unknown whose code has a matching `insurer_communication` evidence with `answer_structured.resolved=true` is removed, and its evidence is attached to the reasons. After R1, S11 voice calls do not produce this evidence (they only confirm with the household). Keep the mechanism: it is small, and a human-entered insurer answer can use it later.
 
 ### 2.3 Explanation
 
@@ -152,6 +153,22 @@ For a candidate:
 
 **Counter-risks:** introduced non-material worse diffs, resets and unresolved unknowns.
 
+### 6.1 Verdict reasons for every candidate (R1: provenance)
+
+After `decide`, fill `Candidate.verdict_reasons` for **every** candidate, deterministically. The UI shows these as "Why this" or "Why not this" on each option card.
+
+| Candidate | verdict_reasons |
+|---|---|
+| chosen | the same ReasonItems as `Recommendation.reasons` |
+| qualifying, not chosen | `LOST_TIEBREAK:<risk\|unknowns\|premium>`: the first tiebreak key where it lost, with both values in the text ("continuity risk medium vs low for Super Star") |
+| eligible, not qualifying | one item per failed D-QUALIFY clause: `FAILS_HARD_CONSTRAINT:<constraint_id>`, `INTRODUCES:<issue>`, `FIXES_NOTHING`, `CONTINUITY_RISK_HIGH`, `PORT_WINDOW_CLOSED` |
+| ineligible | one `INELIGIBLE:<reason>` per `ineligible_reasons` entry |
+| current `renew`, when not chosen | `CURRENT_ISSUES`, listing each material issue |
+
+- **Evidence is mandatory.** Each item carries the `evidence_ids` of the fact behind it: the constraint eval, the diff's two sides, the continuity item, the quote, or the rule (rule reasons use the RuleTrace's rule evidence with `rule_id` and citation).
+- If no evidence can be attached, the item's code gets the suffix `:NO_EVIDENCE`. The UI shows it with a visible warning, and test 11 fails on the hero path.
+- Text comes from templates, never from the LLM.
+
 **Confidence:**
 - `low` if the chosen candidate has any `FIELD_UNVERIFIED:*` or `QUOTE_MISSING`, or ≥3 unknowns resolvable by insurer_call or user_input.
 - else `medium` if it has 1–2 resolvable unknowns, any constraint `unknown`, `TARGET_UNDERWRITING`, or `MATCH_VERSION_MISMATCH`.
@@ -194,6 +211,7 @@ For a candidate:
    - "guaranteed" → rejected.
 9. `LLM_PROVIDER=none` → template explanation, and the full flow still passes.
 10. The LLM guard raises if a prompt contains a vault raw value (test double vault).
+11. **Verdict reasons:** in scenario 1, every candidate has at least one verdict reason, every verdict reason has at least one evidence id, and none ends in `:NO_EVIDENCE`. The not-chosen port candidate's reasons name the clause it failed or the tiebreak it lost.
 
 ## 9. Do not build
 

@@ -60,6 +60,7 @@ ISODate = str  # YYYY-MM-DD
 class SourceType(StrEnum):
     user_document; official_policy_wording; official_cis; official_prospectus; official_brochure
     regulatory_rule; external_quote; insurer_communication; user_input; agent_inference; simulated_insurer
+    household_communication   # R1: S11 voice confirmation from a household member
 
 class ExtractionMethod(StrEnum):
     deterministic_parser; llm_extraction; human_entry; voice_transcript; rule_engine; ocr_llm
@@ -379,6 +380,7 @@ class Candidate(BaseModel):
     continuity: ContinuityReport
     fixes_material_issues: list[str]; introduces_material_issues: list[str]
     qualifies: bool
+    verdict_reasons: list[ReasonItem] = []   # R1: why this option was or wasn't recommended, each with evidence (S05 §6.1)
 
 class Confidence(StrEnum): high; medium; low
 class ReasonItem(BaseModel): code: str; text: str; evidence_ids: list[str]
@@ -422,6 +424,7 @@ class ApprovalSnapshot(BaseModel):
     max_payable_paise: Paise                # == terms.premium_paise (no tolerance)
     approved_by_member_token: str; approved_at: str; expires_at: str
     supersedes_approval_id: str | None
+    policyholder_confirmation_evidence_id: str | None = None   # R1: S11 voice or user_input evidence (S06 policyholder rule)
 
 class FinalTerms(BaseModel):
     quote_ref: str; terms: ComparableTerms; terms_hash: str
@@ -473,10 +476,17 @@ AUDIT_EVENT_TYPES = [
 class JobStatus(StrEnum): queued; running; succeeded; failed
 class Job(BaseModel): job_id: str; kind: str; status: JobStatus; result_ref: str | None; error: dict | None
 
-class VerificationTask(BaseModel):
-    verification_id: str; household_id: str; unknown_code: str; question: str
+class VerificationTask(BaseModel):   # R1: a household voice confirmation (S11), not an insurer call
+    verification_id: str; household_id: str
+    purpose: Literal["household_confirmation","pause_notice"]
+    callee_member_token: str
+    recommendation_id: str | None; candidate_id: str | None; approval_id: str | None
+    language: Literal["hi-IN","en-IN"]
+    channel: Literal["gnani_outbound_call","gnani_browser_session","fake"]
+    script: str                       # exactly what was spoken; tokens and relationship labels only
     status: Literal["pending","calling","completed","failed"]
-    answer: str | None; answer_structured: dict | None
+    outcome: Literal["confirmed","declined","unclear","no_answer"] | None
+    confidence: float | None          # 0..1
     evidence_id: str | None; transcript_ref: str | None; simulated_counterparty: bool
 ```
 

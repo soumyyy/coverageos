@@ -1,6 +1,7 @@
 # S07: Payments service (Pine Labs P3P)
 
-- **Wave:** 1. **Start first.** The sandbox is the biggest external unknown.
+- **Wave:** spike in **Wave 0** (now, in parallel with S00); build in Wave 1 as part of the **rail slice** with S06 and S10 (revised in R1). Pine is the main Round 2 rail.
+- **Without keys:** everything except S07.7 is built and tested in `mock` mode. Reading the live docs, the SDK APIs and the UAT endpoints is part of the spike and does not need keys.
 - **Depends on:** S00 (TS contracts and hash).
 - **Owns:** `services/payments/**`
 - **Human prerequisite:**
@@ -53,7 +54,7 @@ Write `services/payments/spike/README.md` recording what actually worked, with r
 
 If step 3 or 4 is blocked by end of day, raise it in Pine office hours and continue in `mock` mode. Don't stall S06, S09 or S10.
 
-## 5. Fallback, if OTM or P3P can't complete in sandbox by 29 Sep
+## 5. Fallback, if OTM or P3P can't complete in sandbox by 24 Sep
 
 - Use Pine's **standard Orders API with hosted checkout** in UAT, or **card pre-auth + capture**:
   - At approval: create an order or pre-auth for `max_payable_paise`. The user completes the sandbox checkout once.

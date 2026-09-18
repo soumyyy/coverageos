@@ -1,79 +1,115 @@
-# S11: Gnani verification call
+# S11: Gnani household voice confirmation
 
-- **Wave:** 3. Run the access spike in Wave 1 in parallel, time-boxed to half a day once credentials arrive.
-- **Depends on:** S00, S03 (evidence persistence via repo), S05 (`extra_evidence` resolution), S08 (routes).
+- **Revised in R1 (2026-09-19).** S11 no longer calls the insurer. It is a thin voice layer between CoverageOS and the household's elderly policyholder.
+- **Wave:** spike in Wave 0 (keys exist, half a day). Build in Wave 2.
+- **Depends on:** S00. S01 (`privacy.mask` for transcripts), S06 (approval creation reads the evidence), S08 (routes). Use fakes for all three until they land.
 - **Owns:** `services/core/app/verification/**`, `services/voice/**` (only if a separate process is needed), `docs/demo/voice-script.md`
-- **Human prerequisite:** Gnani API access via Ken or partner office hours. Answer Q4: is outbound calling or a voice agent available, or only STT/TTS? Is Hindi/Hinglish supported?
+- **Human prerequisites:**
+  - The Gnani spike answers Q4: are outbound calls (voice agent) available, or only STT/TTS? Is Hindi supported?
+  - A teammate's phone number in `.env` as `DEMO_CALLEE_PHONE`. That teammate plays the policyholder.
 
 ## 1. Purpose
 
-Keep the Round 1 promise: *"the agent refuses to recommend until one ambiguity is resolved; a Gnani call obtains clarification and stores it as attributable evidence; the decision changes."*
+Keep the Round 1 promise that voice is load-bearing, in the place where it matters to a family: **the person who owns the policy is often an elderly parent who will not open a web app.**
 
-V1 resolves **one unknown type**, `BONUS_TRANSFER_TERMS` (emitted by S04 for migrate and port): *"Will my accumulated loyalty/cumulative bonus carry over if I migrate to <product> at <SI>?"*
+Household A: the daughter (MEMBER_03) manages the policy, and her father (MEMBER_01, 64) is the policyholder. Before the daughter can approve a change, CoverageOS calls the father:
+1. It explains the chosen option in plain Hindi (or English): what changes, what continuity survives, what resets, the new premium, and the main downside.
+2. It asks for a yes or no.
+3. It confirms back what it heard.
+4. It stores the answer as attributable evidence, which S06 links to the approval.
+
+The call does not decide anything, and it never takes payment details. It informs the policyholder and records their consent.
 
 ## 2. Flow
 
 ```
-Scene 6 "Verify with insurer (voice)"
- → POST /api/verifications {household_id, recommendation_id, unknown_code}
- → VerificationTask(pending) + question built from template (tokens only, no PII)
- → voice session (option A or B) → transcript
- → structured extraction of transcript: {resolved: bool, answer: "carried"|"not_carried"|"partial"|"unclear", amount_or_percent?, conditions?, counterparty_label, said_at_offset_s}
- → Evidence(source_type=insurer_communication, method=voice_transcript, excerpt=<verbatim transcript lines>, confidence per extraction, captured_at)
- → VerificationTask(completed) → audit verification.completed
- → POST /policies/:id/analysis with extra_evidence → new Recommendation (confidence may change; unknown removed only if resolved=true)
+Scene 7 "Confirm with policyholder (voice)"
+ → POST /api/verifications {household_id, recommendation_id, candidate_id, purpose:"household_confirmation", callee_member_token:"MEMBER_01", language:"hi-IN"}
+ → VerificationTask(pending) + script built from a template (§3)
+ → voice session (option A or B, §4): speak script → listen → confirm back → listen
+ → raw transcript encrypted to data/voice/<verification_id>.json
+ → privacy.mask(transcript)  (names or numbers the callee says are tokenised before storage)
+ → classify outcome (§5): confirmed | declined | unclear | no_answer
+ → Evidence(source_type=household_communication, method=voice_transcript, excerpt=<masked answer lines>, confidence)
+ → VerificationTask(completed, outcome, evidence_id) → audit verification.completed
+ → scene 7 shows the outcome; "Approve" is enabled only if outcome = confirmed (or the in-app fallback is ticked)
 ```
 
+**Optional second touchpoint (build only if Wave 2 has time): `pause_notice`.** When the gate pauses (S06 `paused_terms_changed`), the same machinery places a short call: "The insurer changed the terms before payment. We did not pay. Your daughter will ask you again." It is informational only, and no outcome is required.
+
 **Attribution** (the Round 1 ask of "verifiable delegated representation"). Every voice evidence item stores:
-- the call/session id
-- start time
-- counterparty label (e.g. "Star Health customer care (simulated)")
-- the question asked
-- verbatim answer lines with timestamps
-- a sha256 of the audio or transcript file (stored in `data/voice/`)
-- whether the counterparty was simulated
+- the call or session id and the channel (`gnani_outbound_call`, `gnani_browser_session` or `fake`)
+- the start time and the language
+- the callee token and relationship label (MEMBER_01, "Father, policyholder")
+- the exact script that was spoken
+- the masked answer lines with timestamps
+- a sha256 of the raw transcript or audio file
+- `simulated_counterparty: true` in the demo, because a teammate plays the father
 
-## 3. Implementation options (choose after the spike; record the decision in `docs/demo/voice-script.md`)
+## 3. Script template (`verification/scripts.py`, deterministic, no LLM)
 
-- **Option A: Gnani voice agent places a real call** to a phone number answered by a **teammate role-playing the insurer helpdesk**, following a script.
-  - The agent speaks the question, listens, and confirms back ("So the bonus carries over in full, correct?").
-  - Transcript and recording are fetched through the Gnani API.
-- **Option B: Browser voice session** using Gnani STT and TTS.
-  - CoverageOS speaks the question through Gnani TTS in the web app.
-  - The teammate answers on a microphone; Gnani STT transcribes.
+- Built only from the Recommendation and the chosen Candidate: action, product display name, sum insured, premium, the top 2 `verdict_reasons`, the top "survives" and "resets" items from the ContinuityReport, and the main counter-risk.
+- It uses relationship labels ("aapki beti", "your daughter") and never names, phone numbers or policy numbers. `privacy.guard.assert_masked` runs on the script before the voice client receives it.
+- Money is spoken in Indian words ("das lakh", "ten lakh"). Formatting comes from one helper with tests.
+- Hindi and English templates live side by side. Keep each script under 45 seconds when spoken.
+- The final question is fixed: *"Kya aap is badlaav ke liye haan kehte hain? Kripya haan ya na boliye."* / *"Do you agree to this change? Please say yes or no."*
+- The confirm-back turn is fixed too: *"Maine suna: <haan/na>. Kya yeh sahi hai?"*
+- The Hindi text is written by a human in `docs/demo/voice-script.md` and read back once by a native speaker before 5 Oct.
+
+## 4. Voice channel options (choose after the spike; record the decision in `docs/demo/voice-script.md`)
+
+- **Option A: a Gnani voice agent places a real outbound call** to `DEMO_CALLEE_PHONE`, which a teammate answers as the father.
+  - The agent speaks the script, listens, and confirms back.
+  - The transcript (and recording, if available) is fetched through the Gnani API.
+- **Option B: a browser voice session** using Gnani TTS and STT.
+  - The web app speaks the script through Gnani TTS.
+  - The teammate answers into a microphone, and Gnani STT transcribes.
   - The same confirm-back turn happens.
-- **Both options** label the counterparty **simulated** in the UI and the evidence. **Never call a real insurer during the demo.**
-- **The answer content must be true:**
-  - Before the finale, a human calls the real insurer's helpdesk (or reads the migration clause) to learn the actual bonus-transfer answer.
-  - Record that finding in `docs/demo/voice-script.md` with its date and source.
-  - The role-play answer must match the finding. If the real answer is "not carried", the demo shows the decision reacting to that.
+- **Both options** label the callee "Simulated policyholder (teammate)" in the UI and in the evidence.
+- **Fallback, always available:** the approval screen has a checkbox, "I confirmed this with the policyholder in person". Ticking it creates `user_input` evidence. The payment path never depends on voice working.
 
-## 4. Interfaces
+## 5. Outcome classification (deterministic)
+
+- The input is the masked transcript lines spoken by the callee after the question.
+- Keyword rules, Hindi and English:
+  - `confirmed`: haan, haa, ji haan, theek hai, sahi hai, manzoor, yes, okay, agree.
+  - `declined`: nahi, na, mat karo, ruko, no, don't, stop.
+  - Anything else, or both kinds of word present: `unclear`.
+  - No speech within 10 seconds: `no_answer`.
+- The confirm-back answer must agree with the first answer. If it doesn't, the outcome is `unclear`.
+- Confidence: 0.9 when both turns agree, 0.6 otherwise. Only `confirmed` with confidence ≥ 0.8 satisfies S06.
+- No LLM in this module. It keeps the voice layer thin and testable.
+
+## 6. Interfaces
 
 ```python
 # verification/service.py
-def request(household_id, recommendation_id, unknown_code) -> VerificationTask
-def complete_from_transcript(verification_id, transcript: list[TranscriptLine], meta: CallMeta, llm: LLMAdapter | None) -> VerificationTask
-# verification/voice_client.py — thin wrapper over Gnani APIs (option A or B); FakeVoiceClient replays fixtures/voice/*.json
+def request(household_id, recommendation_id, candidate_id, purpose, callee_member_token, language) -> VerificationTask
+def complete(verification_id, transcript: list[TranscriptLine], meta: CallMeta) -> VerificationTask   # masks, classifies, writes evidence, audits
+# verification/voice_client.py
+class VoiceClient(Protocol):
+    def run(self, script: str, language: str) -> tuple[list[TranscriptLine], CallMeta]
+# GnaniOutboundClient (option A) or GnaniBrowserSession (option B), plus FakeVoiceClient, which replays fixtures/voice/*.json
 ```
 
-- **Transcript extraction:**
-  - LLM JSON schema with a verbatim excerpt; excerpts are verified against the transcript text (S02 matcher).
-  - Deterministic fallback: keyword rules ("carry forward", "will be carried", "retained" → carried; "will not", "lapse", "reset" → not_carried) with confidence 0.6, flagged for user confirmation.
-- `resolved = answer ∈ {carried, not_carried, partial}` and `confidence ≥ 0.8` (or user-confirmed).
+- `TranscriptLine = {speaker: "agent"|"callee", text, t_start_s, t_end_s}`.
+- S06 reads the result only through the `Evidence` and `VerificationTask` contracts.
 
-## 5. Acceptance tests
+## 7. Acceptance tests
 
-1. `FakeVoiceClient` "carried" transcript → evidence created, `resolved=true`. Re-analysis removes `BONUS_TRANSFER_TERMS`, and confidence moves medium → high for household A migrate (per S05 test 7).
-2. "unclear" transcript → `resolved=false`; the unknown remains; the UI shows "Insurer could not confirm".
-3. The transcript and question contain no vault raw values (guard).
-4. The evidence drawer renders the voice evidence with the simulated counterparty chip.
-5. **Spike deliverable:** `services/voice/spike/README.md` with a working API call sample (STT and/or outbound call) against real Gnani credentials.
+1. `FakeVoiceClient` "haan" + "haan, sahi hai" → outcome `confirmed`, confidence 0.9, evidence `household_communication` created, audit `verification.completed` appended.
+2. "nahi" → `declined`. S06 `create_approval` with this evidence raises `POLICYHOLDER_NOT_CONFIRMED`.
+3. "haan" then "nahi" in the confirm-back turn → `unclear`.
+4. The script for household A's chosen candidate contains no vault raw values (guard), and it contains the premium and the top verdict reason.
+5. A transcript in which the callee says a family member's real name is stored masked: the name becomes a `MEMBER_nn` token.
+6. The evidence drawer renders voice evidence with the "Simulated policyholder" chip, the channel, the script and the answer lines.
+7. **Spike deliverable:** `services/voice/spike/README.md` with a working API sample (an outbound call, or TTS + STT) against real Gnani credentials, a Hindi sample, and the option A/B decision.
 
-## 6. Do not build
+## 8. Do not build
 
-- Calling real insurers from the product.
-- Hindi UI.
-- Parent-facing voice assistant (post-finale).
-- Resolving unknowns other than `BONUS_TRANSFER_TERMS`.
+- Calling insurers, or any other third party.
+- Taking payment details, OTPs or medical disclosures over voice.
+- Free-form conversation or an LLM voice agent persona. The call follows the fixed script.
+- Resolving `unknowns` by voice. `BONUS_TRANSFER_TERMS` stays an unknown that the user acknowledges at approval.
+- A Hindi UI.
 - Storing call audio in git.

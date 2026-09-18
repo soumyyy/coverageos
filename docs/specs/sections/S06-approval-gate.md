@@ -1,7 +1,8 @@
 # S06: Approval snapshot, contract diff, payment gate
 
-- **Wave:** 2. The diff engine and state machine can start in Wave 1 against the S00 contracts.
-- **Depends on:** S00. Integration needs S05 (`Recommendation`), S07 (payments HTTP API) and S10 (insurer-sim HTTP API).
+- **Wave:** 1, as part of the **rail slice** with S07 and S10 (revised in R1). Build against `fixtures/api` recommendations; switch to real S05 output in Wave 2.
+- **Depends on:** S00. The rail slice needs S07 (payments HTTP API) and S10 (insurer-sim HTTP API), in mock mode at first. Integration needs S05 (`Recommendation`) and S11 (policyholder confirmation evidence).
+- **Rail slice exit (M1, 25 Sep):** `python -m app.gate demo --scenario match|room_rent_modified` takes the household A fixture recommendation through approval → consent → mandate → execute. `match` ends `paid` with a receipt (sandbox if the keys exist, otherwise mock); `room_rent_modified` ends `paused_terms_changed` with the diff printed. No UI and no ingestion are needed.
 - **Owns:** `services/core/app/gate/**`, `services/core/tests/gate/**`
 
 ## 1. Purpose
@@ -15,9 +16,14 @@ Pine Labs enforces the *amount* cap; CoverageOS enforces the *terms*. This is th
 ```python
 # gate/snapshot.py
 def build_comparable_terms(rec: Recommendation, candidate_id: str, policy: PolicyRecord, registry: CorpusRegistry) -> ComparableTerms
-def create_approval(rec, candidate_id, approved_by_member_token, acknowledged_unknowns, now) -> ApprovalSnapshot
+def create_approval(rec, candidate_id, approved_by_member_token, acknowledged_unknowns, now,
+                    policyholder_member_token, policyholder_confirmation: Evidence | None) -> ApprovalSnapshot
     # candidate_id may be any eligible candidate (the user may override the recommendation); raises CandidateNotEligible otherwise
     # raises UnacknowledgedUnknowns if any unknown of the chosen candidate is not in acknowledged_unknowns
+    # policyholder rule (R1): if approved_by_member_token != policyholder_member_token, policyholder_confirmation is required:
+    #   household_communication evidence from S11 with outcome confirmed and confidence >= 0.8 for this candidate,
+    #   or user_input evidence from the in-app "confirmed in person" checkbox; otherwise raises PolicyholderNotConfirmed
+    # the evidence id is stored in ApprovalSnapshot.policyholder_confirmation_evidence_id
 
 # gate/diff.py  (pure)
 def diff_terms(approved: ComparableTerms, final: ComparableTerms) -> TermDiff
@@ -112,7 +118,6 @@ any non-terminal --cancel--> cancelled ;  any non-terminal past expires_at --> e
 1. **diff_terms on the scenarios:**
    - `match` → matched, 0 changes.
    - `room_rent_modified` (any_room → single_private_ac, premium −7%) → not matched. Changes are `room_rent` (material, worse) and `premium_paise` (informational, better).
-   - `bonus_reduced_after_claim` → not matched (cumulative_bonus down).
    - `port_underwriting_loading` (premium +18%) → not matched.
    - `version_revised` (UIN only) → matched, with 1 informational change.
 2. **Hash stability:** building ComparableTerms twice with list orders shuffled gives the same `terms_hash`.
@@ -121,6 +126,8 @@ any non-terminal --cancel--> cancelled ;  any non-terminal past expires_at --> e
 5. **Illegal transitions:** e.g. `approved → paying` raises.
 6. **Gate token:** a tampered amount → verification fails; an expired token → fails.
 7. **Unacknowledged unknowns:** create_approval without acknowledging `TARGET_UNDERWRITING` raises.
+9. **Policyholder confirmation:** approved by MEMBER_03 with no confirmation → `PolicyholderNotConfirmed`; with S11 `declined` evidence → raises; with `confirmed` evidence or `user_input` fallback evidence → the snapshot carries the evidence id; approved by MEMBER_01 (the policyholder) → no confirmation needed.
+10. **Rail slice CLI:** the `demo` command runs both scenarios end to end against the S07 and S10 mock modes (vitest-free; pytest starts both services as subprocesses).
 8. **Retry after payment_failed** calls insurer-sim final terms again (the mock counts calls).
 
 ## 8. Do not build

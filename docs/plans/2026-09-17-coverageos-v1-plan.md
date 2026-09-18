@@ -2,11 +2,13 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement plans task by task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** A locally running vertical slice by the 6 Oct 2026 freeze:
+**Goal:** One complete, locally running demo (household A) by the 6 Oct 2026 freeze:
 1. Upload → privacy gate → policy reconstruction → Insurance Memory.
-2. Continuity proof → RENEW / MODIFY-MIGRATE / PORT with evidence.
-3. Approval → final-terms re-check → Pine P3P payment or pause → memory update.
-4. One Gnani verification call.
+2. Continuity proof → current policy vs 3 alternatives → RENEW / MODIFY-MIGRATE / PORT, with evidence-backed reasons for every option.
+3. Gnani voice call: explain the choice to the elderly policyholder and record the confirmation.
+4. Approval → final-terms re-check → Pine P3P payment or pause → memory update.
+
+**Revision R1 (2026-09-19):** Pine (with the gate and insurer-sim) is built first as a rail slice. Gnani is a thin household voice layer. The corpus is 4 core products. Household A is the only demo path. Claim Mode is deck-only. See the master spec's "Revision R1" section.
 
 **Architecture:** Four local services.
 - Python FastAPI `core` holds all reasoning. Deterministic engines; the LLM writes prose only.
@@ -100,23 +102,24 @@ tests/e2e/   docs/demo/                 S12 (scenarios.md → S10, voice-script.
 
 | Wave | Dates | Sections (parallel within wave) | Exit milestone |
 |---|---|---|---|
-| 0 | Sep 18–19 | S00 | **M0:** contracts merged; `make setup && make test` green; fixtures A and B exist |
-| 1 | Sep 20–26 | S07 spike **first**, S10, S01, S02, S04, S08 (skeleton + audit + fixture mode), S09 (mock API) | **M1 (Sep 26):** privacy masks A; corpus has ≥ 6 products Tier-A verified; continuity goldens pass; web renders all 10 scenes on mocks; one Pine sandbox P3P cycle recorded (or fallback decided) |
-| 2 | Sep 26–Oct 1 | S03, S05, S06, S08 integration, S09 integration | **M2 (Oct 1):** E3 happy path passes against real services (`PINE_MODE=sandbox` or fallback). **This build is submittable.** |
-| 3 | Oct 1–6 | S11, S12, gate scenarios in UI, polish | **M3 (Oct 6, freeze):** E1–E8 green; demo pack done; recorded backup |
+| 0 | Sep 19–20 | S00; **in parallel:** S07.1 Pine spike, S11.1 Gnani spike | **M0:** contracts merged; `make setup && make test` green; fixtures exist. Both spike READMEs started. |
+| 1 | Sep 20–25 | **Rail slice first:** S07, S10, S06. In parallel: S04, S01, S02 (4 core products), S08 (skeleton + audit + fixture mode), S09 (mock API) | **M1 (Sep 25):** `python -m app.gate demo` pays the household A fixture (`match`) and pauses it (`room_rent_modified`); one Pine sandbox P3P cycle recorded, **or the fallback decided by Sep 24**; privacy masks A; continuity goldens pass; web renders all 10 scenes on mocks; Gnani option A/B chosen |
+| 2 | Sep 25–Oct 1 | S03, S05, S11 (voice layer), S08 integration, S09 integration | **M2 (Oct 1):** E3 happy path, including the voice confirmation, passes against real services (`PINE_MODE=sandbox` or fallback); 4 core products Tier-A verified and quoted. **This build is submittable.** |
+| 3 | Oct 1–6 | S12, gate scenarios in UI, polish; expansion products only if S12 is green | **M3 (Oct 6, freeze):** E1–E8 green; demo pack done; recorded backup |
 | — | Oct 7–9 | rehearsal, deck | — |
 
 **Dependency graph:**
 
 ```
-S00 ─┬─ S01 ─┐
-     ├─ S02 ─┼─ S03 ─┐
-     ├─ S04 ─┴───────┼─ S05 ─┐
-     ├─ S07 ─────────┼───────┼─ S06 ─┐
-     ├─ S10 ─────────┘       │       ├─ S12
-     ├─ S08 ─────────────────┴───────┤
-     ├─ S09 ─────────────────────────┤
-     └────────────── S03+S08 ── S11 ─┘
+rail slice (Wave 1, first):  S07 + S10 ── S06 ──────────────┐
+                                             │                │
+S00 ─┬─ S01 ─┐                               │                │
+     ├─ S02 ─┼─ S03 ─┐                       │                ├─ S12
+     ├─ S04 ─┴───────┴─ S05 ── (real recs) ──┘                │
+     ├─ S08 ──────────────────────────────────────────────────┤
+     ├─ S09 ──────────────────────────────────────────────────┤
+     └─ S01 + S06 + S08 ── S11 (voice) ───────────────────────┘
+S07.1 and S11.1 spikes do not need S00; they start now.
 ```
 
 ---
@@ -154,13 +157,13 @@ Each section's detailed plan expands these tasks into test-first steps. Task bou
 
 | # | Task | Tests (S02 §6) |
 |---|---|---|
-| S02.1 | `manifest.yaml` + `insurers.yaml` from the shortlist; `fetch` command with UIN-in-PDF check | 1 |
+| S02.1 | `manifest.yaml` (with `tier: core\|expansion\|reserve`) + `insurers.yaml` from the shortlist; `fetch` command with UIN-in-PDF check, default `--tier core` | 1 |
 | S02.2 | Page text store + excerpt verifier | 2 |
 | S02.3 | Extraction command (grouped prompts, CIS-first merge, caching); uses the S05 LLM adapter interface (stub until merged) | extraction on corpus_min with FakeLLM |
 | S02.4 | `verify` interactive CLI → `terms.verified.json` | CLI test with scripted input |
 | S02.5 | `quote add`, `network add`, `status`, `lint` | 4, 6 |
 | S02.6 | `CorpusRegistry` incl. `match()` | 3 |
-| S02.7 | Run fetch and extract on the real 10; hand to humans for verification; golden spot checks after verification | 5 |
+| S02.7 | Run fetch and extract on the **4 core products**; hand to humans for verification; golden spot checks after verification. Expansion products only after M3. | 5 |
 
 ### S03: Extraction, reconstruction, memory
 
@@ -193,28 +196,30 @@ Each section's detailed plan expands these tasks into test-first steps. Task bou
 | S05.3 | Hard constraints | part of 1–3 |
 | S05.4 | Effective co-pay + dimension comparison + material issues | 5 |
 | S05.5 | Decision rules + confidence + inputs_hash + `analyse()` | 1, 2, 3, 4, 6, 7 |
+| S05.5b | Verdict reasons for every candidate, each with evidence (§6.1) | 11 |
 | S05.6 | Explanation template + LLM + validator | 8, 9 |
 
-### S06: Approval and gate
+### S06: Approval and gate (Wave 1, rail slice)
 
 | # | Task | Tests (S06 §7) |
 |---|---|---|
 | S06.1 | ComparableTerms builder + sorting + hash; emit `fixtures/comparable_terms_vectors.json` | 2 |
 | S06.2 | `diff_terms` + message templates | 1 |
 | S06.3 | Gate token issue/verify; emit `fixtures/gate_token_vectors.json` | 6 |
-| S06.4 | Approval creation (eligibility, unknown acknowledgement) | 7 |
+| S06.4 | Approval creation (eligibility, unknown acknowledgement, **policyholder confirmation rule**) | 7, 9 |
 | S06.5 | State machine + clients (httpx, mocked) + amount guard + concurrency | 3, 4, 5, 8 |
+| S06.6 | Rail slice CLI `python -m app.gate demo --scenario …` against S07/S10 (mock, then sandbox) on the household A fixture recommendation | 10 |
 
-### S07: Payments (Pine)
+### S07: Payments (Pine), main rail: spike in Wave 0, build in the Wave 1 rail slice
 
 | # | Task | Tests (S07 §7) |
 |---|---|---|
-| S07.1 | **Sandbox spike** (1 day) → `spike/README.md` | recorded samples |
+| S07.1 | **Sandbox spike** (1 day; start now; read docs and SDKs even before keys arrive) → `spike/README.md` | recorded samples |
 | S07.2 | Fastify skeleton, SQLite store, mode switch, mock Pine + mock Grantex | 1 (mock) |
 | S07.3 | Consents + mandates (sandbox + mock) | 5 |
 | S07.4 | Gate token verification (TS) against Python vectors | 2, 3, 6 |
 | S07.5 | P3P client execute flow + idempotency + debit polling + webhooks | 1, 4 |
-| S07.6 | Fallback checkout mode (only if the spike fails by Sep 29) | fallback test |
+| S07.6 | Fallback checkout mode (only if the spike fails by **Sep 24**) | fallback test |
 | S07.7 | Sandbox smoke run, save receipt | 7 |
 
 ### S08: API, audit, DB
@@ -236,29 +241,30 @@ Each section's detailed plan expands these tasks into test-first steps. Task bou
 | S09.1 | Next.js app shell, stepper, audit timeline (SSE), MSW mocks from fixtures, `formatINR` | 4 |
 | S09.2 | Evidence drawer (corpus, user doc, rule, voice) | 2 |
 | S09.3 | Scenes 1–3 | 1 (partial) |
-| S09.4 | Scenes 4–6 (constraints editor, compare, decide, "Choose this instead") | 1 (partial) |
-| S09.5 | Scenes 7–10 (approve + consent/QR, gate paused panel, pay receipt, memory tranche timeline) | 3, 6 |
+| S09.4 | Scenes 4–6 (constraints editor, compare with current + 3 alternatives and "Why this / Why not this" per option, decide, "Choose this instead") | 1 (partial), 2 |
+| S09.5 | Scenes 7–10 (approve + policyholder voice panel + consent/QR, gate paused panel, pay receipt, memory tranche timeline) | 3, 6 |
 | S09.6 | Operator panel + error/blocked states | — |
 | S09.7 | Integration against the real API | 5 |
 
-### S10: Insurer-sim
+### S10: Insurer-sim (Wave 1, rail slice)
 
 | # | Task | Tests (S10 §6) |
 |---|---|---|
 | S10.1 | Fastify skeleton, corpus + quote loader, quote store | — |
 | S10.2 | TS ComparableTerms builder (product-derived fields) against S06 vectors | 1 |
-| S10.3 | Scenario engine + `docs/demo/scenarios.md` | 2, 3, 6 |
+| S10.3 | Scenario engine (`match`, `room_rent_modified`, `port_underwriting_loading`, `version_revised`) + `docs/demo/scenarios.md` | 2, 3, 6 |
 | S10.4 | P3P merchant route (mock, then sandbox per the S07 spike) + terms-hash check | 4, 5 |
 
-### S11: Gnani verification
+### S11: Gnani household voice confirmation (spike in Wave 0, build in Wave 2)
 
-| # | Task | Tests (S11 §5) |
+| # | Task | Tests (S11 §7) |
 |---|---|---|
-| S11.1 | Gnani access spike (half a day) → choose option A or B | 5 |
-| S11.2 | VerificationTask service + question template + FakeVoiceClient | 3 |
-| S11.3 | Transcript extraction (LLM + keyword fallback) → evidence → re-analysis | 1, 2 |
-| S11.4 | Real voice client (option A or B) + UI button + drawer rendering | 4 |
-| S11.5 | Human: confirm the real bonus-transfer answer; write voice-script.md | — |
+| S11.1 | Gnani access spike (half a day; keys exist) → Hindi sample, choose option A or B | 7 |
+| S11.2 | Script templates (Hindi + English, money in words, guard) + FakeVoiceClient | 4 |
+| S11.3 | `request` / `complete`: transcript masking, outcome classifier, evidence, audit | 1, 2, 3, 5 |
+| S11.4 | Real voice client (option A or B) + scene 7 panel + drawer rendering | 6 |
+| S11.5 | Human: write and native-check the Hindi script in `docs/demo/voice-script.md`; rehearse with the teammate who plays the father | — |
+| S11.6 | Optional, only if Wave 2 has time: `pause_notice` call on gate pause | — |
 
 ### S12: E2E and demo pack
 
@@ -267,7 +273,7 @@ Each section's detailed plan expands these tasks into test-first steps. Task bou
 | S12.1 | Playwright harness: start all services, reset, invariant checks | §3 |
 | S12.2 | E3, E8 (happy path, LLM off) | E3, E8 |
 | S12.3 | E1, E2, E6 (hero pause, re-approve, version revised) | E1, E2, E6 |
-| S12.4 | E4, E5, E7 | E4, E5, E7 |
+| S12.4 | E4 (policyholder voice), E5, E7 | E4, E5, E7 |
 | S12.5 | `make demo`, hardening checklist, sandbox run E9 | §4 |
 | S12.6 | Demo pack docs + recorded backup | §5 |
 
@@ -279,19 +285,22 @@ These are tracked in `tasks/todo.md`. If one is late, keep going in mock mode an
 
 | Needed by | Human task | Unblocks |
 |---|---|---|
-| Sep 19 | Pine test-mode keys, merchant id, Grantex access; book office hours | S07.1 |
+| **Sep 19 (today, most urgent)** | Pine test-mode keys, merchant id, Grantex access into `.env` (all still empty); book office hours | S07.1, S07.7, the rail slice in sandbox mode |
+| Sep 20 | A teammate's phone number as `DEMO_CALLEE_PHONE`; that teammate plays the father | S11 option A |
+| Sep 20 | A Gemini or OpenAI key in `.env` (still empty; everything has a fallback) | S02.3 extraction, S05.6 explanation |
 | ~~Sep 20~~ done 18 Sep | Gnani API keys obtained; capability questions answered during the S11.1 spike | S11.1 |
-| Sep 22 | ICICI Elevate PDF via browser, or decide to swap in Tata AIG | S02.7 |
-| Sep 24 | Quote capture: persona A (5L and 10L) × 10 products, persona B (5L) × Care products | S05 real outcomes |
-| Sep 25 | Network capture for 2–3 Mumbai hospitals | D8 constraint |
-| Sep 26 | Tier A verification for all products (`python -m app.corpus verify`) | S05 scoring |
-| Oct 3 | Real answer on bonus transfer for Star FHO → Super Star migration | S11.5 |
+| Sep 22 | Second read: Star FHO room-rent SI bands | S02 verification |
+| Sep 24 | Quote capture: persona A × 4 core products × 5L and 10L (8 screenshots) | S05 real outcomes |
+| Sep 25 | Network capture for 2–3 Mumbai hospitals at Star, HDFC ERGO and Care | D8 constraint |
+| Sep 26 | Tier A verification for the 4 core products (`python -m app.corpus verify`, about 2 hours) | S05 scoring |
+| Oct 3 | Hindi voice script written and checked by a native speaker; live rehearsal of the call | S11.5 |
+| Oct 3 (optional) | Real answer on bonus transfer for Star FHO → Super Star (for the deck and the acknowledged unknown) | deck |
 | Oct 5 | 5–10 consented interviews summarised | deck Evidence |
 
 ---
 
 ## 5. Self-review record
 
-- **Spec coverage:** every S00–S12 acceptance test maps to a task above. Success criteria 1–9 in the master spec map to S12 E1–E9 and the §3 invariants.
+- **Spec coverage:** every S00–S12 acceptance test maps to a task above. Success criteria 1–10 in the master spec map to S12 E1–E9 and the §3 invariants (criterion 8 → E4; criterion 10 → invariant 3 and S05 test 11).
 - **Placeholders:** none in the task tables. Per-section code lives in the detailed plans, and each section's first task is to write that plan from a fully specified sheet.
 - **Name consistency:** interfaces referenced here (`assert_masked`, `apply_action_to_ledgers`, `evaluate`, `analyse`, `diff_terms`, `issue_gate_token`, `CorpusRegistry.match`) match the section sheets.

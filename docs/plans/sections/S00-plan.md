@@ -15,6 +15,8 @@
 
 **Spec:** `docs/specs/sections/S00-contracts-and-skeleton.md` and master spec `docs/specs/2026-09-17-coverageos-v1-design.md` §10.
 
+> **R1 note (2026-09-19):** after S00.7, commit `75236a6` added the R1 contract fields (`SourceType.household_communication`, `Candidate.verdict_reasons`, `ApprovalSnapshot.policyholder_confirmation_evidence_id`, and the household-confirmation `VerificationTask`). The builders in this plan's S00.5 code are superseded by the committed `builders.py`. S00.8 is unaffected: it uses the builders as they are.
+
 ## Global Constraints
 
 - Money: integer paise. Dates: `YYYY-MM-DD` strings. Timestamps: ISO 8601 UTC.

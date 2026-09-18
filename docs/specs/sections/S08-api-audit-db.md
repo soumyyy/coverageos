@@ -68,11 +68,11 @@ JSON columns store the contract models (validated on read and write). Tables:
 | `POST /approvals/:id/execute` | — | `{job_id}` → GateRecord | S06 execute |
 | `POST /approvals/:id/reapprove` | `{approved_by_member_token, acknowledged_unknowns}` | GateRecord | S06 |
 | `POST /approvals/:id/cancel` | `{reason}` | GateRecord | S06 |
-| `POST /verifications` | `{household_id, recommendation_id, unknown_code}` | VerificationTask | S11 |
+| `POST /verifications` | `{household_id, recommendation_id, candidate_id, purpose, callee_member_token, language}` (R1) | VerificationTask; the call runs as a job with SSE progress | S11 |
 | `GET /verifications/:id` | — | VerificationTask | S11 |
 | `GET /households/:id/audit` | `?after_seq` | `[AuditEvent]` + `{chain_ok}` | |
 | `GET /identity/:household_id/:token` | — | `{display_value}` | **Local-display only.** Enabled only when `ALLOW_REVEAL=1`. Never used by other services. |
-| `POST /demo/reset` | `{scenario_set?}` | `{household_ids}` | Wipes `data/`, seeds households A and B from fixtures, sets insurer-sim scenario. Only when `DEMO_MODE=1`. |
+| `POST /demo/reset` | `{scenario_set?}` | `{household_ids}` | Wipes `data/`, seeds household A from fixtures (R1: the only demo household), sets insurer-sim scenario. Only when `DEMO_MODE=1`. |
 | `GET /health` | — | `{ok, llm, pine_mode, corpus_verified_count}` | |
 
 - A background poller (every 2s) checks payments `/mandates/:id` for approvals in `mandate_pending` and calls `on_mandate_active`.

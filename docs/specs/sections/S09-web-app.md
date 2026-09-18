@@ -39,13 +39,13 @@ Routes live under `/case/[householdId]/…`.
 
 | # | Route | Shows | Actions / API |
 |---|---|---|---|
-| 1 | `upload` | Drop zone (PDF/image) plus "Use demo household A/B" | `POST /documents` → subscribe to job SSE; progress list animates from events |
+| 1 | `upload` | Drop zone (PDF/image) plus "Use demo household A" | `POST /documents` → subscribe to job SSE; progress list animates from events |
 | 2 | `privacy` | "Detected and protected" (category counts) vs "Retained for analysis"; side-by-side masked page text with token highlights | `GET /documents/:id/privacy-report`, `/masked` |
 | 3 | `reconstruct` | Insurer, product, UIN, **match status badge** (exact / version mismatch warning), wording source with doc link; "N fields need your confirmation" form | `GET /policies/:id`, `POST /policies/:id/confirmations` |
 | 4 | `audit` | Current cover strengths and weaknesses (material issues with evidence chips); **Continuity card**: coverage since, months served, moratorium ✓, PED/specific waits per member; renewal countdown; household constraints editor | `GET /households/:id/memory`, `PUT constraints` |
-| 5 | `compare` | "10 screened → N eligible → K qualifying". For each qualifying or nearest candidate: **Improves / Worsens / Unknown** lists, hard-constraint pass/fail row, **What survives / What resets / What's uncertain** (from ContinuityReport), price impact. Ineligible products collapse with reasons. **No scores.** Eligible non-recommended candidates have a "Choose this instead" action. It leads to scene 7 with a banner, "You are choosing differently from the recommendation", listing that candidate's material issues and unknowns. The human decides; the gate still applies. | `POST /policies/:id/analysis` (job) → `GET /recommendations/:id` |
-| 6 | `decide` | Big action label (RENEW / MODIFY-MIGRATE / PORT), reasons with evidence, main downside, confidence, unknowns. Each unknown with `resolvable_by=insurer_call` has a **"Verify with insurer (voice)"** button (S11). Explanation text with an "LLM" or "Template" source note. "Why?" opens the decision trace. | `GET /recommendations/:id`, `POST /verifications` |
-| 7 | `approve` | Summary of exactly the ComparableTerms to be approved (human-readable) + terms-hash fingerprint (first 8 chars); checkboxes to acknowledge each unknown; approver select (household manager); "Approve and authorise up to ₹X" | `POST /recommendations/:id/approvals` → shows Grantex consent link, then the OTM QR/deep link and polls `GET /approvals/:id` until `ready` |
+| 5 | `compare` | **The current policy and its 3 alternatives, side by side** (R1): "5 options checked → N eligible → K qualifying". Every option card has a **"Why this" / "Why not this"** list from `Candidate.verdict_reasons`, each item with its evidence chip. For each candidate: **Improves / Worsens / Unknown** lists, hard-constraint pass/fail row, **What survives / What resets / What's uncertain** (from ContinuityReport), price impact. Ineligible products collapse with reasons. **No scores.** Eligible non-recommended candidates have a "Choose this instead" action. It leads to scene 7 with a banner, "You are choosing differently from the recommendation", listing that candidate's material issues and unknowns. The human decides; the gate still applies. | `POST /policies/:id/analysis` (job) → `GET /recommendations/:id` |
+| 6 | `decide` | Big action label (RENEW / MODIFY-MIGRATE / PORT), reasons with evidence, main downside, confidence, unknowns. Explanation text with an "LLM" or "Template" source note. "Why?" opens the decision trace, where each rule shows its citation. | `GET /recommendations/:id` |
+| 7 | `approve` | Summary of exactly the ComparableTerms to be approved (human-readable) + terms-hash fingerprint (first 8 chars); checkboxes to acknowledge each unknown; approver select (household manager). **Policyholder confirmation panel** (S11, R1): "Confirm with Father (voice)" button → live call status → the script that was spoken and his answer lines → outcome chip (Confirmed / Declined / Unclear) with a "Simulated policyholder" chip. Fallback checkbox: "I confirmed this with the policyholder in person." "Approve and authorise up to ₹X" is enabled only when the policyholder has confirmed (or the approver is the policyholder). | `POST /verifications`, `GET /verifications/:id`, `POST /recommendations/:id/approvals` → shows Grantex consent link, then the OTM QR/deep link and polls `GET /approvals/:id` until `ready` |
 | 8 | `gate` | "Checking final contract with insurer…" (Simulated insurer chip). **MATCH:** green, proceed. **PAUSED:** a large panel: *"Payment paused. You approved: X. Final policy: Y. This materially changes the decision. Fresh approval required."* Change list with severity; buttons: Re-approve with new terms / Cancel | `POST /approvals/:id/execute` (job SSE) → `GET /approvals/:id`; `reapprove`, `cancel` |
 | 9 | `pay` | Pine payment progress → receipt card (amount, Pine order id, receipt signature excerpt, mode chip: Sandbox / Simulated / Checkout fallback) | from GateRecord |
 | 10 | `memory` | Updated Insurance Memory: new policy version, tranches timeline per member (visual: base since 2019 + enhanced since 2026), next renewal date + "portability window opens on …", evidence archived count; audit chain verified ✓ | `GET /households/:id/memory`, `/audit` |
@@ -54,7 +54,7 @@ Routes live under `/case/[householdId]/…`.
 - **Corpus evidence:** page PNG, highlighted excerpt text, clause, "verified by human" badge, source URL.
 - **User doc evidence:** masked page text with the excerpt highlighted.
 - **Rule evidence:** rule id, citation, description.
-- **Voice evidence** (S11): transcript excerpt, call time, counterparty label, "Simulated counterparty" chip if applicable.
+- **Voice evidence** (S11): channel, call time, language, callee relationship, the script spoken, the masked answer lines, the outcome, and the "Simulated policyholder" chip.
 
 **Operator panel** (demo only, `DEMO_MODE=1`, toggled with `Ctrl+Shift+D`):
 - Reset demo (`POST /demo/reset`).
@@ -83,5 +83,7 @@ Routes live under `/case/[householdId]/…`.
 - A chat interface.
 - Mobile-first layouts (desktop 1440px is the demo target; basic responsiveness only).
 - Dark mode.
-- i18n (Hindi comes with Gnani after the finale).
+- i18n. Hindi is spoken in the S11 voice call only; the UI stays English.
+- Claim Mode screens (future vision only, R1).
+- A household B demo path (test fixture only, R1).
 - Charts beyond the tranche timeline.

@@ -6,13 +6,15 @@
 
 ## 1. Purpose
 
-Build a small, versioned, **human-verified** library of 10 real products: documents, extracted terms with page-level evidence, quote snapshots and network captures. Provide a read-only registry for the rest of core.
+Build a small, versioned, **human-verified** library of real products: documents, extracted terms with page-level evidence, quote snapshots and network captures. Provide a read-only registry for the rest of core.
+
+**R1 (2026-09-19): 4 core products first** (master spec §7): `star-fho`, `star-superstar`, `hdfc-myoptima-secure`, `care-supreme`. They must be fetched, extracted, Tier-A verified and quoted before M2. The other products stay in the manifest as `tier: expansion` or `tier: reserve` and are processed only after M3. Depth on 4 products beats breadth on 10.
 
 ## 2. Layout
 
 ```
 corpus/
-  manifest.yaml                      # 10 products + 2 reserves (from docs/research/2026-09-17-corpus-shortlist.md)
+  manifest.yaml                      # 4 core + 6 expansion + 2 reserves, each with tier: core|expansion|reserve
   insurers.yaml                      # insurer_id, legal name, aliases (for allowlist + fuzzy match), uin_prefix e.g. SHA
   products/<product_id>/
     docs/{wording,cis,prospectus,brochure}.pdf   # committed (public docs; keep total repo < 150MB — skip prospectus if > 20MB)
@@ -30,7 +32,7 @@ corpus/
 
 | Command | Behaviour |
 |---|---|
-| `fetch [--product ID]` | Downloads the URLs from the manifest with a browser User-Agent. Sources that block downloads (ICICI) print "manual download required: place file at …". Computes sha256 and pages, extracts `uin_in_pdf` with the regex `\b[A-Z]{3}HLIP\d{5}V\d{6}\b` (mode across pages), writes `documents.json` and page text. **Warns if `uin_in_pdf` ≠ the manifest UIN** and does not overwrite the manifest. |
+| `fetch [--product ID] [--tier core\|expansion\|all]` | Every pipeline command defaults to `--tier core`. Downloads the URLs from the manifest with a browser User-Agent. Sources that block downloads (ICICI) print "manual download required: place file at …". Computes sha256 and pages, extracts `uin_in_pdf` with the regex `\b[A-Z]{3}HLIP\d{5}V\d{6}\b` (mode across pages), writes `documents.json` and page text. **Warns if `uin_in_pdf` ≠ the manifest UIN** and does not overwrite the manifest. |
 | `extract [--product ID]` | Runs structured extraction (§4) and writes `terms.extracted.json` and `evidence.json`. |
 | `verify --product ID` | Interactive review of Tier A fields first, then Tier B. For each field it shows: value, evidence excerpt, page number, `excerpt_verified`, and a command to open the page PNG. Keys: `a` accept, `e` edit (JSON editor with schema validation), `u` mark unknown, `s` skip. On completion it writes `terms.verified.json`, sets `tier_a_verified` when every Tier A field is accepted or edited, and records `verified_by` (from `git config user.name`) and `verified_at`. |
 | `quote add` | Prompts for the QuoteSnapshot fields, copies the screenshot into `quotes/`, and validates against the schema. |
@@ -85,7 +87,7 @@ class CorpusRegistry:
 
 ## 6. Acceptance tests
 
-1. `fetch` for the 9 downloadable products gives `uin_in_pdf == manifest.uin`. This is a network test, marked `@pytest.mark.network`.
+1. `fetch --tier core` gives `uin_in_pdf == manifest.uin` for all 4 core products. This is a network test, marked `@pytest.mark.network`.
 2. Excerpt verifier:
    - A known verbatim sentence from `fixtures/corpus_min` page text → verified.
    - A paraphrase → not verified.
@@ -95,15 +97,15 @@ class CorpusRegistry:
    - `SHAHLIP26046V082425` (older version) with insurer "Star Health" and product "Family Health Optima" → `family_version_mismatch`
    - an unknown insurer → unmatched
 4. `lint` passes on `fixtures/corpus_min` and fails on a seeded bad fixture: a Tier A field backed only by `agent_inference`.
-5. **Golden spot-checks** (after the human verifies): Star FHO room rent at SI 5L = `per_day_amount` ₹5,000 with proportionate deduction; co-pay includes `entry_age_gte 61, 20%, mandatory`. Super Star room rent = `any_room`. Care base NCB reduces after a claim.
+5. **Golden spot-checks** (after the human verifies): Star FHO room rent at SI 5L = `per_day_amount` ₹5,000 with proportionate deduction; co-pay includes `entry_age_gte 61, 20%, mandatory`. Super Star room rent = `any_room`, with the optional Room Rent Modification cover recorded as evidence (PW p.31). my:Optima Secure and Care Supreme have no room-rent cap.
 6. `status` renders without error for partially complete products.
 
 ## 7. Human dependencies
 
-- Downloading ICICI Elevate in a browser, or swapping in Tata AIG.
-- The second-read items.
-- Running `verify` for all 10 products (Tier A is 14 fields × 10 products; budget about 4–6 hours).
-- Quote capture and network capture.
+- The second-read item for the core set: Star FHO room-rent SI bands.
+- Running `verify` for the 4 core products (Tier A is 14 fields × 4 products; budget about 2 hours).
+- Quote capture (persona A × 4 products × 5L and 10L) and network capture (Star, HDFC ERGO, Care).
+- Expansion products (ICICI browser download, the other second-read items) only after M3.
 
 ## 8. Do not build
 
