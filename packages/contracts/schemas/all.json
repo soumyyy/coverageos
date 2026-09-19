@@ -3040,9 +3040,33 @@
           "title": "Amount Paise",
           "type": "integer"
         },
+        "checkout_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Checkout Url"
+        },
         "created_at": {
           "title": "Created At",
           "type": "string"
+        },
+        "failure_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Failure Code"
         },
         "mode": {
           "enum": [
