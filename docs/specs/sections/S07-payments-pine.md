@@ -42,6 +42,22 @@ This service never decides *whether* to pay. That is S06's job.
 - **`mock`:** a deterministic in-process fake with the same interfaces, for tests and offline dev. Consent is auto-granted after 1s, the mandate goes active after 2s, and the receipt is signed with a local key. Receipt `mode:"mock"`, and **the UI must show a "Simulated payment" chip.**
 - **`fallback_checkout`:** see §5.
 
+## 3.1 Spike findings (2026-09-19, `services/payments/spike/README.md`)
+
+Confirmed live against UAT with the test-mode keys:
+- The client_credentials token works (`POST /api/auth/v1/token`).
+- An OTM mandate can be created and returns PENDING. Its approval link is a hosted checkout page, not a UPI intent.
+- The P3P 402 challenge is generated, but Pine's token step returns 409 `AUTHORIZATION_NOT_ACTIVE` until the mandate is approved. **How to approve a mandate in UAT is unproven. This is the main risk.**
+- Card pre-auth is disabled on this merchant (`PRE_AUTH_DISABLED`). The fallback in §5 needs Pine to enable it.
+
+From SDK source and docs:
+- There is no metadata on Grantex grants or tokens. **Terms binding is a CoverageOS convention:** bind through the signed challenge's `resource` field plus our `X-CoverageOS-Terms-Hash` header (this answers open question Q2).
+- Receipts are unsigned base64url JSON. Webhooks use HMAC-SHA256 over `id.timestamp.body`.
+- An OTM allows one capture, then closes. A failed capture cannot be retried on the same mandate; a retry needs a new mandate.
+- A local 402 cycle passes 17/17 checks with only Pine's HTTP endpoints stubbed (`npm run proof` in the spike folder). Reuse its code for the mock mode.
+- Blocked: Grantex (no API key yet; the SDK's sandbox host does not resolve in DNS).
+- Decision date: if OTM approval is not working by 24 Sep, switch to the §5 fallback.
+
 ## 4. Sandbox spike (do this first, time-boxed to 1 day)
 
 Write `services/payments/spike/README.md` recording what actually worked, with request and response samples (secrets redacted):

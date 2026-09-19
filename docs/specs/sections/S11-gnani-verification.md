@@ -58,7 +58,7 @@ Scene 7 "Confirm with policyholder (voice)"
 
 ## 4. Voice channel options
 
-**Decision (S11.1 spike, 2026-09-19): option B.** Our key works for Gnani's speech APIs (`api.vachana.ai`: Hindi/Hinglish TTS and STT, round trip verified, about 1 s TTS and 0.3–0.7 s STT). It does **not** work for outbound calls (`api.inya.ai` returns 401; calling needs a Platform key, a pre-built agent and a whitelisted number). Option A stays a stretch if Gnani grants a Platform key. Evidence and samples: branch `worktree-agent-a5870e084ea54d528`, commit `aa0fd55`, `services/voice/spike/README.md` (merge it before building S11).
+**Decision (S11.1 spike, 2026-09-19): option B.** Our key works for Gnani's speech APIs (`api.vachana.ai`: Hindi/Hinglish TTS and STT, round trip verified, about 1 s TTS and 0.3–0.7 s STT). It does **not** work for outbound calls (`api.inya.ai` returns 401; calling needs a Platform key, a pre-built agent and a whitelisted number). Option A stays a stretch if Gnani grants a Platform key. Evidence, samples and probe scripts: `services/voice/spike/README.md`.
 
 Build notes from the spike:
 - The browser's microphone audio must go through a server-side proxy to the STT WebSocket, because browsers can't set the upgrade headers.

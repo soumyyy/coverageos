@@ -17,7 +17,7 @@ Put your name in "Claimed by" before starting, and push.
 | Section | Wave | Claimed by | Status |
 |---|---|---|---|
 | S00 Contracts and skeleton | 0 | Claude session | S00.1–S00.7 + R1 contracts done; S00.8 fixtures next |
-| S07.1 Pine sandbox spike | 0 (now) | Claude session | docs + runbook in progress; live run needs Pine keys |
+| S07.1 Pine sandbox spike | 0 | Claude session | done for what keys allow: token, mandate create and local 402 proof work; mandate approval and Grantex unproven |
 | S11.1 Gnani access spike | 0 | Claude session | done: option B chosen (branch worktree-agent-a5870e084ea54d528, aa0fd55); merge before S11 |
 | S07 Payments (Pine), **rail slice** | 1 | | not started |
 | S10 Insurer-sim, **rail slice** | 1 | | not started |
@@ -50,9 +50,11 @@ Put your name in "Claimed by" before starting, and push.
 ### Competition and partners
 
 - [ ] **Sep 18:** Find the Round 2 brief in Ken email: deliverables, deadline, format, whether a hosted URL is needed. Update the plan if the deadline is before Oct 6.
-- [ ] **Sep 19 (most urgent; the `.env` values are still empty):** Pine Labs:
-  - Online dashboard in Test mode: client_id, client_secret, merchant_id into `.env`.
-  - Request Grantex access.
+- [ ] **Sep 19 (most urgent):** Pine Labs:
+  - [x] Test-mode client_id, client_secret and merchant_id are in `.env` and work.
+  - [ ] Request Grantex access (`GRANTEX_API_KEY` is still empty).
+  - [ ] Approve one OTM mandate in UAT by hand. The spike README has the steps. This decides OTM vs the fallback by Sep 24.
+  - [ ] Ask Pine to enable card pre-auth on the test merchant (the fallback needs it).
 - [ ] **Sep 20 (optional now):** the S11.1 spike chose option B (browser voice session), so no phone number is needed unless Gnani grants a Platform key for outbound calls. Ask Gnani office hours (9 questions in the spike README). A teammate still plays the father on a microphone.
 - [ ] **Sep 20:** Add a Gemini or OpenAI key to `.env` (still empty). Everything has a fallback, but extraction is much faster with one.
 - [ ] **Sep 19:** Book Pine office hours. Ask:
