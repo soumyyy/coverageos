@@ -142,14 +142,20 @@ const steps = {
     const q = quote();
     const port = Number(env("SPIKE_CALLBACK_PORT", "8787"));
     const state = randomUUID();
-    const redirectUri = `http://localhost:${port}/grantex/callback?state=${state}`;
-    const scopes = ["mpp:payment:initiate", `mpp:payment:max_txn_paise:${q.premium_paise}`];
+    // Hosted Grantex rejects http:// redirect URIs ("HTTP URLs are disabled; use HTTPS"), so the callback needs an
+    // HTTPS URL (tunnel) via SPIKE_REDIRECT_URI. Without it, no redirectUri is sent and the consent page shows the code.
+    const redirectUri = env("SPIKE_REDIRECT_URI") ? `${env("SPIKE_REDIRECT_URI")}?state=${state}` : undefined;
+    // Live finding (2026-09-20): Grantex rejects a specific `max_txn_paise:<n>` scope with INVALID_SCOPE unless the agent
+    // was registered with that exact scope; the registered wildcard `max_txn_paise:*` is accepted. So the per-payment cap
+    // is enforced by budget allocation (SPIKE_ALLOCATE_BUDGET=1), and SPIKE_SPECIFIC_CAP_SCOPE=1 retries the specific form.
+    const capScope = env("SPIKE_SPECIFIC_CAP_SCOPE") === "1" ? String(q.premium_paise) : "*";
+    const scopes = ["mpp:payment:initiate", `mpp:payment:max_txn_paise:${capScope}`];
     // Q2 probe: does hosted Grantex accept a custom scope carrying the terms hash?
     if (env("SPIKE_TRY_TERMS_SCOPE") === "1") scopes.push(`coverageos:terms_hash:${q.terms_hash.replace(/^sha256:/, "")}`);
     const p3p = server({ withGrantex: true });
     let auth;
     try {
-      auth = await p3p.createGrantexAuthorization({ userId: "coverageos-spike-user", agentId: AGENT_ID(), scopes, redirectUri, expiresIn: "24h" });
+      auth = await p3p.createGrantexAuthorization({ userId: "coverageos-spike-user", agentId: AGENT_ID(), scopes, ...(redirectUri ? { redirectUri } : {}), expiresIn: "24h" });
     } catch (e) {
       show("createGrantexAuthorization failed", { message: e.message, status: e.status, code: e.code, details: e.details?.message });
       evidence("02-consent-error", { scopes, message: e.message, status: e.status, code: e.code });
