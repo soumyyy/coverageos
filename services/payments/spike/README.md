@@ -191,6 +191,14 @@ with `SPIKE_MOBILE=<10-digit test mobile>` and `SPIKE_TERMS_HASH=sha256:<64 hex>
 | F | Fallback probes | `... checkout-create` (add `SPIKE_PRE_AUTH=0` for plain), `order-status`, `order-capture`, `order-cancel`, `mandate` with `SPIKE_PAYMENT_METHOD=CARD` | plain: 200 + `redirect_url` (done). Pre-auth: 422 until Pine enables it | after Pine enables pre-auth: full authorize -> capture and authorize -> cancel |
 | R | Release | `... mandate-revoke` | revoke result | whether an OTM block can be released via API |
 
+### 5.0 Pine UAT payment findings (2026-09-20)
+
+- **OTM mandate approval fails in the hosted page** with a Pine-side HTTP 500 ("An unexpected internal server error occurred"). Mandate creation itself works and returns PENDING. Escalated to Pine.
+- **Card pre-auth is disabled** on the test merchant (`OPERATION_NOT_ALLOWED: PreAuth disabled for Merchant`, HTTP 422 on Orders).
+- **Plain hosted checkout works.** `SPIKE_PRE_AUTH=0 ... checkout-create` returns a `redirect_url`; the page offers **CARD only** (no UPI). Paying with Pine's UAT test Visa (see https://www.pinelabs.com/docs/online-payments/test-card-details) and the 3-D Secure test page ended with the order at `PROCESSED`. The 3-D Secure OTP is not published by Pine; `123456` worked.
+- A real card entered by mistake was declined by the acquirer (`PAYMENT_DECLINED / record_not_found`, order stayed `ATTEMPTED`) and the same order accepted the retry with the test card, so retries on one order are fine. Never use real cards in UAT.
+- Consequence: the payment path that works today is the **gate-then-checkout tier** (S07 section 5).
+
 ### 5.1 Grantex live findings (2026-09-20, key and agent `ken-casecom` provisioned via grantex.dev signup)
 
 - Base URL that works: `https://api.grantex.dev` (default in the runner). The agent was registered with scopes `mpp:payment:initiate` and `mpp:payment:max_txn_paise:*` and has no redirect URIs.
