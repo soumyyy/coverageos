@@ -79,6 +79,11 @@ If step 3 or 4 is blocked by end of day, raise it in Pine office hours and conti
 - Receipt `mode:"fallback_checkout"`.
 - The deck states honestly which path ran.
 
+**Fallback tiers (updated 2026-09-20 after the live spike):**
+1. **OTM mandate + P3P (primary).** Blocked today: OTM checkout returns a Pine-side 500, and Pine has been asked to fix it.
+2. **Card pre-auth + capture/cancel.** Blocked today: `PRE_AUTH_DISABLED` on the test merchant until Pine enables it.
+3. **Gate-then-checkout (works today).** Plain hosted checkout (`POST /orders` without pre-auth) loads and shows payment options on the test merchant. The order is created **only after the gate returns MATCHED**, so no charge is possible before the terms re-check. On CHANGED, no order exists. The user completes the Pine checkout at that moment. Receipt `mode:"fallback_checkout"`, with `terms_binding:"local"`. It loses "authorise once, the agent pays later on its own", and keeps "never charged unless the final terms match the approval". If tier 3 is used, `POST /mandates` is replaced by a no-op and `POST /payments/execute` creates the order and returns its `redirect_url` to the UI (status `awaiting_customer`), then polls `GET /orders/:id` until paid.
+
 ## 6. P3P merchant-side contract (implemented in S10, consumed here)
 
 - `pay_url` = `http://localhost:8200/v1/quotes/:quote_ref/pay`
