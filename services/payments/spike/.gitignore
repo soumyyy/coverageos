@@ -1,0 +1,4 @@
+node_modules/
+evidence/
+.spike-state.json
+.env
