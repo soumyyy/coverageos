@@ -187,13 +187,23 @@ const steps = {
     need("GRANTEX_API_KEY", "GRANTEX_AGENT_ID");
     if (!code) throw new Error("usage: exchange <code>");
     const p3p = server({ withGrantex: true });
-    const g = await p3p.exchangeGrantexCode({ code, agentId: AGENT_ID() });
+    // Live finding: the P3P SDK's exchangeGrantexCode cannot send redirectUri, so a code issued for a redirect flow fails with
+    // REDIRECT_URI_MISMATCH. Exchange through the raw Grantex API when a redirect URI was used.
+    const redirectUri = env("GRANTEX_REDIRECT_URI", "https://example.com/grantex/callback");
+    const rawRes = await fetch(`${GRANTEX_BASE}/v1/token`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env("GRANTEX_API_KEY")}`, "Content-Type": "application/json", "User-Agent": "coverageos-spike" },
+      body: JSON.stringify({ code, agentId: AGENT_ID(), redirectUri }),
+    });
+    const raw = await rawRes.json();
+    if (!rawRes.ok) throw new Error(`exchange failed ${rawRes.status}: ${raw.message ?? JSON.stringify(raw)}`);
+    const g = { ...raw, raw };
     const claims = JSON.parse(Buffer.from(g.grantToken.split(".")[1] ?? "", "base64url").toString() || "{}");
     saveState({ grantToken: g.grantToken, grantId: g.grantId });
     show("grant", { grantId: g.grantId, scopes: g.scopes, expiresAt: g.expiresAt, jwt_claims: claims });
     evidence("02-consent-grant", { grantId: g.grantId, scopes: g.scopes, expiresAt: g.expiresAt, jwt_claims: claims, raw_keys: Object.keys(g.raw) });
     if (env("SPIKE_ALLOCATE_BUDGET") === "1") {
-      const b = await p3p.allocateGrantexBudget({ grantId: g.grantId, initialBudget: loadState().quote.premium_paise, currency: "INR" });
+      const b = await p3p.allocateGrantexBudget({ grantId: g.grantId, initialBudget: quote().premium_paise, currency: "INR" });
       saveState({ budgetAllocated: true });
       show("budget", b);
     }
