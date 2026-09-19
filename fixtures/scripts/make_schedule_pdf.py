@@ -23,7 +23,7 @@ def _rows(src: dict) -> list[tuple[str, str]]:
 
 def render(source_path: Path, out_pdf: Path, png: bool = False) -> None:
     src = json.loads(source_path.read_text())
-    c = canvas.Canvas(str(out_pdf), pagesize=A4)
+    c = canvas.Canvas(str(out_pdf), pagesize=A4, invariant=1)
     w, h = A4
     y = h - 50
     title = "Policy Schedule" if src["kind"] == "policy_schedule" else "Renewal Notice"
