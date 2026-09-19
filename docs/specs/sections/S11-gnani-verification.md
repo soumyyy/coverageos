@@ -56,7 +56,17 @@ Scene 7 "Confirm with policyholder (voice)"
 - The confirm-back turn is fixed too: *"Maine suna: <haan/na>. Kya yeh sahi hai?"*
 - The Hindi text is written by a human in `docs/demo/voice-script.md` and read back once by a native speaker before 5 Oct.
 
-## 4. Voice channel options (choose after the spike; record the decision in `docs/demo/voice-script.md`)
+## 4. Voice channel options
+
+**Decision (S11.1 spike, 2026-09-19): option B.** Our key works for Gnani's speech APIs (`api.vachana.ai`: Hindi/Hinglish TTS and STT, round trip verified, about 1 s TTS and 0.3–0.7 s STT). It does **not** work for outbound calls (`api.inya.ai` returns 401; calling needs a Platform key, a pre-built agent and a whitelisted number). Option A stays a stretch if Gnani grants a Platform key. Evidence and samples: branch `worktree-agent-a5870e084ea54d528`, commit `aa0fd55`, `services/voice/spike/README.md` (merge it before building S11).
+
+Build notes from the spike:
+- The browser's microphone audio must go through a server-side proxy to the STT WebSocket, because browsers can't set the upgrade headers.
+- STT rejects Chrome's default WebM; record Ogg/Opus or convert to 8 kHz WAV.
+- Space requests at least 1 s apart (a third back-to-back call got a 429).
+- Send a non-default User-Agent (Cloudflare blocks the default Python one).
+
+Original options, for reference:
 
 - **Option A: a Gnani voice agent places a real outbound call** to `DEMO_CALLEE_PHONE`, which a teammate answers as the father.
   - The agent speaks the script, listens, and confirms back.
@@ -71,9 +81,9 @@ Scene 7 "Confirm with policyholder (voice)"
 ## 5. Outcome classification (deterministic)
 
 - The input is the masked transcript lines spoken by the callee after the question.
-- Keyword rules, Hindi and English:
-  - `confirmed`: haan, haa, ji haan, theek hai, sahi hai, manzoor, yes, okay, agree.
-  - `declined`: nahi, na, mat karo, ruko, no, don't, stop.
+- Keyword rules, Hindi and English. **STT `hi-IN` returns Devanagari** (S11.1 spike), so match both scripts:
+  - `confirmed`: haan, haa, ji haan, theek hai, sahi hai, manzoor, हाँ, हां, जी हाँ, ठीक है, सही है, मंज़ूर, yes, okay, agree.
+  - `declined`: nahi, na, mat karo, ruko, नहीं, ना, मत करो, रुको, no, don't, stop.
   - Anything else, or both kinds of word present: `unclear`.
   - No speech within 10 seconds: `no_answer`.
 - The confirm-back answer must agree with the first answer. If it doesn't, the outcome is `unclear`.
@@ -101,7 +111,8 @@ class VoiceClient(Protocol):
 2. "nahi" → `declined`. S06 `create_approval` with this evidence raises `POLICYHOLDER_NOT_CONFIRMED`.
 3. "haan" then "nahi" in the confirm-back turn → `unclear`.
 4. The script for household A's chosen candidate contains no vault raw values (guard), and it contains the premium and the top verdict reason.
-5. A transcript in which the callee says a family member's real name is stored masked: the name becomes a `MEMBER_nn` token.
+5. Devanagari transcripts ("हाँ सही है", "नहीं अभी मत करो") classify as `confirmed` and `declined`.
+6. A transcript in which the callee says a family member's real name is stored masked: the name becomes a `MEMBER_nn` token.
 6. The evidence drawer renders voice evidence with the "Simulated policyholder" chip, the channel, the script and the answer lines.
 7. **Spike deliverable:** `services/voice/spike/README.md` with a working API sample (an outbound call, or TTS + STT) against real Gnani credentials, a Hindi sample, and the option A/B decision.
 

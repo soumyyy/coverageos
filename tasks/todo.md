@@ -18,7 +18,7 @@ Put your name in "Claimed by" before starting, and push.
 |---|---|---|---|
 | S00 Contracts and skeleton | 0 | Claude session | S00.1–S00.7 + R1 contracts done; S00.8 fixtures next |
 | S07.1 Pine sandbox spike | 0 (now) | Claude session | docs + runbook in progress; live run needs Pine keys |
-| S11.1 Gnani access spike | 0 (now) | Claude session | in progress |
+| S11.1 Gnani access spike | 0 | Claude session | done: option B chosen (branch worktree-agent-a5870e084ea54d528, aa0fd55); merge before S11 |
 | S07 Payments (Pine), **rail slice** | 1 | | not started |
 | S10 Insurer-sim, **rail slice** | 1 | | not started |
 | S06 Approval and gate, **rail slice** | 1 | | not started |
@@ -53,7 +53,7 @@ Put your name in "Claimed by" before starting, and push.
 - [ ] **Sep 19 (most urgent; the `.env` values are still empty):** Pine Labs:
   - Online dashboard in Test mode: client_id, client_secret, merchant_id into `.env`.
   - Request Grantex access.
-- [ ] **Sep 20:** Put a teammate's phone number in `.env` as `DEMO_CALLEE_PHONE`. That teammate plays the father (the policyholder) on the Gnani call.
+- [ ] **Sep 20 (optional now):** the S11.1 spike chose option B (browser voice session), so no phone number is needed unless Gnani grants a Platform key for outbound calls. Ask Gnani office hours (9 questions in the spike README). A teammate still plays the father on a microphone.
 - [ ] **Sep 20:** Add a Gemini or OpenAI key to `.env` (still empty). Everything has a fallback, but extraction is much faster with one.
 - [ ] **Sep 19:** Book Pine office hours. Ask:
   - (a) How is an OTM mandate approved in sandbox (test VPA)?
