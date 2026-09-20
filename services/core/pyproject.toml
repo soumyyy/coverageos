@@ -7,10 +7,11 @@ dependencies = [
   "uvicorn[standard]>=0.30",
   "pydantic>=2.8",
   "python-ulid>=2.7",
+  "httpx>=0.27",
 ]
 
 [dependency-groups]
-dev = ["pytest>=8", "httpx>=0.27", "reportlab>=4.2", "pymupdf>=1.24", "jsonschema>=4.23"]
+dev = ["pytest>=8", "reportlab>=4.2", "pymupdf>=1.24", "jsonschema>=4.23"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
