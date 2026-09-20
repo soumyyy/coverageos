@@ -60,7 +60,9 @@ function roomRentModified(i: ScenarioInput): ScenarioResult {
 }
 
 function portLoading(i: ScenarioInput): ScenarioResult {
-  if (i.action !== "port") return notApplicable(i, `applies only to port, got ${i.action}`);
+  // Deliberately wider than S10 spec §4 (port only): household A's demo recommendation is a
+  // migrate and rail-slice-interfaces.md requires this scenario to pause it.
+  if (i.action !== "port" && i.action !== "migrate") return notApplicable(i, `applies only to migrate or port, got ${i.action}`);
   const member = i.overrides.loaded_member_token ?? DEFAULT_LOADED_MEMBER;
   if (!i.terms.member_tokens.includes(member)) return notApplicable(i, `${member} is not on the policy`);
   const pct = i.overrides.loading_percent ?? DEFAULT_LOADING_PCT;

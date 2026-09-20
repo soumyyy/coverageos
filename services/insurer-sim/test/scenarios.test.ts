@@ -70,8 +70,8 @@ describe("applyScenario", () => {
   it.each([
     ["room_rent_modified on a renew", "room_rent_modified", "renew"],
     ["room_rent_modified on an si_change", "room_rent_modified", "si_change"],
-    ["port_underwriting_loading on a migrate", "port_underwriting_loading", "migrate"],
     ["port_underwriting_loading on a renew", "port_underwriting_loading", "renew"],
+    ["port_underwriting_loading on an si_change", "port_underwriting_loading", "si_change"],
   ] as const)("%s is not applicable: match terms plus a scenario_not_applicable note", (_n, scenario, action) => {
     const terms = termsFor(flagship, 100_000_000, action);
     const r = run(scenario, action, { terms });
@@ -90,6 +90,15 @@ describe("applyScenario", () => {
     const r = run("room_rent_modified", "migrate", { product: p, terms: t10 });
     expect(r.applied).toBe("match");
     expect(r.underwriting_note).toMatch(/already single private AC/);
+  });
+
+  it("port_underwriting_loading also applies to a migrate (household A's demo recommendation)", () => {
+    const mig = termsFor(flagship, 100_000_000, "migrate");
+    const r = run("port_underwriting_loading", "migrate", { terms: mig });
+    expect(r.applied).toBe("port_underwriting_loading");
+    expect(leafDiff(mig, r.terms)).toEqual(["premium_paise"]);
+    expect(r.terms.premium_paise).toBe(scaleBp(mig.premium_paise, 11800));
+    expect(r.underwriting_note!.startsWith("Accepted with 18% loading for MEMBER_02 (declared condition)")).toBe(true);
   });
 
   it("port loading needs the loaded member on the policy; the operator can pick another", () => {

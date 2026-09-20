@@ -17,7 +17,7 @@ If a scenario does not apply to the action, the sim returns the `match` terms an
 |---|---|---|---|
 | `match` | always | none | pay |
 | `room_rent_modified` (hero) | action is migrate or port, target has an optional Room Rent Modification cover, band is not already single private AC | `room_rent` band becomes `single_private_ac`; premium lowered by the discount | pause, diff shown, re-approval asked. Premium is under the cap, so Pine alone would pay. |
-| `port_underwriting_loading` | action is port and the loaded member is on the policy | premium x 1.18; `underwriting_note` set | pause (premium above approval), re-approval needs a new consent |
+| `port_underwriting_loading` | action is migrate or port and the loaded member is on the policy | premium x 1.18; `underwriting_note` set | pause (premium above approval), re-approval needs a new consent |
 | `version_revised` | any action with a UIN ending `V<nn><yyyy>` | UIN version + 1 (V02 to V03); nothing else | informational note, pay |
 
 ## `room_rent_modified`
@@ -29,6 +29,7 @@ If a scenario does not apply to the action, the sim returns the `match` terms an
 
 ## `port_underwriting_loading`
 
+- **Deviation from S10 spec §4:** the spec said port only. The sim applies this scenario to migrate as well as port, because household A's demo recommendation is a migrate and `rail-slice-interfaces.md` requires this scenario to pause it. Renew and si_change stay not applicable.
 - **Real basis:** a port is subject to the acquiring insurer's underwriting under its Board-approved policy, so acceptance can come with a premium loading for a declared condition.
 - **Citation:** IRDAI (Insurance Products) Regulations 2024, Schedule III, para 10.2 (`docs/research/2026-09-17-external-facts.md` §3).
 - **Illustrative:** the 18% loading and the choice of `MEMBER_02` (the household A member with a declared condition). Both can be overridden with `overrides.loading_percent` and `overrides.loaded_member_token`.
