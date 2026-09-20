@@ -1,3 +1,4 @@
+import httpx
 import pytest
 from app.contracts import builders
 from app.contracts.common import SourceType
@@ -65,3 +66,18 @@ def test_reapprove_by_a_non_policyholder_needs_fresh_confirmation():
     weak = evidence().model_copy(update={"confidence": 0.5})
     with pytest.raises(PolicyholderNotConfirmed):
         rig.svc.reapprove(rig.approval.approval_id, "MEMBER_03", ACK, weak)
+
+def test_consent_creation_failure_leaves_the_old_record_paused_and_no_orphan():
+    rig = paused("port_underwriting_loading")
+    old_id = rig.approval.approval_id
+    good = rig.svc.payments
+    def down(*a, **k):
+        raise httpx.ConnectError("payments down")
+    rig.svc.payments.create_consent = down
+    with pytest.raises(httpx.ConnectError):
+        rig.svc.reapprove(old_id, "MEMBER_03", ACK, evidence())
+    assert rig.svc.get(old_id).state == GateState.paused_terms_changed
+    assert len(rig.svc._records) == 1  # no new record stranded in `approved`
+    del good.create_consent  # payments is back: the same re-approval now succeeds
+    new = rig.svc.reapprove(old_id, "MEMBER_03", ACK, evidence())
+    assert new.state == GateState.consent_pending and rig.svc.get(old_id).state == GateState.reapproval_required

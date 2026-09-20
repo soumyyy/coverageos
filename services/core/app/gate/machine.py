@@ -359,17 +359,19 @@ class GateService:
                 acknowledged_unknowns=sorted(set(acknowledged_unknowns)), max_payable_paise=final.terms.premium_paise,
                 approved_by_member_token=approved_by, approved_at=now, expires_at=approval_expiry(now, final.terms.period_start),
                 supersedes_approval_id=approval_id, policyholder_confirmation_evidence_id=evidence_id)
+            reuse = old_ctx.mandate_amount_paise is not None and new_approval.max_payable_paise <= old_ctx.mandate_amount_paise
+            consent = None
+            if not reuse:  # ask payments first: if it fails nothing has changed and the old record stays paused for a retry
+                consent = self.payments.create_consent(new_approval.approval_id, new_approval.max_payable_paise, new_approval.terms_hash,
+                                                       new_approval.expires_at, self.return_url)
             self._move(old, S.reapproval_required, "superseded by a new approval", {"new_approval_id": new_approval.approval_id})
             ctx = _Ctx(request=old_ctx.request, proposal_id=old_ctx.proposal_id)  # same proposal: its final terms are what was re-approved
             new = self._register(new_approval, ctx)
-            reuse = old_ctx.mandate_amount_paise is not None and new_approval.max_payable_paise <= old_ctx.mandate_amount_paise
             if reuse:
                 new.consent_id, new.mandate_id = old.consent_id, old.mandate_id
                 ctx.mandate_status, ctx.mandate_amount_paise = "active", old_ctx.mandate_amount_paise
                 self._move(new, S.ready, "premium within the existing mandate: mandate reused")
-        if not reuse:
-            consent = self.payments.create_consent(new_approval.approval_id, new_approval.max_payable_paise, new_approval.terms_hash,
-                                                   new_approval.expires_at, self.return_url)
-            new.consent_id, ctx.consent_url = consent.consent_id, consent.consent_url
-            self._move(new, S.consent_pending, "new consent requested: premium above the earlier mandate")
+            else:
+                new.consent_id, ctx.consent_url = consent.consent_id, consent.consent_url
+                self._move(new, S.consent_pending, "new consent requested: premium above the earlier mandate")
         return self.get(new_approval.approval_id)
