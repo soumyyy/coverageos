@@ -227,6 +227,9 @@ importers:
 
   services/insurer-sim:
     dependencies:
+      '@coverageos/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
       fastify:
         specifier: ^5.0.0
         version: 5.12.5
