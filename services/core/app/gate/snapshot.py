@@ -1,13 +1,22 @@
 """ComparableTerms construction (S06 section 3). Pure: no clock, no network."""
+from datetime import datetime, timedelta, timezone
 from typing import Protocol
-from app.contracts.common import Model, Paise
+from app.contracts.common import Evidence, Model, Paise, SourceType
 from app.contracts.continuity import Action, ContinuityReport, CreditType
 from app.contracts.corpus import ProductVersion, QuoteSnapshot
 from app.contracts.decision import Candidate, Recommendation
-from app.contracts.gate import ComparableTerms, MemberTerms
+from app.contracts.gate import ApprovalSnapshot, ComparableTerms, MemberTerms
+from app.contracts.hashing import terms_hash
 from app.contracts.memory import PolicyRecord
 from app.contracts.terms import CopayRule, CopayTrigger, PolicyTerms, PolicyType, RoomRentRule, Sublimit
-from app.gate.errors import TermsNotVerified
+from app.contracts.verification import VerificationTask
+from app.gate.errors import CandidateNotEligible, PolicyholderNotConfirmed, TermsNotVerified, UnacknowledgedUnknowns
+from app.ids import new_id
+
+APPROVAL_TTL = timedelta(hours=72)
+GRACE_DAYS = 30
+MIN_CONFIRMATION_CONFIDENCE = 0.8
+_TS_FORMAT = "%Y-%m-%dT%H:%M:%S.%fZ"
 
 class CorpusRegistry(Protocol):
     def product(self, product_id: str) -> ProductVersion: ...
@@ -125,3 +134,44 @@ def assembly_inputs(rec: Recommendation, candidate_id: str, policy: PolicyRecord
 
 def build_comparable_terms(rec: Recommendation, candidate_id: str, policy: PolicyRecord, registry: CorpusRegistry) -> ComparableTerms:
     return assemble_comparable_terms(assembly_inputs(rec, candidate_id, policy, registry))
+
+def _parse_ts(ts: str) -> datetime:
+    return datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(timezone.utc)
+
+def approval_expiry(approved_at: str, period_start: str) -> str:
+    """approved_at + 72h, and not later than the end of the renewal grace period (period_start + 30 days)."""
+    grace_end = datetime.fromisoformat(period_start).replace(tzinfo=timezone.utc) + timedelta(days=GRACE_DAYS, hours=23, minutes=59, seconds=59)
+    return min(_parse_ts(approved_at) + APPROVAL_TTL, grace_end).strftime(_TS_FORMAT)
+
+def _confirms(evidence: Evidence, task: VerificationTask | None, rec: Recommendation, candidate_id: str, holder: str) -> bool:
+    if evidence.source_type == SourceType.user_input:  # the in-app "confirmed in person" checkbox
+        return True
+    if evidence.source_type != SourceType.household_communication or task is None:
+        return False
+    return (task.status == "completed" and task.outcome == "confirmed" and task.evidence_id == evidence.id
+            and task.recommendation_id == rec.recommendation_id and task.candidate_id == candidate_id
+            and task.callee_member_token == holder
+            and (task.confidence or 0.0) >= MIN_CONFIRMATION_CONFIDENCE and evidence.confidence >= MIN_CONFIRMATION_CONFIDENCE)
+
+def create_approval(rec: Recommendation, candidate_id: str, approved_by_member_token: str, acknowledged_unknowns: list[str], now: str,
+                    policyholder_member_token: str, policyholder_confirmation: Evidence | None, policy: PolicyRecord,
+                    registry: CorpusRegistry, *, verification: VerificationTask | None = None,
+                    supersedes_approval_id: str | None = None) -> ApprovalSnapshot:
+    cand = next((c for c in rec.candidates if c.candidate_id == candidate_id), None)
+    if cand is None or not cand.eligible:
+        raise CandidateNotEligible(f"candidate {candidate_id} is not eligible: " + "; ".join(cand.ineligible_reasons if cand else ["not found"]))
+    missing = sorted({u.code for u in cand.continuity.unknowns} - set(acknowledged_unknowns))
+    if missing:
+        raise UnacknowledgedUnknowns(missing)
+    evidence_id = None
+    if approved_by_member_token != policyholder_member_token:
+        if policyholder_confirmation is None or not _confirms(policyholder_confirmation, verification, rec, candidate_id, policyholder_member_token):
+            raise PolicyholderNotConfirmed(f"{approved_by_member_token} is not the policyholder; a confirmation from {policyholder_member_token} is required")
+        evidence_id = policyholder_confirmation.id
+    terms = build_comparable_terms(rec, candidate_id, policy, registry)
+    return ApprovalSnapshot(
+        approval_id=new_id("apr"), recommendation_id=rec.recommendation_id, candidate_id=candidate_id, household_id=rec.household_id,
+        terms=terms, terms_hash=terms_hash(terms), acknowledged_unknowns=sorted(set(acknowledged_unknowns)),
+        max_payable_paise=terms.premium_paise, approved_by_member_token=approved_by_member_token, approved_at=now,
+        expires_at=approval_expiry(now, terms.period_start), supersedes_approval_id=supersedes_approval_id,
+        policyholder_confirmation_evidence_id=evidence_id)
