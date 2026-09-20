@@ -6,7 +6,7 @@ import { verifyGateToken } from "./gate.js";
 import { newId } from "./ids.js";
 import type { PayRail, RailResult } from "./rails/types.js";
 import type { PaymentReceipt } from "./types.js";
-import type { PaymentRow, Store } from "./store.js";
+import type { MandateRow, PaymentRow, Store } from "./store.js";
 
 export interface ExecuteBody {
   approval_id: string; gate_token: string; quote_ref: string; pay_url: string;
@@ -17,6 +17,8 @@ const fingerprint = (b: ExecuteBody) =>
   createHash("sha256").update(canonicalJson({ approval_id: b.approval_id, quote_ref: b.quote_ref, pay_url: b.pay_url, amount_paise: b.amount_paise, terms_hash: b.terms_hash })).digest("hex");
 
 export class PaymentService {
+  /** Payments whose rail call is running in this process (a crash empties it, which is what makes an orphan resumable). */
+  private inFlight = new Set<string>();
   constructor(private d: { config: Config; store: Store; rail: PayRail; now: () => number; sleep: (ms: number) => Promise<void> }) {}
 
   private checkGate(b: ExecuteBody): void {
@@ -44,7 +46,7 @@ export class PaymentService {
     const existing = this.d.store.getPaymentByKey(b.idempotency_key);
     if (existing) {
       if (existing.fingerprint !== fp) throw new AppError(409, "IDEMPOTENCY_CONFLICT", "idempotency_key was used with a different request");
-      return this.respond(existing);
+      return this.respond(await this.resumeOrphan(existing));
     }
     const mandate = this.d.rail.needsMandate ? this.d.store.activeMandateForApproval(b.approval_id) ?? null : null;
     if (this.d.rail.needsMandate && !mandate) throw new AppError(409, "MANDATE_NOT_ACTIVE", "no active mandate for this approval");
@@ -58,15 +60,30 @@ export class PaymentService {
       issue_state: "none", issue_claimed_at: null, created_at: t, updated_at: t,
     };
     this.d.store.insertPayment(row); // synchronous: a concurrent duplicate now sees this row
-    let result: RailResult;
+    return this.respond(await this.runRail(row, mandate, grantToken));
+  }
+
+  private async runRail(row: PaymentRow, mandate: MandateRow | null, grantToken: string | null): Promise<PaymentRow> {
+    this.inFlight.add(row.payment_id);
     try {
-      result = await this.d.rail.execute({ payment: row, mandate, grantToken });
-    } catch {
-      result = { status: "failed", failure_code: "RAIL_ERROR" };
+      let result: RailResult;
+      try {
+        result = await this.d.rail.execute({ payment: row, mandate, grantToken });
+      } catch {
+        result = { status: "failed", failure_code: "RAIL_ERROR" };
+      }
+      row = this.apply(row, result);
+      if (row.status === "pending" && this.d.rail.pollOnExecute) row = await this.pollDebit(row);
+      return row;
+    } finally {
+      this.inFlight.delete(row.payment_id);
     }
-    row = this.apply(row, result);
-    if (row.status === "pending" && this.d.rail.pollOnExecute) row = await this.pollDebit(row);
-    return this.respond(row);
+  }
+
+  /** A pending row with nothing recorded and no call in flight was orphaned by a crash: run the rail call it never made. */
+  private async resumeOrphan(row: PaymentRow): Promise<PaymentRow> {
+    if (!this.d.rail.resumable || row.status !== "pending" || row.pine_order_id || row.checkout_url || this.inFlight.has(row.payment_id)) return row;
+    return this.runRail(row, null, null);
   }
 
   private async pollDebit(row: PaymentRow): Promise<PaymentRow> {

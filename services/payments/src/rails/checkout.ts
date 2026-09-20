@@ -15,6 +15,7 @@ const ISSUE_LEASE_MS = 30_000;
 export class CheckoutPayRail implements PayRail {
   readonly needsMandate = false;
   readonly pollOnExecute = false;
+  readonly resumable = true;
   constructor(private d: { config: Config; pine: PineHttp; insurer: InsurerClient; store: Store; now: () => number; issueLeaseMs?: number }) {}
 
   async ping(): Promise<boolean> {

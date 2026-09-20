@@ -13,6 +13,8 @@ export interface PayRail {
   readonly needsMandate: boolean;
   /** True when execute() should poll refresh() for up to 30 s (P3P debit status). */
   readonly pollOnExecute: boolean;
+  /** True when a pending payment with no order/checkout_url recorded may safely re-run execute() (order creation is deduped on payment_id). */
+  readonly resumable: boolean;
   execute(i: { payment: PaymentRow; mandate: MandateRow | null; grantToken: string | null }): Promise<RailResult>;
   /** Re-read the truth from Pine. null = unknown or transient failure: keep the stored state. */
   refresh(payment: PaymentRow): Promise<RailResult | null>;

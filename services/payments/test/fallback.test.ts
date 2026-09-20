@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { Store } from "../src/store.js";
 import { makeFallbackHarness } from "./helpers/fallback.js";
 import { AMOUNT } from "./helpers/fixtures.js";
 
@@ -85,5 +86,27 @@ describe("fallback_checkout execute (gate-then-checkout)", () => {
     } });
     expect(r.statusCode).toBe(200);
     expect(r.json()).toMatchObject({ status: "failed", failure_code: "OPERATION_NOT_ALLOWED", checkout_url: null });
+  });
+  describe("orphan pending row (crash after insertPayment, before the order was recorded)", () => {
+    it("a retry with the same key creates the order once, on the same payment, and later retries reuse it", async () => {
+      const store = new Store(":memory:");
+      const h = makeFallbackHarness({ store });
+      const first = (await h.exec()).json();
+      // Simulate the crash: the row exists but the order was never created or recorded.
+      store.updatePayment(first.payment_id, { pine_order_id: null, checkout_url: null });
+      h.st.orders.length = 0;
+      const retry = await h.exec();
+      expect(retry.statusCode).toBe(202);
+      expect(retry.json()).toMatchObject({ payment_id: first.payment_id, pine_order_id: "order_1", checkout_url: expect.stringContaining("https://checkout.example/") });
+      expect(h.st.orders).toHaveLength(1);
+      expect(h.st.orders[0].merchant_order_reference).toBe(first.payment_id);
+      await h.exec();
+      expect(h.st.orders).toHaveLength(1);
+    });
+    it("a concurrent duplicate while the first call is still in flight does not create a second order", async () => {
+      const h = makeFallbackHarness();
+      await Promise.all([h.exec(), h.exec()]);
+      expect(h.st.orders).toHaveLength(1);
+    });
   });
 });

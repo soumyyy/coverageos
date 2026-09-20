@@ -22,6 +22,7 @@ const MOCK_MOBILE = "9999999999"; // placeholder, only ever reaches the in-proce
 export class P3PPayRail implements PayRail {
   readonly needsMandate = true;
   readonly pollOnExecute = true;
+  readonly resumable = false; // a debit may already have been submitted; never re-submit
   constructor(private d: { mode: Extract<Mode, "mock" | "sandbox">; config: Config; fetch: Fetch; pine: PineHttp | null }) {}
 
   async ping(): Promise<boolean> {
