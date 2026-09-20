@@ -1,9 +1,12 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import type { ComparableTerms } from "@coverageos/contracts";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { FastifyInstance } from "fastify";
 import { buildServer } from "../src/server.js";
 import type { SimConfig } from "../src/config.js";
+import type { AssemblyInputs } from "../src/terms.js";
+import type { Continuity } from "../src/types.js";
 
 export const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 
@@ -32,3 +35,27 @@ export function leafDiff(a: unknown, b: unknown, path = ""): string[] {
   }
   return JSON.stringify(a) === JSON.stringify(b) ? [] : [path];
 }
+
+export interface Vector { name: string; input: AssemblyInputs; output: ComparableTerms; terms_hash: string }
+
+export const VECTORS_S06 = resolve(REPO, "fixtures/comparable_terms_vectors.json");
+export const VECTORS_COPY = resolve(REPO, "services/insurer-sim/test/vectors/comparable_terms_vectors.copy.json");
+const vectorPath = (): string => (existsSync(VECTORS_S06) ? VECTORS_S06 : VECTORS_COPY);
+
+export const vectorsAvailable = (): boolean => existsSync(vectorPath());
+export const loadVectors = (): Vector[] => JSON.parse(readFileSync(vectorPath(), "utf8")) as Vector[];
+export function vector(name: string): Vector {
+  const v = loadVectors().find((x) => x.name === name);
+  if (!v) throw new Error(`vector ${name} not found in ${vectorPath()}`);
+  return v;
+}
+
+/** The continuity-derived half of an approved ComparableTerms (what the sim copies from `context`). */
+export function continuityOf(t: ComparableTerms): Continuity {
+  return { member_tokens: t.member_tokens, members: t.members, credits_carried: t.credits_carried, cumulative_bonus_paise: t.cumulative_bonus_paise };
+}
+
+/** Household A hero (migrate to test-flagship at 10L). Its `output` is the approved ComparableTerms core sends as `context`. */
+export const HERO = "migrate_flagship_10L_household_a";
+export const heroTerms = (): ComparableTerms => vector(HERO).output;
+export const heroContinuity = (): Continuity => continuityOf(heroTerms());
