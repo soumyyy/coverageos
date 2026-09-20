@@ -5,7 +5,7 @@ import { PRODUCT_KEYS, buildComparableTerms, mergeTerms, productDerivedTerms, ty
 import { findQuote, loadCorpus } from "../src/corpus.js";
 import { SimError } from "../src/errors.js";
 import {
-  HERO, REPO, VECTORS_COPY, VECTORS_S06, continuityOf, heroContinuity, heroTerms, loadVectors, vector, vectorsAvailable,
+  HERO, REPO, VECTORS_S06, continuityOf, heroContinuity, heroTerms, loadVectors, vector, vectorsAvailable,
 } from "./helpers.js";
 
 const corpus = loadCorpus({ repoRoot: REPO, source: "min" });
@@ -17,7 +17,7 @@ const code = (fn: () => unknown): string | undefined => {
 const vectors = vectorsAvailable() ? loadVectors() : [];
 
 describe("S06 vectors", () => {
-  it("a vector file is present (fixtures/comparable_terms_vectors.json or the checked-in copy)", () => {
+  it("a vector file is present (fixtures/comparable_terms_vectors.json)", () => {
     expect(vectorsAvailable(), "see Task S10.2 step 6").toBe(true);
     expect(vectors.length).toBeGreaterThanOrEqual(6);
   });
@@ -32,12 +32,6 @@ describe("S06 vectors", () => {
     expect(merged).toEqual(v.output);
     expect(termsHash(merged)).toBe(v.terms_hash);
   });
-
-  it.skipIf(!(existsSync(VECTORS_S06) && existsSync(VECTORS_COPY)))(
-    "S06 vector file and the checked-in copy have not diverged", () => {
-      const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
-      expect(read(VECTORS_COPY), "refresh the copy from fixtures/comparable_terms_vectors.json or delete it").toEqual(read(VECTORS_S06));
-    });
 });
 
 describe("product-derived half", () => {

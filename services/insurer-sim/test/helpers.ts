@@ -40,14 +40,12 @@ export function leafDiff(a: unknown, b: unknown, path = ""): string[] {
 export interface Vector { name: string; input: AssemblyInputs; output: ComparableTerms; terms_hash: string }
 
 export const VECTORS_S06 = resolve(REPO, "fixtures/comparable_terms_vectors.json");
-export const VECTORS_COPY = resolve(REPO, "services/insurer-sim/test/vectors/comparable_terms_vectors.copy.json");
-const vectorPath = (): string => (existsSync(VECTORS_S06) ? VECTORS_S06 : VECTORS_COPY);
 
-export const vectorsAvailable = (): boolean => existsSync(vectorPath());
-export const loadVectors = (): Vector[] => JSON.parse(readFileSync(vectorPath(), "utf8")) as Vector[];
+export const vectorsAvailable = (): boolean => existsSync(VECTORS_S06);
+export const loadVectors = (): Vector[] => JSON.parse(readFileSync(VECTORS_S06, "utf8")) as Vector[];
 export function vector(name: string): Vector {
   const v = loadVectors().find((x) => x.name === name);
-  if (!v) throw new Error(`vector ${name} not found in ${vectorPath()}`);
+  if (!v) throw new Error(`vector ${name} not found in ${VECTORS_S06}`);
   return v;
 }
 
