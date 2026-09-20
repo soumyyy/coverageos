@@ -55,7 +55,7 @@ export class PaymentService {
       payment_id: newId("pay", t), approval_id: b.approval_id, idempotency_key: b.idempotency_key, fingerprint: fp,
       quote_ref: b.quote_ref, pay_url: b.pay_url, terms_hash: b.terms_hash, amount_paise: b.amount_paise, mode: this.d.config.mode,
       status: "pending", p3p_receipt: null, pine_order_id: null, checkout_url: null, failure_code: null,
-      issue_state: "none", created_at: t, updated_at: t,
+      issue_state: "none", issue_claimed_at: null, created_at: t, updated_at: t,
     };
     this.d.store.insertPayment(row); // synchronous: a concurrent duplicate now sees this row
     let result: RailResult;

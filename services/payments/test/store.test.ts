@@ -5,7 +5,7 @@ const pay = (over: Partial<PaymentRow> = {}): PaymentRow => ({
   payment_id: "pay_1", approval_id: "apr_1", idempotency_key: "k1", fingerprint: "f", quote_ref: "Q1",
   pay_url: "http://x/v1/quotes/Q1/pay", terms_hash: "sha256:" + "a".repeat(64), amount_paise: 100, mode: "mock",
   status: "pending", p3p_receipt: null, pine_order_id: null, checkout_url: null, failure_code: null,
-  issue_state: "none", created_at: 1_000, updated_at: 1_000, ...over,
+  issue_state: "none", issue_claimed_at: null, created_at: 1_000, updated_at: 1_000, ...over,
 });
 
 describe("store", () => {
@@ -22,8 +22,11 @@ describe("store", () => {
   it("claimIssue succeeds exactly once", () => {
     const s = new Store(":memory:");
     s.insertPayment(pay());
-    expect(s.claimIssue("pay_1")).toBe(true);
-    expect(s.claimIssue("pay_1")).toBe(false);
+    expect(s.claimIssue("pay_1", 1_000, 30_000)).toBe(true);
+    expect(s.claimIssue("pay_1", 1_000, 30_000)).toBe(false);
+    expect(s.claimIssue("pay_1", 30_999, 30_000)).toBe(false); // lease still held
+    expect(s.claimIssue("pay_1", 31_000, 30_000)).toBe(true); // lease expired: reclaimable exactly once
+    expect(s.claimIssue("pay_1", 31_000, 30_000)).toBe(false);
   });
   it("maps a row to a Receipt with ISO created_at", () => {
     const s = new Store(":memory:");

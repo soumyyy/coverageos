@@ -1,3 +1,4 @@
+import { Store } from "../../src/store.js";
 import { buildServer } from "../../src/server.js";
 import { makeOutbound } from "../../src/http.js";
 import { testConfig } from "./env.js";
@@ -14,7 +15,7 @@ export interface FallbackState {
   tokenCalls: number; orders: any[]; orderGets: number; issues: any[];
 }
 
-export function makeFallbackHarness() {
+export function makeFallbackHarness(o: { store?: Store } = {}) {
   const clock = makeClock();
   const agent = strictAgent();
   const st: FallbackState = { orderStatus: "CREATED", errorCode: null, issueStatus: 200, issueBody: { issuance: { simulated_policy_ref: "SIM-1" } }, tokenCalls: 0, orders: [], orderGets: 0, issues: [] };
@@ -32,7 +33,7 @@ export function makeFallbackHarness() {
     PINE_MODE: "fallback_checkout", PINE_CLIENT_ID: "id", PINE_CLIENT_SECRET: "sec", GRANTEX_API_KEY: "gx", GRANTEX_AGENT_ID: "ag_1",
     GRANTEX_REDIRECT_URI: "https://payments.example/grantex/callback", INSURER_SIM_URL: SIM,
   };
-  const app = buildServer({ config: testConfig(env), fetch: makeOutbound(agent), now: clock.now, sleep: clock.sleep });
+  const app = buildServer({ config: testConfig(env), fetch: makeOutbound(agent), now: clock.now, sleep: clock.sleep, ...(o.store ? { store: o.store } : {}) });
   const claims = () => ({ approval_id: "apr_1", terms_hash: TERMS_HASH, quote_ref: QUOTE_REF, amount_paise: AMOUNT, exp: Math.floor(clock.now() / 1000) + 120 });
   return {
     app, clock, st, agent,

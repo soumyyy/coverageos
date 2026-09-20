@@ -45,7 +45,7 @@ export function createContext(over: ContextOverrides = {}): AppContext {
     : new MockMandates({ store, now });
   const pine = config.mode === "mock" ? null : new PineHttp({ baseUrl: config.pine.baseUrl, clientId: config.pine.clientId, clientSecret: config.pine.clientSecret, fetch: outbound, now });
   const rail: PayRail = config.mode === "fallback_checkout"
-    ? new CheckoutPayRail({ config, pine: pine!, store, insurer: new InsurerClient({ baseUrl: config.insurerSimUrl, fetch: outbound }) })
+    ? new CheckoutPayRail({ config, pine: pine!, store, now, insurer: new InsurerClient({ baseUrl: config.insurerSimUrl, fetch: outbound }) })
     : new P3PPayRail({ mode: config.mode === "sandbox" ? "sandbox" : "mock", config, fetch: railFetch, pine });
   const payments = new PaymentService({ config, store, rail, now, sleep });
   return {

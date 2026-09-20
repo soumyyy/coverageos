@@ -9,10 +9,13 @@ const errorCode = (body: any): string | null => {
   return typeof c === "string" ? c : null;
 };
 
+/** An `issuing` claim older than this is treated as abandoned by a crashed process and may be reclaimed. */
+const ISSUE_LEASE_MS = 30_000;
+
 export class CheckoutPayRail implements PayRail {
   readonly needsMandate = false;
   readonly pollOnExecute = false;
-  constructor(private d: { config: Config; pine: PineHttp; insurer: InsurerClient; store: Store }) {}
+  constructor(private d: { config: Config; pine: PineHttp; insurer: InsurerClient; store: Store; now: () => number; issueLeaseMs?: number }) {}
 
   async ping(): Promise<boolean> {
     try { await this.d.pine.token(); return true; } catch { return false; }
@@ -56,7 +59,7 @@ export class CheckoutPayRail implements PayRail {
 
   /** PROCESSED means the customer paid. Issue the policy exactly once, then report succeeded. */
   private async finalise(p: PaymentRow): Promise<RailResult> {
-    if (!this.d.store.claimIssue(p.payment_id)) return { status: "pending" }; // another refresh holds the slot
+    if (!this.d.store.claimIssue(p.payment_id, this.d.now(), this.d.issueLeaseMs ?? ISSUE_LEASE_MS)) return { status: "pending" }; // another refresh holds the slot
     const res = await this.d.insurer.issue({ quote_ref: p.quote_ref, terms_hash: p.terms_hash, payment_ref: p.pine_order_id! });
     if (res.ok) { this.d.store.updatePayment(p.payment_id, { issue_state: "done" }); return { status: "succeeded" }; }
     if (res.retryable) { this.d.store.updatePayment(p.payment_id, { issue_state: "none" }); return { status: "pending" }; }

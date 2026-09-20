@@ -27,7 +27,7 @@ describe("POST /webhooks/pine", () => {
   const seed = (store: Store) => store.insertPayment({
     payment_id: "pay_W1", approval_id: "a", idempotency_key: "k", fingerprint: "f", quote_ref: "Q1", pay_url: "u", terms_hash: "h",
     amount_paise: 5, mode: "mock", status: "pending", p3p_receipt: null, pine_order_id: "order_W1", checkout_url: null,
-    failure_code: null, issue_state: "none", created_at: 1, updated_at: 1,
+    failure_code: null, issue_state: "none", issue_claimed_at: null, created_at: 1, updated_at: 1,
   });
 
   it("503 when no secret is configured", async () => {
