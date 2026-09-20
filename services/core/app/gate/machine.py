@@ -225,23 +225,35 @@ class GateService:
 
     def _run(self, rec: GateRecord, ctx: _Ctx) -> None:
         approval = rec.approval
-        try:
+        try:  # nothing here moves money, so any failure returns the record to `ready`
             final = self._fetch_final(ctx)
-        except (ApiError, httpx.HTTPError) as e:
-            self._move(rec, S.ready, "recheck unavailable", {"error": getattr(e, "code", type(e).__name__)})
+            diff = self._check(approval, final)
+            token = issue_gate_token(approval.approval_id, final.terms_hash, final.quote_ref, final.terms.premium_paise) if diff.matched else None
+        except Exception as e:
+            self._back_to_ready(rec, e)
             raise
-        diff = self._check(approval, final)
         rec.last_final_terms, rec.last_diff = final, diff
         if not diff.matched:
             self._move(rec, S.paused_terms_changed, "final terms differ from the approval",
                        {"changes": [{"path": c.path, "severity": c.severity.value} for c in diff.changes]})
             return
         self._move(rec, S.matched, "final terms match the approval")
-        token = issue_gate_token(approval.approval_id, final.terms_hash, final.quote_ref, final.terms.premium_paise)
         self._move(rec, S.paying, "payment started")
-        req = ExecuteRequest(approval_id=approval.approval_id, gate_token=token, quote_ref=final.quote_ref, pay_url=final.pay_url,
+        self._send(rec, ctx, token)
+
+    def _back_to_ready(self, rec: GateRecord, error: Exception) -> None:
+        """Recheck failed before any payment call. A concurrent cancel may already have moved the record; leave that alone."""
+        with self._lock:
+            if rec.state == S.rechecking:
+                self._move(rec, S.ready, "recheck unavailable", {"error": getattr(error, "code", type(error).__name__)})
+
+    def _send(self, rec: GateRecord, ctx: _Ctx, token: str | None = None) -> None:
+        """Call payments.execute for the record's last final terms. The idempotency key is per attempt, so replaying it is safe."""
+        final, approval_id = rec.last_final_terms, rec.approval.approval_id
+        token = token or issue_gate_token(approval_id, final.terms_hash, final.quote_ref, final.terms.premium_paise)
+        req = ExecuteRequest(approval_id=approval_id, gate_token=token, quote_ref=final.quote_ref, pay_url=final.pay_url,
                              amount_paise=final.terms.premium_paise, terms_hash=final.terms_hash,
-                             idempotency_key=f"{approval.approval_id}:{ctx.attempt}")
+                             idempotency_key=f"{approval_id}:{ctx.attempt}")
         try:
             receipt = self.payments.execute(req)
         except ApiError as e:
@@ -250,6 +262,9 @@ class GateService:
         except httpx.HTTPError:
             self._fail(rec, ctx, "PAYMENTS_UNREACHABLE", definitive=False)  # same idempotency key on retry
             return
+        except Exception as e:  # e.g. an unparseable 2xx: money may have moved, so stay `paying`; poll_payment replays the same key
+            self._emit("payment.outcome_unknown", rec, "payment outcome unknown", {"error": type(e).__name__})
+            raise
         self._settle(rec, ctx, receipt)
 
     # ---- payment outcome ---------------------------------------------------------------------------------------------
@@ -277,16 +292,20 @@ class GateService:
             self.sleep(self.poll_interval_s)
 
     def poll_payment(self, approval_id: str) -> GateRecord:
-        """Resume polling for a record left in `paying` after a poll timeout."""
+        """Resume a record left in `paying`: after a poll timeout, poll the payment; with no receipt (unknown outcome), replay
+        the execute call under the same idempotency key, which payments answers with the original Receipt and no second order."""
         with self._lock:
             rec, ctx = self._get(approval_id)
-            if rec.state != S.paying or rec.receipt is None:
+            if rec.state != S.paying:
                 raise IllegalTransition(f"poll_payment from {rec.state.value}")
             if ctx.in_progress:
                 raise ExecuteInProgress(approval_id)
             ctx.in_progress = True
         try:
-            self._poll(rec, ctx)
+            if rec.receipt is None:
+                self._send(rec, ctx)
+            else:
+                self._poll(rec, ctx)
         finally:
             with self._lock:
                 ctx.in_progress = False
@@ -303,7 +322,7 @@ class GateService:
         for i in range(self.issuance_retries):
             try:
                 ctx.issuance = self.sim.get_issuance(quote_ref)
-            except (ApiError, httpx.HTTPError):
+            except Exception:  # issuance is best effort; the payment already succeeded
                 ctx.issuance = None
             if ctx.issuance is not None:
                 break
