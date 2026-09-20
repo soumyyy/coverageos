@@ -311,3 +311,45 @@ class GateService:
         if self.on_paid is not None:
             self.on_paid(copy.deepcopy(rec), ctx.issuance)
             self._move(rec, S.memory_updated, "memory updated")
+
+    # ---- re-approval -------------------------------------------------------------------------------------------------
+    def reapprove(self, approval_id: str, approved_by: str, acknowledged_unknowns: list[str],
+                  policyholder_confirmation: Evidence | None = None) -> GateRecord:
+        """paused_terms_changed -> reapproval_required (old); a new ApprovalSnapshot is built from last_final_terms.
+        A premium within the existing mandate reuses it (approved -> ready); a higher premium needs a new consent and mandate."""
+        with self._lock:
+            old, old_ctx = self._get(approval_id)
+            if old.state != S.paused_terms_changed or old.last_final_terms is None:
+                raise IllegalTransition(f"reapprove from {old.state.value}")
+            missing = sorted(set(old.approval.acknowledged_unknowns) - set(acknowledged_unknowns))
+            if missing:
+                raise UnacknowledgedUnknowns(missing)
+            evidence_id = None
+            if old.approval.policyholder_confirmation_evidence_id is not None:  # the old approver was not the policyholder
+                ok = (policyholder_confirmation is not None and policyholder_confirmation.confidence >= MIN_CONFIRMATION_CONFIDENCE
+                      and policyholder_confirmation.source_type in (SourceType.user_input, SourceType.household_communication))
+                if not ok:
+                    raise PolicyholderNotConfirmed("the changed terms need a fresh policyholder confirmation")
+                evidence_id = policyholder_confirmation.id
+            final = old.last_final_terms
+            now = self.now()
+            new_approval = ApprovalSnapshot(
+                approval_id=new_id("apr"), recommendation_id=old.approval.recommendation_id, candidate_id=old.approval.candidate_id,
+                household_id=old.approval.household_id, terms=final.terms, terms_hash=terms_hash(final.terms),
+                acknowledged_unknowns=sorted(set(acknowledged_unknowns)), max_payable_paise=final.terms.premium_paise,
+                approved_by_member_token=approved_by, approved_at=now, expires_at=approval_expiry(now, final.terms.period_start),
+                supersedes_approval_id=approval_id, policyholder_confirmation_evidence_id=evidence_id)
+            self._move(old, S.reapproval_required, "superseded by a new approval", {"new_approval_id": new_approval.approval_id})
+            ctx = _Ctx(request=old_ctx.request, proposal_id=old_ctx.proposal_id)  # same proposal: its final terms are what was re-approved
+            new = self._register(new_approval, ctx)
+            reuse = old_ctx.mandate_amount_paise is not None and new_approval.max_payable_paise <= old_ctx.mandate_amount_paise
+            if reuse:
+                new.consent_id, new.mandate_id = old.consent_id, old.mandate_id
+                ctx.mandate_status, ctx.mandate_amount_paise = "active", old_ctx.mandate_amount_paise
+                self._move(new, S.ready, "premium within the existing mandate: mandate reused")
+        if not reuse:
+            consent = self.payments.create_consent(new_approval.approval_id, new_approval.max_payable_paise, new_approval.terms_hash,
+                                                   new_approval.expires_at, self.return_url)
+            new.consent_id, ctx.consent_url = consent.consent_id, consent.consent_url
+            self._move(new, S.consent_pending, "new consent requested: premium above the earlier mandate")
+        return self.get(new_approval.approval_id)
