@@ -183,3 +183,131 @@ class GateService:
             rec, _ = self._get(approval_id)
             self._move(rec, S.cancelled, reason)
             return self.get(approval_id)
+
+    # ---- execute -----------------------------------------------------------------------------------------------------
+    def execute(self, approval_id: str) -> GateRecord:
+        with self._lock:
+            rec, ctx = self._get(approval_id)
+            if ctx.in_progress or rec.state in IN_FLIGHT:
+                raise ExecuteInProgress(f"execute already running or payment in flight for {approval_id} ({rec.state.value})")
+            if self._expire_if_due(rec):
+                return self.get(approval_id)
+            self._move(rec, S.rechecking, "execute")  # IllegalTransition unless ready or payment_failed
+            ctx.in_progress = True
+        try:
+            self._run(rec, ctx)
+        finally:
+            with self._lock:
+                ctx.in_progress = False
+        return self.get(approval_id)
+
+    def _fetch_final(self, ctx: _Ctx) -> FinalTerms:
+        """Never cached: every execute, retries included, asks insurer-sim again."""
+        if ctx.request.action.value == "renew":
+            return self.sim.renewal_quote(ctx.request)
+        if ctx.proposal_id is None:
+            ctx.proposal_id = self.sim.create_proposal(ctx.request)
+        return self.sim.get_final_terms(ctx.proposal_id)
+
+    def _check(self, approval: ApprovalSnapshot, final: FinalTerms) -> TermDiff:
+        """diff_terms plus the two guards that do not depend on it: the amount cap and the final hash."""
+        diff = diff_terms(approval.terms, final.terms)
+        extra: list[TermChange] = []
+        if final.terms.premium_paise > approval.max_payable_paise and not any(c.path == "premium_paise" for c in diff.changes):
+            extra.append(TermChange(path="premium_paise", approved=approval.max_payable_paise, final=final.terms.premium_paise,
+                                    severity=Severity.material, direction=Direction.worse,
+                                    message=f"Premium {format_rupees(final.terms.premium_paise)} is above the approved maximum {format_rupees(approval.max_payable_paise)}"))
+        if terms_hash(final.terms) != final.terms_hash:
+            extra.append(TermChange(path="terms_hash", approved=None, final=final.terms_hash, severity=Severity.material,
+                                    direction=Direction.neutral, message="Insurer terms hash does not match the terms it returned"))
+        matched = diff.matched and not extra and final.terms.premium_paise <= approval.max_payable_paise
+        return TermDiff(matched=matched, changes=diff.changes + extra)
+
+    def _run(self, rec: GateRecord, ctx: _Ctx) -> None:
+        approval = rec.approval
+        try:
+            final = self._fetch_final(ctx)
+        except (ApiError, httpx.HTTPError) as e:
+            self._move(rec, S.ready, "recheck unavailable", {"error": getattr(e, "code", type(e).__name__)})
+            raise
+        diff = self._check(approval, final)
+        rec.last_final_terms, rec.last_diff = final, diff
+        if not diff.matched:
+            self._move(rec, S.paused_terms_changed, "final terms differ from the approval",
+                       {"changes": [{"path": c.path, "severity": c.severity.value} for c in diff.changes]})
+            return
+        self._move(rec, S.matched, "final terms match the approval")
+        token = issue_gate_token(approval.approval_id, final.terms_hash, final.quote_ref, final.terms.premium_paise)
+        self._move(rec, S.paying, "payment started")
+        req = ExecuteRequest(approval_id=approval.approval_id, gate_token=token, quote_ref=final.quote_ref, pay_url=final.pay_url,
+                             amount_paise=final.terms.premium_paise, terms_hash=final.terms_hash,
+                             idempotency_key=f"{approval.approval_id}:{ctx.attempt}")
+        try:
+            receipt = self.payments.execute(req)
+        except ApiError as e:
+            self._fail(rec, ctx, e.code, definitive=True)
+            return
+        except httpx.HTTPError:
+            self._fail(rec, ctx, "PAYMENTS_UNREACHABLE", definitive=False)  # same idempotency key on retry
+            return
+        self._settle(rec, ctx, receipt)
+
+    # ---- payment outcome ---------------------------------------------------------------------------------------------
+    def _settle(self, rec: GateRecord, ctx: _Ctx, receipt: Receipt) -> None:
+        rec.receipt = receipt
+        if receipt.status == "succeeded":
+            self._paid(rec, ctx)
+        elif receipt.status == "failed":
+            self._fail(rec, ctx, receipt.failure_code or "PAYMENT_FAILED", definitive=True)
+        else:
+            ctx.checkout_url = receipt.checkout_url
+            self._emit("payment.initiated", rec, "payment pending", {"payment_id": receipt.payment_id, "checkout_url": receipt.checkout_url})
+            self._poll(rec, ctx)
+
+    def _poll(self, rec: GateRecord, ctx: _Ctx) -> None:
+        """Poll GET /payments/:id every poll_interval_s: 180 s in fallback_checkout (a customer is paying by card), 30 s otherwise.
+        On timeout the record stays `paying`: the customer may still complete checkout, so a retry must not start a second order."""
+        timeout = POLL_TIMEOUT_S.get(rec.receipt.mode, DEFAULT_POLL_TIMEOUT_S)
+        for i in range(max(1, int(timeout // self.poll_interval_s))):
+            receipt = self.payments.get_payment(rec.receipt.payment_id)
+            rec.receipt = receipt
+            if receipt.status != "pending":
+                self._settle(rec, ctx, receipt)
+                return
+            self.sleep(self.poll_interval_s)
+
+    def poll_payment(self, approval_id: str) -> GateRecord:
+        """Resume polling for a record left in `paying` after a poll timeout."""
+        with self._lock:
+            rec, ctx = self._get(approval_id)
+            if rec.state != S.paying or rec.receipt is None:
+                raise IllegalTransition(f"poll_payment from {rec.state.value}")
+            if ctx.in_progress:
+                raise ExecuteInProgress(approval_id)
+            ctx.in_progress = True
+        try:
+            self._poll(rec, ctx)
+        finally:
+            with self._lock:
+                ctx.in_progress = False
+        return self.get(approval_id)
+
+    def _fail(self, rec: GateRecord, ctx: _Ctx, code: str, *, definitive: bool) -> None:
+        if definitive:
+            ctx.attempt += 1  # the next execute gets a fresh idempotency key
+        self._move(rec, S.payment_failed, "payment failed", {"failure_code": code})
+
+    def _paid(self, rec: GateRecord, ctx: _Ctx) -> None:
+        self._move(rec, S.paid, "payment succeeded", {"payment_id": rec.receipt.payment_id})
+        quote_ref = rec.last_final_terms.quote_ref
+        for i in range(self.issuance_retries):
+            try:
+                ctx.issuance = self.sim.get_issuance(quote_ref)
+            except (ApiError, httpx.HTTPError):
+                ctx.issuance = None
+            if ctx.issuance is not None:
+                break
+            self.sleep(self.poll_interval_s)
+        if self.on_paid is not None:
+            self.on_paid(copy.deepcopy(rec), ctx.issuance)
+            self._move(rec, S.memory_updated, "memory updated")
