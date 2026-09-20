@@ -74,3 +74,19 @@ def test_unknown_cumulative_bonus_is_refused_when_the_bonus_is_carried():
     policy.schedule.cumulative_bonus_paise = Fact(value=None, status=FactStatus.unknown)
     with pytest.raises(TermsNotVerified):
         build_comparable_terms(builders.recommendation_a(), "cand_FIXTURE_MIG", policy, FixtureRegistry())
+
+def test_registry_misses_are_terms_not_verified():
+    class Empty(FixtureRegistry):
+        def __init__(self):
+            super().__init__()
+            self._products, self._quotes = {}, {}
+    with pytest.raises(TermsNotVerified):
+        build_comparable_terms(builders.recommendation_a(), "cand_FIXTURE_MIG", builders.policy_record_a(), Empty())
+    only_quotes = FixtureRegistry()
+    only_quotes._products = {}
+    with pytest.raises(TermsNotVerified):
+        build_comparable_terms(builders.recommendation_a(), "cand_FIXTURE_MIG", builders.policy_record_a(), only_quotes)
+    no_quotes = FixtureRegistry()
+    no_quotes._quotes = {}
+    with pytest.raises(TermsNotVerified):
+        build_comparable_terms(builders.recommendation_a(), "cand_FIXTURE_MIG", builders.policy_record_a(), no_quotes)

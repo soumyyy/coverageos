@@ -118,7 +118,10 @@ def assembly_inputs(rec: Recommendation, candidate_id: str, policy: PolicyRecord
         raise TermsNotVerified(f"candidate {candidate_id} is not in recommendation {rec.recommendation_id}")
     if cand.quote_id is None:
         raise TermsNotVerified(f"candidate {candidate_id} has no quote")
-    product, quote = registry.product(cand.product_id), registry.quote(cand.quote_id)
+    try:
+        product, quote = registry.product(cand.product_id), registry.quote(cand.quote_id)
+    except KeyError as e:
+        raise TermsNotVerified(f"registry has no {e.args[0]}") from None
     if quote.sum_insured_paise != cand.sum_insured_paise:
         raise TermsNotVerified("quote sum insured differs from the candidate")
     ages = {}
