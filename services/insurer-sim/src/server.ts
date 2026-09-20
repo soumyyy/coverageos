@@ -1,15 +1,16 @@
 import Fastify, { type FastifyInstance } from "fastify";
 import { loadConfig, type SimConfig } from "./config.js";
-import { createContext } from "./context.js";
+import { createContext, type ServerDeps } from "./context.js";
 import { SimError, errorBody } from "./errors.js";
 import { registerHealth } from "./routes/health.js";
 import { registerIssuanceRoutes } from "./routes/issuance.js";
+import { registerPayRoute } from "./routes/pay.js";
 import { registerQuoteRoutes } from "./routes/quotes.js";
 import { registerScenarioRoutes } from "./routes/scenario.js";
 
-export function buildServer(overrides: Partial<SimConfig> = {}): FastifyInstance {
+export function buildServer(overrides: Partial<SimConfig> = {}, deps: ServerDeps = {}): FastifyInstance {
   const config = loadConfig(process.env, overrides);
-  const ctx = createContext(config);
+  const ctx = createContext(config, deps);
   const app = Fastify({ logger: false });
 
   // Every response, errors included, labels itself simulated.
@@ -41,6 +42,7 @@ export function buildServer(overrides: Partial<SimConfig> = {}): FastifyInstance
   registerScenarioRoutes(app, ctx);
   registerQuoteRoutes(app, ctx);
   registerIssuanceRoutes(app, ctx);
+  registerPayRoute(app, ctx);
   // Routes added by later tasks are registered below, in order.
 
   return app;

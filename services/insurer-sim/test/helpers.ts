@@ -1,10 +1,11 @@
 import { existsSync, readFileSync } from "node:fs";
-import type { ComparableTerms } from "@coverageos/contracts";
+import type { ComparableTerms, FinalTerms } from "@coverageos/contracts";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { FastifyInstance } from "fastify";
 import { buildServer } from "../src/server.js";
 import type { SimConfig } from "../src/config.js";
+import type { ServerDeps } from "../src/context.js";
 import type { AssemblyInputs } from "../src/terms.js";
 import type { Continuity } from "../src/types.js";
 
@@ -16,8 +17,8 @@ export function fixture<T>(rel: string): T {
 
 export const FIXED_NOW = new Date("2026-09-25T10:00:00.000Z");
 
-export function testServer(over: Partial<SimConfig> = {}): FastifyInstance {
-  return buildServer({ dataFile: null, demoMode: true, merchantMode: "mock", now: () => FIXED_NOW, ...over });
+export function testServer(over: Partial<SimConfig> = {}, deps: ServerDeps = {}): FastifyInstance {
+  return buildServer({ dataFile: null, demoMode: true, merchantMode: "mock", now: () => FIXED_NOW, ...over }, deps);
 }
 
 function isRecord(v: unknown): v is Record<string, unknown> {
@@ -72,3 +73,26 @@ export const renewalBody = (over: Record<string, unknown> = {}) => {
   const { action: _action, ...rest } = proposalBody();
   return { ...rest, policy_token: "POLICY_01", ...over };
 };
+
+export async function newQuote(app: FastifyInstance, body: Record<string, unknown> = proposalBody()): Promise<FinalTerms> {
+  const id = (await app.inject({ method: "POST", url: "/v1/proposals", payload: body })).json().proposal_id as string;
+  return (await app.inject({ method: "GET", url: `/v1/proposals/${id}/final-terms` })).json() as FinalTerms;
+}
+
+export const decodeB64Json = (s: string): Record<string, any> =>
+  JSON.parse(Buffer.from(s, "base64url").toString("utf8"));
+
+/** Client side of the mock 402 cycle. `tamper` edits the decoded challenge before it is echoed back. */
+export async function payCycle(app: FastifyInstance, ref: string, hash: string, tamper?: (c: Record<string, any>) => void) {
+  const url = `/v1/quotes/${ref}/pay`;
+  const headers = { "x-coverageos-terms-hash": hash };
+  const r1 = await app.inject({ method: "POST", url, headers });
+  const challenge = decodeB64Json(String(r1.headers["www-authenticate"]).slice("Payment ".length));
+  tamper?.(challenge);
+  const credential = "Payment " + Buffer.from(JSON.stringify({
+    challenge, source: "PHONE_01",
+    payload: { type: "token", token: "ptok_mock_1", payment_method: "OTM", mobile_number: "PHONE_01" },
+  })).toString("base64url");
+  const r2 = await app.inject({ method: "POST", url, headers: { ...headers, "p3p-credential": credential } });
+  return { r1, r2, challenge };
+}
