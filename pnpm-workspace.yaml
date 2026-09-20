@@ -4,5 +4,6 @@ packages:
   - "services/insurer-sim"
   - "packages/*"
 allowBuilds:
+  better-sqlite3: false
   esbuild: true
   unrs-resolver: true

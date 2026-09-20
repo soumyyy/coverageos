@@ -1,7 +1,12 @@
-import Fastify, { FastifyInstance } from "fastify";
+import Fastify, { type FastifyInstance } from "fastify";
+import { createContext, type ContextOverrides } from "./context.js";
+import { installErrorHandler } from "./errors.js";
+import { registerRoutes } from "./routes/index.js";
 
-export function buildServer(): FastifyInstance {
+export function buildServer(over: ContextOverrides = {}): FastifyInstance {
+  const ctx = createContext(over);
   const app = Fastify({ logger: false });
-  app.get("/health", async () => ({ ok: true, mode: process.env.PINE_MODE ?? "mock" }));
+  installErrorHandler(app);
+  registerRoutes(app, ctx);
   return app;
 }
