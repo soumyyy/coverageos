@@ -4,7 +4,7 @@
 - **Markers:** `[CHECK]` = not verified against a primary source or a live call. `[CONFIRM]` = a product choice drafted by us that Soumya should confirm.
 - **Built vs designed:** Where an answer describes behaviour, we say whether it is **built and tested** (the payment gate, payments service, insurer simulator, Gnani speech round trip) or **designed** (everything else). Judges can tell the difference, so we tell them first.
 
-**Decisions taken:** the agent is called **Coverage**. Pine Labs and Gnani are the two rails we use. Delhivery is not used. There is no fourth rail in V1, but we name the one that would matter. The main interface is a website.
+**Decisions taken:** the agent is called **Coverage**. Pine Labs and Gnani are the two rails we use. Delhivery is not used. There is no fourth rail in V1 (upload only); we name the one that would matter as future work. The main interface is a website.
 
 ---
 
@@ -124,13 +124,13 @@ Coverage is paperless by design (upload or photo in, digital receipt out), so th
 
 What this would change: the upload step disappears (the household consents and Coverage reads the policy from the repository or DigiLocker), and next year's evaluation starts from what the insurer actually holds. The eIA and DigiLocker give us the **policy in force**. They do not give us **current market terms and prices**, and "the best policy for your constraints" needs those. That is the part Bima Sugam is meant to provide: binding quotes as structured, standardised terms. Our payment gate is already built to consume exactly that: it compares final terms to approved terms.
 
-We do not depend on any of it for V1: we upload, and we say so. Who we would want to build it: the repositories (NSDL, CAMS) and IRDAI's Bima Sugam for the data, because they are neutral and regulated; no commercial insurer or aggregator, for the reason in question 8.
+**Scope: upload only, in V1 and for the build round. Both government routes are future work.** The household can download its policy from its insurer or its e-Insurance Account and upload it, which gives the same data with no integration and no KYC on our side. DigiLocker is the natural next step (documented consent flow, but it needs registration as a requester organisation). A direct eIA integration depends on a repository API and an agreement we do not have `[CHECK]`. Who we would want to build it: the repositories (NSDL, CAMS) and IRDAI's Bima Sugam for the data, because they are neutral and regulated; no commercial insurer or aggregator, for the reason in question 8.
 
 ## 6. How a human interacts with it
 
 **The main interface is a website.** No age-based split: the person the product serves is anyone managing health insurance for themselves or their family, most often an older policyholder who is looking after their own cover. A family member can be added as a helper, but nothing requires one. Screens:
 
-1. **Bring the policy in:** upload the schedule (PDF or photo), or, designed, fetch it from the household's e-Insurance Account or DigiLocker with consent. The demo uses the synthetic household.
+1. **Bring the policy in:** upload the schedule (PDF or photo). The household can download it from its insurer or its e-Insurance Account first. The demo uses the synthetic household. Fetching it directly with consent is future work (see question 5).
 2. **Privacy result:** what was masked, what was extracted, and a confirm step for each low-confidence field.
 3. **Insurance Memory:** members, the policy, and the continuity each member has earned (waiting periods served, moratorium, bonus).
 4. **Constraints:** budget, minimum cover, room type, hospitals that must stay in network, and the switch that lets Coverage act inside them (off by default).
