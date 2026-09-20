@@ -126,11 +126,14 @@ def assembly_inputs(rec: Recommendation, candidate_id: str, policy: PolicyRecord
         if m.age.value is None or m.entry_age.value is None:
             raise TermsNotVerified(f"age or entry age unknown for {m.member_token}")
         ages[m.member_token] = MemberAges(age=m.age.value, entry_age=m.entry_age.value)
+    bonus = policy.schedule.cumulative_bonus_paise.value
+    if bonus is None and CreditType.bonus in cand.continuity.credits_carried:
+        raise TermsNotVerified("cumulative bonus is unknown but the candidate carries the bonus credit")
     return AssemblyInputs(
         action=cand.action, insurer_id=product.insurer_id, product_id=product.product_id, uin=product.uin, terms=product.terms,
         policy_type=quote.policy_type, sum_insured_paise=cand.sum_insured_paise, premium_paise=quote.premium_paise,
         gst_included=quote.gst_included, continuity=cand.continuity, member_ages=ages,
-        cumulative_bonus_paise=policy.schedule.cumulative_bonus_paise.value or 0)
+        cumulative_bonus_paise=bonus or 0)
 
 def build_comparable_terms(rec: Recommendation, candidate_id: str, policy: PolicyRecord, registry: CorpusRegistry) -> ComparableTerms:
     return assemble_comparable_terms(assembly_inputs(rec, candidate_id, policy, registry))

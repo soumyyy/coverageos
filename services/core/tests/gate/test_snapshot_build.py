@@ -68,3 +68,9 @@ def test_vectors_file_matches_the_builder():
     assert by["mixed_rules_sorted_and_filtered"]["terms_hash"] == by["mixed_rules_shuffled_inputs_same_hash"]["terms_hash"]
     for c in cases:
         assert c["terms_hash"] == terms_hash(c["output"]), c["name"]
+
+def test_unknown_cumulative_bonus_is_refused_when_the_bonus_is_carried():
+    policy = builders.policy_record_a()
+    policy.schedule.cumulative_bonus_paise = Fact(value=None, status=FactStatus.unknown)
+    with pytest.raises(TermsNotVerified):
+        build_comparable_terms(builders.recommendation_a(), "cand_FIXTURE_MIG", policy, FixtureRegistry())
