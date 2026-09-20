@@ -1,0 +1,144 @@
+[
+  {
+    "name": "valid",
+    "token": "eyJhbW91bnRfcGFpc2UiOjUyMDAwMDAsImFwcHJvdmFsX2lkIjoiYXByX1ZFQ1RPUl8xIiwiZXhwIjoxNzkwMDAwMTIwLCJxdW90ZV9yZWYiOiJxcl9WRUNUT1JfMSIsInRlcm1zX2hhc2giOiJzaGEyNTY6YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9.1yjNNyLBp7Gy56-1qqlYwmf1GsVPNupBaCz7ZfZzFxw",
+    "verify_secret": "gate-vector-secret-not-for-production",
+    "now_s": 1790000000,
+    "expect": {
+      "valid": true,
+      "payload": {
+        "approval_id": "apr_VECTOR_1",
+        "terms_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "quote_ref": "qr_VECTOR_1",
+        "amount_paise": 5200000,
+        "exp": 1790000120
+      }
+    }
+  },
+  {
+    "name": "valid_one_second_before_expiry",
+    "token": "eyJhbW91bnRfcGFpc2UiOjUyMDAwMDAsImFwcHJvdmFsX2lkIjoiYXByX1ZFQ1RPUl8xIiwiZXhwIjoxNzkwMDAwMTIwLCJxdW90ZV9yZWYiOiJxcl9WRUNUT1JfMSIsInRlcm1zX2hhc2giOiJzaGEyNTY6YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9.1yjNNyLBp7Gy56-1qqlYwmf1GsVPNupBaCz7ZfZzFxw",
+    "verify_secret": "gate-vector-secret-not-for-production",
+    "now_s": 1790000119,
+    "expect": {
+      "valid": true,
+      "payload": {
+        "approval_id": "apr_VECTOR_1",
+        "terms_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "quote_ref": "qr_VECTOR_1",
+        "amount_paise": 5200000,
+        "exp": 1790000120
+      }
+    }
+  },
+  {
+    "name": "expired_at_boundary",
+    "token": "eyJhbW91bnRfcGFpc2UiOjUyMDAwMDAsImFwcHJvdmFsX2lkIjoiYXByX1ZFQ1RPUl8xIiwiZXhwIjoxNzkwMDAwMTIwLCJxdW90ZV9yZWYiOiJxcl9WRUNUT1JfMSIsInRlcm1zX2hhc2giOiJzaGEyNTY6YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9.1yjNNyLBp7Gy56-1qqlYwmf1GsVPNupBaCz7ZfZzFxw",
+    "verify_secret": "gate-vector-secret-not-for-production",
+    "now_s": 1790000120,
+    "expect": {
+      "valid": false,
+      "reason": "expired"
+    }
+  },
+  {
+    "name": "expired_long_ago",
+    "token": "eyJhbW91bnRfcGFpc2UiOjUyMDAwMDAsImFwcHJvdmFsX2lkIjoiYXByX1ZFQ1RPUl8xIiwiZXhwIjoxNzg5OTk5MTIwLCJxdW90ZV9yZWYiOiJxcl9WRUNUT1JfMSIsInRlcm1zX2hhc2giOiJzaGEyNTY6YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9.OWL2RV2GPix0uwC_C0bYVCGAgidaZVL5rf0mEMu9vuM",
+    "verify_secret": "gate-vector-secret-not-for-production",
+    "now_s": 1790000000,
+    "expect": {
+      "valid": false,
+      "reason": "expired"
+    }
+  },
+  {
+    "name": "tampered_amount",
+    "token": "eyJhbW91bnRfcGFpc2UiOjEwMCwiYXBwcm92YWxfaWQiOiJhcHJfVkVDVE9SXzEiLCJleHAiOjE3OTAwMDAxMjAsInF1b3RlX3JlZiI6InFyX1ZFQ1RPUl8xIiwidGVybXNfaGFzaCI6InNoYTI1NjphYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0.1yjNNyLBp7Gy56-1qqlYwmf1GsVPNupBaCz7ZfZzFxw",
+    "verify_secret": "gate-vector-secret-not-for-production",
+    "now_s": 1790000000,
+    "expect": {
+      "valid": false,
+      "reason": "bad_signature"
+    }
+  },
+  {
+    "name": "tampered_terms_hash",
+    "token": "eyJhbW91bnRfcGFpc2UiOjUyMDAwMDAsImFwcHJvdmFsX2lkIjoiYXByX1ZFQ1RPUl8xIiwiZXhwIjoxNzkwMDAwMTIwLCJxdW90ZV9yZWYiOiJxcl9WRUNUT1JfMSIsInRlcm1zX2hhc2giOiJzaGEyNTY6YmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYiJ9.1yjNNyLBp7Gy56-1qqlYwmf1GsVPNupBaCz7ZfZzFxw",
+    "verify_secret": "gate-vector-secret-not-for-production",
+    "now_s": 1790000000,
+    "expect": {
+      "valid": false,
+      "reason": "bad_signature"
+    }
+  },
+  {
+    "name": "tampered_quote_ref",
+    "token": "eyJhbW91bnRfcGFpc2UiOjUyMDAwMDAsImFwcHJvdmFsX2lkIjoiYXByX1ZFQ1RPUl8xIiwiZXhwIjoxNzkwMDAwMTIwLCJxdW90ZV9yZWYiOiJxcl9PVEhFUiIsInRlcm1zX2hhc2giOiJzaGEyNTY6YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9.1yjNNyLBp7Gy56-1qqlYwmf1GsVPNupBaCz7ZfZzFxw",
+    "verify_secret": "gate-vector-secret-not-for-production",
+    "now_s": 1790000000,
+    "expect": {
+      "valid": false,
+      "reason": "bad_signature"
+    }
+  },
+  {
+    "name": "tampered_exp_extended",
+    "token": "eyJhbW91bnRfcGFpc2UiOjUyMDAwMDAsImFwcHJvdmFsX2lkIjoiYXByX1ZFQ1RPUl8xIiwiZXhwIjoxNzkwOTk5OTk5LCJxdW90ZV9yZWYiOiJxcl9WRUNUT1JfMSIsInRlcm1zX2hhc2giOiJzaGEyNTY6YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9.1yjNNyLBp7Gy56-1qqlYwmf1GsVPNupBaCz7ZfZzFxw",
+    "verify_secret": "gate-vector-secret-not-for-production",
+    "now_s": 1790000000,
+    "expect": {
+      "valid": false,
+      "reason": "bad_signature"
+    }
+  },
+  {
+    "name": "wrong_secret",
+    "token": "eyJhbW91bnRfcGFpc2UiOjUyMDAwMDAsImFwcHJvdmFsX2lkIjoiYXByX1ZFQ1RPUl8xIiwiZXhwIjoxNzkwMDAwMTIwLCJxdW90ZV9yZWYiOiJxcl9WRUNUT1JfMSIsInRlcm1zX2hhc2giOiJzaGEyNTY6YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9.1yjNNyLBp7Gy56-1qqlYwmf1GsVPNupBaCz7ZfZzFxw",
+    "verify_secret": "a-different-secret-not-for-production",
+    "now_s": 1790000000,
+    "expect": {
+      "valid": false,
+      "reason": "bad_signature"
+    }
+  },
+  {
+    "name": "malformed_no_dot",
+    "token": "eyJhbW91bnRfcGFpc2UiOjUyMDAwMDAsImFwcHJvdmFsX2lkIjoiYXByX1ZFQ1RPUl8xIiwiZXhwIjoxNzkwMDAwMTIwLCJxdW90ZV9yZWYiOiJxcl9WRUNUT1JfMSIsInRlcm1zX2hhc2giOiJzaGEyNTY6YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ91yjNNyLBp7Gy56-1qqlYwmf1GsVPNupBaCz7ZfZzFxw",
+    "verify_secret": "gate-vector-secret-not-for-production",
+    "now_s": 1790000000,
+    "expect": {
+      "valid": false,
+      "reason": "malformed"
+    }
+  },
+  {
+    "name": "malformed_three_parts",
+    "token": "eyJhbW91bnRfcGFpc2UiOjUyMDAwMDAsImFwcHJvdmFsX2lkIjoiYXByX1ZFQ1RPUl8xIiwiZXhwIjoxNzkwMDAwMTIwLCJxdW90ZV9yZWYiOiJxcl9WRUNUT1JfMSIsInRlcm1zX2hhc2giOiJzaGEyNTY6YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9.1yjNNyLBp7Gy56-1qqlYwmf1GsVPNupBaCz7ZfZzFxw.x",
+    "verify_secret": "gate-vector-secret-not-for-production",
+    "now_s": 1790000000,
+    "expect": {
+      "valid": false,
+      "reason": "malformed"
+    }
+  },
+  {
+    "name": "malformed_empty",
+    "token": "",
+    "verify_secret": "gate-vector-secret-not-for-production",
+    "now_s": 1790000000,
+    "expect": {
+      "valid": false,
+      "reason": "malformed"
+    }
+  },
+  {
+    "name": "malformed_payload_not_json",
+    "token": "bm90LWpzb24.1yjNNyLBp7Gy56-1qqlYwmf1GsVPNupBaCz7ZfZzFxw",
+    "verify_secret": "gate-vector-secret-not-for-production",
+    "now_s": 1790000000,
+    "expect": {
+      "valid": false,
+      "reason": "malformed"
+    }
+  }
+]

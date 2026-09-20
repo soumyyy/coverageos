@@ -246,9 +246,21 @@ importers:
 
   services/payments:
     dependencies:
+      '@coverageos/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
       fastify:
         specifier: ^5.0.0
         version: 5.12.5
+      p3p-client-sdk:
+        specifier: 1.3.0
+        version: 1.3.0
+      p3p-server-sdk:
+        specifier: 1.3.0
+        version: 1.3.0
+      undici:
+        specifier: ^8.10.2
+        version: 8.10.2
     devDependencies:
       '@types/node':
         specifier: ^22.7.0
@@ -707,6 +719,10 @@ packages:
 
   '@fastify/proxy-addr@5.1.1':
     resolution: {integrity: sha512-zv07Y9GEuDsJPegZoDFd4SDWaZOW8N2pa0GSrYmKpId/tjt1Hgo3BjZBVjdVpfVrHaA+Qv5jawtS2O50J5xM9g==}
+
+  '@grantex/sdk@0.3.8':
+    resolution: {integrity: sha512-Ma59mNMbCQz6rcJ/PLm3joeJPHdPRR+U3v1Z7rg808wqu8JQyEH0wi0j6VA8FS4YXJiFwZlfvi74+8WRH7xzqw==}
+    engines: {node: '>=18.0.0'}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2234,6 +2250,9 @@ packages:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
     hasBin: true
 
+  jose@5.10.0:
+    resolution: {integrity: sha512-s+3Al/p9g32Iq+oqXxkW//7jk2Vig6FF1CFqzVXoTUXt2qz89YWbL+OwS17NFYEvxC35n0FKeGO2LGYSxeM2Gg==}
+
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
@@ -2511,6 +2530,14 @@ packages:
   p-locate@5.0.0:
     resolution: {integrity: sha512-LaNjtRWUBY++zB5nE/NwcaoMylSPk+S+ZHNB1TzdbMJMny6dynpAGt7X/tl/QYq3TIeE6nxHppbo2LGymrG5Pw==}
     engines: {node: '>=10'}
+
+  p3p-client-sdk@1.3.0:
+    resolution: {integrity: sha512-8Ub1uFHoU7rgQdOgZquym3WegAbRi4gk/goGTvgUWlq7MQKvK7iod+dr3Ol6ih/3L+RddgyS6vxzQii1gPJyNQ==}
+    engines: {node: '>=18'}
+
+  p3p-server-sdk@1.3.0:
+    resolution: {integrity: sha512-v1+AKpuPrcbACzo0I7BV5QfqOiNb3PJZNjnUOPjheLWSkeEViXZ7w6KyCrAOi9YXIPSPvhgJuhjF2RlaM5Diyg==}
+    engines: {node: '>=18'}
 
   parent-module@1.0.1:
     resolution: {integrity: sha512-GQ2EWRpQV8/o+Aw8YqtfZZPfNRWZYkbidE9k5rpl/hC3vtHHBfGm2Ifi6qWV+coDGkrUKZAxE3Lot5kcsRlh+g==}
@@ -2915,6 +2942,10 @@ packages:
 
   undici-types@6.21.0:
     resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
+
+  undici@8.10.2:
+    resolution: {integrity: sha512-/y4/bH9YNU5hi9NIrpOuvGXFcxrj3CMrV+/AYpowAYTpHn8gX/XPFjNy766FPoYY0miQhdW977JFWKGNhBdwyQ==}
+    engines: {node: '>=22.19.0'}
 
   unrs-resolver@1.12.2:
     resolution: {integrity: sha512-dmlRxBJJayXjqTwC+JtF1HhJmgf3ftQ3YejFcZrf4+KKtJv0qDsK1pjqaaVjG7wJ5NJ6UVP1OqRMQ71Z4C3rxQ==}
@@ -3386,6 +3417,10 @@ snapshots:
     dependencies:
       '@fastify/forwarded': 3.0.2
       ipaddr.js: 2.5.0
+
+  '@grantex/sdk@0.3.8':
+    dependencies:
+      jose: 5.10.0
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -4972,6 +5007,8 @@ snapshots:
 
   jiti@2.7.0: {}
 
+  jose@5.10.0: {}
+
   js-tokens@4.0.0: {}
 
   js-yaml@4.3.2:
@@ -5237,6 +5274,14 @@ snapshots:
   p-locate@5.0.0:
     dependencies:
       p-limit: 3.1.0
+
+  p3p-client-sdk@1.3.0:
+    dependencies:
+      '@grantex/sdk': 0.3.8
+
+  p3p-server-sdk@1.3.0:
+    dependencies:
+      '@grantex/sdk': 0.3.8
 
   parent-module@1.0.1:
     dependencies:
@@ -5721,6 +5766,8 @@ snapshots:
       which-boxed-primitive: 1.1.1
 
   undici-types@6.21.0: {}
+
+  undici@8.10.2: {}
 
   unrs-resolver@1.12.2:
     dependencies:
