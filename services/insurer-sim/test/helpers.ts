@@ -59,3 +59,16 @@ export function continuityOf(t: ComparableTerms): Continuity {
 export const HERO = "migrate_flagship_10L_household_a";
 export const heroTerms = (): ComparableTerms => vector(HERO).output;
 export const heroContinuity = (): Continuity => continuityOf(heroTerms());
+
+/** Body of a proposal as S06's client sends it: `context` is the full approved ComparableTerms (the hero vector output). */
+export const proposalBody = (over: Record<string, unknown> = {}) => {
+  const t = heroTerms();
+  return {
+    action: "migrate", product_id: "test-flagship", sum_insured_paise: 100_000_000,
+    member_tokens: t.member_tokens, persona_id: "persona_a", period_start: t.period_start, context: t, ...over,
+  };
+};
+export const renewalBody = (over: Record<string, unknown> = {}) => {
+  const { action: _action, ...rest } = proposalBody();
+  return { ...rest, policy_token: "POLICY_01", ...over };
+};

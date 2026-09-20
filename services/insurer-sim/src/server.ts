@@ -3,6 +3,8 @@ import { loadConfig, type SimConfig } from "./config.js";
 import { createContext } from "./context.js";
 import { SimError, errorBody } from "./errors.js";
 import { registerHealth } from "./routes/health.js";
+import { registerQuoteRoutes } from "./routes/quotes.js";
+import { registerScenarioRoutes } from "./routes/scenario.js";
 
 export function buildServer(overrides: Partial<SimConfig> = {}): FastifyInstance {
   const config = loadConfig(process.env, overrides);
@@ -35,6 +37,8 @@ export function buildServer(overrides: Partial<SimConfig> = {}): FastifyInstance
   });
 
   registerHealth(app, ctx);
+  registerScenarioRoutes(app, ctx);
+  registerQuoteRoutes(app, ctx);
   // Routes added by later tasks are registered below, in order.
 
   return app;
