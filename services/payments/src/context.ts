@@ -3,7 +3,7 @@ import { makeOutbound, type Fetch } from "./http.js";
 import { Store } from "./store.js";
 import { createFakePine, routeToFake, type FakePine } from "./mock/pine.js";
 import { ConsentService } from "./consents.js";
-import { MockMandates, NoopMandates, type MandateRail } from "./mandates.js";
+import { MockMandates, NoopMandates, SandboxMandates, type MandateRail } from "./mandates.js";
 import { InsurerClient } from "./insurer.js";
 import { PineHttp } from "./pine-http.js";
 import { CheckoutPayRail } from "./rails/checkout.js";
@@ -40,7 +40,9 @@ export function createContext(over: ContextOverrides = {}): AppContext {
   const sleep = over.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
   const store = over.store ?? new Store(config.dbPath);
   const consents = new ConsentService({ config, store, grantex, now });
-  const mandates: MandateRail = config.mode === "fallback_checkout" ? new NoopMandates() : new MockMandates({ store, now });
+  const mandates: MandateRail = config.mode === "fallback_checkout" ? new NoopMandates()
+    : config.mode === "sandbox" ? new SandboxMandates({ config, store, fetch: railFetch, now })
+    : new MockMandates({ store, now });
   const pine = config.mode === "mock" ? null : new PineHttp({ baseUrl: config.pine.baseUrl, clientId: config.pine.clientId, clientSecret: config.pine.clientSecret, fetch: outbound, now });
   const rail: PayRail = config.mode === "fallback_checkout"
     ? new CheckoutPayRail({ config, pine: pine!, store, insurer: new InsurerClient({ baseUrl: config.insurerSimUrl, fetch: outbound }) })
