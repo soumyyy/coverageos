@@ -1,6 +1,7 @@
 import type { Config } from "../config.js";
 import type { PineHttp } from "../pine-http.js";
-import type { PaymentRow } from "../store.js";
+import type { InsurerClient } from "../insurer.js";
+import type { PaymentRow, Store } from "../store.js";
 import type { PayRail, RailResult } from "./types.js";
 
 const errorCode = (body: any): string | null => {
@@ -11,7 +12,7 @@ const errorCode = (body: any): string | null => {
 export class CheckoutPayRail implements PayRail {
   readonly needsMandate = false;
   readonly pollOnExecute = false;
-  constructor(private d: { config: Config; pine: PineHttp }) {}
+  constructor(private d: { config: Config; pine: PineHttp; insurer: InsurerClient; store: Store }) {}
 
   async ping(): Promise<boolean> {
     try { await this.d.pine.token(); return true; } catch { return false; }
@@ -46,9 +47,20 @@ export class CheckoutPayRail implements PayRail {
         const detail = order?.error_detail ?? order?.payments?.at?.(-1)?.error_detail;
         return { status: "failed", failure_code: errorCode({ error_detail: detail }) ?? `PINE_ORDER_${status}` };
       }
+      if (status === "PROCESSED") return this.finalise(p);
       return { status: "pending" }; // CREATED, ATTEMPTED (a declined card can be retried on the same order)
     } catch {
       return null;
     }
+  }
+
+  /** PROCESSED means the customer paid. Issue the policy exactly once, then report succeeded. */
+  private async finalise(p: PaymentRow): Promise<RailResult> {
+    if (!this.d.store.claimIssue(p.payment_id)) return { status: "pending" }; // another refresh holds the slot
+    const res = await this.d.insurer.issue({ quote_ref: p.quote_ref, terms_hash: p.terms_hash, payment_ref: p.pine_order_id! });
+    if (res.ok) { this.d.store.updatePayment(p.payment_id, { issue_state: "done" }); return { status: "succeeded" }; }
+    if (res.retryable) { this.d.store.updatePayment(p.payment_id, { issue_state: "none" }); return { status: "pending" }; }
+    this.d.store.updatePayment(p.payment_id, { issue_state: "rejected" });
+    return { status: "failed", failure_code: `ISSUE_${res.code}` };
   }
 }

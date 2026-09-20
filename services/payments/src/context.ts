@@ -4,6 +4,7 @@ import { Store } from "./store.js";
 import { createFakePine, routeToFake, type FakePine } from "./mock/pine.js";
 import { ConsentService } from "./consents.js";
 import { MockMandates, NoopMandates, type MandateRail } from "./mandates.js";
+import { InsurerClient } from "./insurer.js";
 import { PineHttp } from "./pine-http.js";
 import { CheckoutPayRail } from "./rails/checkout.js";
 import { P3PPayRail } from "./rails/p3p.js";
@@ -42,7 +43,7 @@ export function createContext(over: ContextOverrides = {}): AppContext {
   const mandates: MandateRail = config.mode === "fallback_checkout" ? new NoopMandates() : new MockMandates({ store, now });
   const pine = config.mode === "mock" ? null : new PineHttp({ baseUrl: config.pine.baseUrl, clientId: config.pine.clientId, clientSecret: config.pine.clientSecret, fetch: outbound, now });
   const rail: PayRail = config.mode === "fallback_checkout"
-    ? new CheckoutPayRail({ config, pine: pine! })
+    ? new CheckoutPayRail({ config, pine: pine!, store, insurer: new InsurerClient({ baseUrl: config.insurerSimUrl, fetch: outbound }) })
     : new P3PPayRail({ mode: config.mode === "sandbox" ? "sandbox" : "mock", config, fetch: railFetch, pine });
   const payments = new PaymentService({ config, store, rail, now, sleep });
   return {
