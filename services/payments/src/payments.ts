@@ -21,12 +21,18 @@ export class PaymentService {
   private inFlight = new Set<string>();
   constructor(private d: { config: Config; store: Store; rail: PayRail; now: () => number; sleep: (ms: number) => Promise<void> }) {}
 
-  private checkGate(b: ExecuteBody): void {
-    const verdict = verifyGateToken(b.gate_token, { secret: this.d.config.gateSecret, nowS: Math.floor(this.d.now() / 1000) });
+  /**
+   * Verifies signature and body/token agreement. Expiry is reported, not thrown, so that execute() can let a
+   * late replay of an already-recorded payment return its stored receipt (nothing outbound is involved).
+   */
+  private checkGate(b: ExecuteBody): { expired: boolean } {
+    const nowS = Math.floor(this.d.now() / 1000);
+    const verdict = verifyGateToken(b.gate_token, { secret: this.d.config.gateSecret, nowS, ignoreExpiry: true });
     if (!verdict.valid) throw new AppError(403, "GATE_TOKEN_INVALID", "gate token rejected", { reason: verdict.reason });
     const claims = verdict.payload;
     const mismatched = (["approval_id", "terms_hash", "quote_ref", "amount_paise"] as const).filter((k) => claims[k] !== b[k]);
     if (mismatched.length) throw new AppError(403, "GATE_TOKEN_INVALID", "request does not match the gate token", { mismatched });
+    return { expired: nowS >= claims.exp };
   }
 
   private checkPayUrl(b: ExecuteBody): void {
@@ -40,10 +46,15 @@ export class PaymentService {
   }
 
   async execute(b: ExecuteBody): Promise<{ status: 200 | 202; receipt: PaymentReceipt }> {
-    this.checkGate(b);            // 403, nothing outbound
-    this.checkPayUrl(b);          // 422, nothing outbound
+    const { expired } = this.checkGate(b); // 403, nothing outbound
     const fp = fingerprint(b);
     const existing = this.d.store.getPaymentByKey(b.idempotency_key);
+    if (expired) {
+      // Only a replay of the very same recorded payment (same approval, quote, pay_url, amount, terms) may outlive the token.
+      if (existing && existing.fingerprint === fp) return this.respond(existing);
+      throw new AppError(403, "GATE_TOKEN_INVALID", "gate token rejected", { reason: "expired" });
+    }
+    this.checkPayUrl(b);          // 422, nothing outbound
     if (existing) {
       if (existing.fingerprint !== fp) throw new AppError(409, "IDEMPOTENCY_CONFLICT", "idempotency_key was used with a different request");
       return this.respond(await this.resumeOrphan(existing));

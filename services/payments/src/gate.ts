@@ -8,7 +8,7 @@ const bad = (reason: GateReason): GateVerdict => ({ valid: false, reason });
 const nonEmpty = (x: unknown): x is string => typeof x === "string" && x.length > 0;
 
 /** token = b64url(canonical_json(payload)) + "." + b64url(HMAC_SHA256(secret, b64url(canonical_json(payload)))); exp is Unix seconds. */
-export function verifyGateToken(token: string, opts: { secret: string; nowS: number }): GateVerdict {
+export function verifyGateToken(token: string, opts: { secret: string; nowS: number; ignoreExpiry?: boolean }): GateVerdict {
   const parts = token.split(".");
   if (parts.length !== 2 || !parts[0] || !parts[1]) return bad("malformed");
   const [body, sig] = parts as [string, string];
@@ -21,6 +21,6 @@ export function verifyGateToken(token: string, opts: { secret: string; nowS: num
   if (presented.toString("base64url") !== sig) return bad("malformed");
   const expected = createHmac("sha256", opts.secret).update(body).digest();
   if (presented.length !== expected.length || !timingSafeEqual(presented, expected)) return bad("bad_signature");
-  if (opts.nowS >= p.exp) return bad("expired");
+  if (!opts.ignoreExpiry && opts.nowS >= p.exp) return bad("expired");
   return { valid: true, payload: { approval_id: p.approval_id, terms_hash: p.terms_hash, quote_ref: p.quote_ref, amount_paise: p.amount_paise, exp: p.exp } };
 }

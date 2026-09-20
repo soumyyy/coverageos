@@ -109,4 +109,39 @@ describe("fallback_checkout execute (gate-then-checkout)", () => {
       expect(h.st.orders).toHaveLength(1);
     });
   });
+  describe("replay after the token TTL", () => {
+    it("the same key returns the stored receipt with no new order, even though the token has expired", async () => {
+      const h = makeFallbackHarness();
+      const body = h.body();
+      const a = await h.app.inject({ method: "POST", url: "/payments/execute", payload: body });
+      h.clock.advance(121_000);
+      const b = await h.app.inject({ method: "POST", url: "/payments/execute", payload: body });
+      expect(b.statusCode).toBe(202);
+      expect(b.json()).toEqual(a.json());
+      expect(h.st.orders).toHaveLength(1);
+    });
+    it("an expired token with a NEW key is still 403 and makes no Pine call", async () => {
+      const h = makeFallbackHarness();
+      const body = h.body();
+      await h.app.inject({ method: "POST", url: "/payments/execute", payload: body });
+      h.clock.advance(121_000);
+      const r = await h.app.inject({ method: "POST", url: "/payments/execute", payload: { ...body, idempotency_key: "idem-2" } });
+      expect(r.statusCode).toBe(403);
+      expect(r.json().error.code).toBe("GATE_TOKEN_INVALID");
+      expect(h.st.orders).toHaveLength(1);
+    });
+    it("an expired token that does not match the stored payment (other amount) or has a bad signature is 403, never the receipt", async () => {
+      const h = makeFallbackHarness();
+      const body = h.body();
+      await h.app.inject({ method: "POST", url: "/payments/execute", payload: body });
+      const stale = h.token({ amount_paise: AMOUNT + 1 }); // validly signed now, expires below
+      const forged = h.token({}, "wrong-secret");
+      h.clock.advance(121_000);
+      for (const p of [{ ...body, amount_paise: AMOUNT + 1, gate_token: stale }, { ...body, gate_token: forged }]) {
+        const r = await h.app.inject({ method: "POST", url: "/payments/execute", payload: p });
+        expect(r.statusCode).toBe(403);
+      }
+      expect(h.st.orders).toHaveLength(1);
+    });
+  });
 });
