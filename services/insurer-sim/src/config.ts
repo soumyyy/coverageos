@@ -37,7 +37,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env, overrides: Part
   const corpus = env.SIM_CORPUS ?? "min";
   if (corpus !== "min" && corpus !== "verified") throw new Error(`SIM_CORPUS must be min|verified, got ${corpus}`);
   const dataEnv = env.INSURER_SIM_DATA_FILE;
-  const port = Number(env.INSURER_SIM_PORT ?? 8200);
+  const portRaw = env.INSURER_SIM_PORT ?? "8200";
+  const port = Number(portRaw);
+  if (!/^\d+$/.test(portRaw) || port < 1 || port > 65535) throw new Error(`INSURER_SIM_PORT must be an integer 1-65535, got ${JSON.stringify(portRaw)}`);
   const base: SimConfig = {
     host: "127.0.0.1",
     port,
