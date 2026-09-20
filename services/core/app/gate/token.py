@@ -13,6 +13,7 @@ from app.contracts.hashing import canonical_json
 from app.gate.errors import GateTokenInvalid
 
 TTL_SECONDS = 120
+MAX_TOKEN_CHARS = 2048
 _FIELDS = {"approval_id": str, "terms_hash": str, "quote_ref": str, "amount_paise": int, "exp": int}
 
 def _b64u(raw: bytes) -> str:
@@ -44,14 +45,14 @@ def issue_gate_token(approval_id: str, terms_hash: str, quote_ref: str, amount_p
 
 def verify_gate_token(token: str, *, secret: str | None = None, now_s: int | None = None) -> dict:
     """Return the payload, or raise GateTokenInvalid with reason malformed | bad_signature | expired."""
-    parts = token.split(".") if isinstance(token, str) else []
+    parts = token.split(".") if isinstance(token, str) and len(token) <= MAX_TOKEN_CHARS else []
     if len(parts) != 2:
         raise GateTokenInvalid("malformed")
     body, sig = parts
     try:
         _unb64u(sig)
         payload = json.loads(_unb64u(body).decode("utf-8"))
-    except (ValueError, UnicodeDecodeError, binascii.Error):
+    except (ValueError, UnicodeDecodeError, binascii.Error, RecursionError):
         raise GateTokenInvalid("malformed") from None
     if not isinstance(payload, dict) or set(payload) != set(_FIELDS) or any(
             type(payload[k]) is not t for k, t in _FIELDS.items()):
