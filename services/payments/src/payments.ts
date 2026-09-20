@@ -65,7 +65,31 @@ export class PaymentService {
       result = { status: "failed", failure_code: "RAIL_ERROR" };
     }
     row = this.apply(row, result);
+    if (row.status === "pending" && this.d.rail.pollOnExecute) row = await this.pollDebit(row);
     return this.respond(row);
+  }
+
+  private async pollDebit(row: PaymentRow): Promise<PaymentRow> {
+    const deadline = this.d.now() + 30_000;
+    while (row.status === "pending" && this.d.now() < deadline) {
+      await this.d.sleep(1_000);
+      const r = await this.d.rail.refresh(row);
+      if (r) row = this.apply(row, r);
+    }
+    return row;
+  }
+
+  /** Pending payments are reconciled with Pine on every read; terminal ones are returned as stored. */
+  async refreshByRow(row: PaymentRow): Promise<PaymentRow> {
+    if (row.status !== "pending") return row;
+    const r = await this.d.rail.refresh(row);
+    return r ? this.apply(row, r) : row;
+  }
+
+  async get(id: string): Promise<{ status: 200 | 202; receipt: PaymentReceipt }> {
+    const row = this.d.store.getPayment(id);
+    if (!row) throw new AppError(404, "PAYMENT_NOT_FOUND", "payment not found");
+    return this.respond(await this.refreshByRow(row));
   }
 
   protected apply(row: PaymentRow, r: RailResult): PaymentRow {

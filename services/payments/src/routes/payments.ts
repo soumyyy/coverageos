@@ -16,4 +16,9 @@ export function registerPayments(app: FastifyInstance, ctx: AppContext): void {
     const { status, receipt } = await ctx.payments.execute(req.body as never);
     return reply.status(status).send(receipt);
   });
+
+  app.get("/payments/:payment_id", async (req, reply) => {
+    const { status, receipt } = await ctx.payments.get((req.params as { payment_id: string }).payment_id);
+    return reply.status(status).send(receipt);
+  });
 }

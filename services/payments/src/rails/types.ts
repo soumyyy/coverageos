@@ -11,6 +11,10 @@ export interface RailResult {
 export interface PayRail {
   /** P3P rails need an active mandate; checkout does not. */
   readonly needsMandate: boolean;
+  /** True when execute() should poll refresh() for up to 30 s (P3P debit status). */
+  readonly pollOnExecute: boolean;
   execute(i: { payment: PaymentRow; mandate: MandateRow | null; grantToken: string | null }): Promise<RailResult>;
+  /** Re-read the truth from Pine. null = unknown or transient failure: keep the stored state. */
+  refresh(payment: PaymentRow): Promise<RailResult | null>;
   ping(): Promise<boolean>;
 }
