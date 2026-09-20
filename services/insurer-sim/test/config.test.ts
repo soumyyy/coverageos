@@ -11,3 +11,17 @@ describe("loadConfig INSURER_SIM_PORT", () => {
     expect(() => loadConfig({ INSURER_SIM_PORT: bad })).toThrow(/INSURER_SIM_PORT/);
   });
 });
+
+describe("buildServerFromConfig", () => {
+  it("uses the given config and does not re-read the environment", async () => {
+    const { buildServerFromConfig } = await import("../src/server.js");
+    const cfg = loadConfig({}, { dataFile: null });
+    process.env.PINE_MODE = "bogus";
+    try {
+      const app = buildServerFromConfig(cfg);
+      expect((await app.inject({ method: "GET", url: "/health" })).statusCode).toBe(200);
+    } finally {
+      delete process.env.PINE_MODE;
+    }
+  });
+});

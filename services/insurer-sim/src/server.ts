@@ -9,7 +9,10 @@ import { registerQuoteRoutes } from "./routes/quotes.js";
 import { registerScenarioRoutes } from "./routes/scenario.js";
 
 export function buildServer(overrides: Partial<SimConfig> = {}, deps: ServerDeps = {}): FastifyInstance {
-  const config = loadConfig(process.env, overrides);
+  return buildServerFromConfig(loadConfig(process.env, overrides), deps);
+}
+
+export function buildServerFromConfig(config: SimConfig, deps: ServerDeps = {}): FastifyInstance {
   const ctx = createContext(config, deps);
   const app = Fastify({ logger: false });
 
