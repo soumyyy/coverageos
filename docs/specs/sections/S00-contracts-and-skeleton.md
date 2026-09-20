@@ -446,6 +446,8 @@ class GateState(StrEnum):
 class Receipt(BaseModel):
     payment_id: str; pine_order_id: str | None; amount_paise: Paise; status: Literal["succeeded","pending","failed"]
     p3p_receipt: str | None; mode: Literal["sandbox","mock","fallback_checkout"]; created_at: str
+    checkout_url: str | None = None   # tier-3 fallback: Pine hosted checkout link while status is "pending"
+    failure_code: str | None = None   # surfaced merchant or Pine error code when status is "failed"
 
 class GateRecord(BaseModel):
     approval: ApprovalSnapshot; state: GateState

@@ -271,7 +271,9 @@ export type Changes = TermChange[];
 export type Matched = boolean;
 export type MandateId = string | null;
 export type AmountPaise1 = number;
+export type CheckoutUrl = string | null;
 export type CreatedAt = string;
+export type FailureCode = string | null;
 export type Mode = "sandbox" | "mock" | "fallback_checkout";
 export type P3PReceipt = string | null;
 export type PaymentId = string;
@@ -963,7 +965,9 @@ export interface Final {
  */
 export interface Receipt {
   amount_paise: AmountPaise1;
+  checkout_url?: CheckoutUrl;
   created_at: CreatedAt;
+  failure_code?: FailureCode;
   mode: Mode;
   p3p_receipt?: P3PReceipt;
   payment_id: PaymentId;

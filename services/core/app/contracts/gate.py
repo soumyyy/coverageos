@@ -100,6 +100,8 @@ class Receipt(Model):
     p3p_receipt: str | None = None
     mode: Literal["sandbox", "mock", "fallback_checkout"]
     created_at: str
+    checkout_url: str | None = None
+    failure_code: str | None = None
 
 class GateRecord(Model):
     approval: ApprovalSnapshot
