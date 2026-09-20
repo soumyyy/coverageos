@@ -12,13 +12,13 @@
 
 Coverage is accountable for keeping a household's health insurance the best fit for its own constraints, year after year, without losing any continuity the household has earned (waiting periods served, moratorium, bonus), and for moving money only when the final premium and terms are exactly what the household approved.
 
-## 2. Level of autonomy: **L2 today, designed to graduate to L3**
+## 2. Level of autonomy: **L2 by default, L3 once the household has set and accepted its constraints**
 
 The level is set by the most consequential thing the agent does without asking anybody.
 
-- **Today: L2.** For every renewal, modification or port, Coverage proposes one specific action with reasons and evidence, and the person says yes or no. Nothing is bought, changed or paid without that yes.
+- **Default: L2.** For every renewal, modification or port, Coverage proposes one specific action with reasons and evidence, and the person says yes or no. Nothing is bought, changed or paid without that yes.
 - **What is not a person's judgement is automated, and that is bounded.** After the yes, an execution gate (built and tested) rechecks the insurer's final terms and pays only if they still hash-match what was approved, the amount is within the approved amount and the rail cap (₹1,00,000), the signed token is under 120 seconds old, and consent is valid. Anything else stops the payment and goes back to the person. The gate never chooses; it only refuses.
-- **Designed path to L3 (`[CONFIRM]`).** After several yearly cycles in which the household approved Coverage's recommendation unchanged and the gate never had to pause, Coverage offers standing limits the household sets, for example "renew automatically if the premium rises by no more than 10% and cover, room-rent limit, network and waiting periods are unchanged". Inside those limits Coverage acts on its own; everything outside them comes to the person. The household opts in and can turn it off. That is L3, earned by trust and never assumed.
+- **Designed path to L3.** L3 is switched on by the household at the moment they set their preferences and are satisfied with the constraints. On the constraints screen the person states what matters (budget ceiling, minimum cover, room type, hospitals that must stay in network, members that must stay covered) and can then choose "let Coverage act within these limits". Inside them Coverage acts on its own, for example renewing when the premium rises within the stated ceiling and cover, room-rent limit, network and waiting periods are unchanged. Anything outside the limits comes to the person for a yes or no. The choice is opt-in, shown in plain words, and can be turned off at any time. The default is off, which is L2.
 - **Why we do not claim L4:** this is a regulated financial product, often bought for someone's parents. An agent that plans, buys and is judged only on "done" would mean nobody is accountable for a wrong policy.
 
 ## 3. States: happy flow and unhappy flow
@@ -114,23 +114,26 @@ Coverage is paperless by design (upload or photo in, digital receipt out), so th
 
 ## 5. A fourth rail
 
-**Yes, one rail would make Coverage much more effective: authoritative insurance data.** Everything Coverage does starts from what the household uploads (a PDF or photo), which is the slowest and least trustworthy step, and "the best policy for you next year" needs the market's current terms and prices, which today we only have from public wordings and quote screens. A rail that provided, with the household's consent:
-- the policy in force and its claims history straight from the insurer,
-- current binding renewal and port quotes as structured terms with a version,
-- issuance and portability handover against a payment reference,
+**Yes, one rail would make Coverage much more effective: authoritative insurance data, free to the household and easy to consent to.** Everything starts from what the household uploads (a PDF or photo), which is the slowest and least trustworthy step. Two government-linked routes exist today and one is coming:
 
-would remove the upload step and turn every recommendation from "extracted and estimated" into "as the insurer states it". Our payment gate is already built to consume exactly this: it compares final terms to approved terms.
+| Route | What it gives | Cost and effort | Status |
+|---|---|---|---|
+| **Insurance Repository e-Insurance Account (eIA)**, regulated by IRDAI, run by repositories such as NSDL's National Insurance Repository and CAMS's Bima Central | Life, health and general policies in one account: status, commencement, expiry, terms, and a downloadable policy copy, per IRDAI's own FAQ | Free of charge for the policyholder; opened with KYC and active within about 24 business hours per CAMSRep | Exists. Covers policies issued electronically by insurers who have signed up; a public API for third parties is `[CHECK]` |
+| **DigiLocker** (government) | Insurance policies issued by participating insurers (for example Acko, via API Setu), fetched with the user's consent | Free to the citizen; third parties integrate through DigiLocker's partner APIs `[CHECK: which health insurers, and partner onboarding]` | Exists, insurer-dependent |
+| **Bima Sugam** (IRDAI-backed marketplace, run by Bima Sugam India Federation) and the proposed Public Insurance Registry | Compare, buy, service and settle policies on a common platform, in standardised products | Intended to be free to use | **Not yet available to consumers.** Repeatedly delayed since 2022; health products were planned for August and the regulator said in June 2026 that products should go live by the end of September `[CHECK: status]` |
 
-It does not exist as a neutral API today `[CHECK]`. The candidates are the Account Aggregator ecosystem for policy and claims data (for example Finvu or Setu) and IRDAI's Bima Sugam marketplace, which is meant to be a common platform for insurers `[CHECK: status and API access]`. We are not depending on either for V1: we upload, and we say so.
+What this would change: the upload step disappears (the household consents and Coverage reads the policy from the repository or DigiLocker), and next year's evaluation starts from what the insurer actually holds. The eIA and DigiLocker give us the **policy in force**. They do not give us **current market terms and prices**, and "the best policy for your constraints" needs those. That is the part Bima Sugam is meant to provide: binding quotes as structured, standardised terms. Our payment gate is already built to consume exactly that: it compares final terms to approved terms.
+
+We do not depend on any of it for V1: we upload, and we say so. Who we would want to build it: the repositories (NSDL, CAMS) and IRDAI's Bima Sugam for the data, because they are neutral and regulated; no commercial insurer or aggregator, for the reason in question 8.
 
 ## 6. How a human interacts with it
 
 **The main interface is a website.** No age-based split: the person the product serves is anyone managing health insurance for themselves or their family, most often an older policyholder who is looking after their own cover. A family member can be added as a helper, but nothing requires one. Screens:
 
-1. **Upload** the policy schedule (PDF or photo), or pick the synthetic household for the demo.
+1. **Bring the policy in:** upload the schedule (PDF or photo), or, designed, fetch it from the household's e-Insurance Account or DigiLocker with consent. The demo uses the synthetic household.
 2. **Privacy result:** what was masked, what was extracted, and a confirm step for each low-confidence field.
 3. **Insurance Memory:** members, the policy, and the continuity each member has earned (waiting periods served, moratorium, bonus).
-4. **Constraints:** budget, minimum cover, room type, hospitals that must stay in network.
+4. **Constraints:** budget, minimum cover, room type, hospitals that must stay in network, and the switch that lets Coverage act inside them (off by default).
 5. **Recommendation:** the current policy and three alternatives; every option says why it was or was not recommended, every reason opens its evidence (document page and excerpt, or the IRDAI rule and citation), and unknowns are listed plainly.
 6. **Approval and consent:** approve one option at one price, then the Grantex consent.
 7. **The gate:** "checking the insurer's final terms", then either **paid** with a receipt, or **paused** with the exact diff and a re-approve button.
