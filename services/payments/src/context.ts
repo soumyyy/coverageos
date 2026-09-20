@@ -5,6 +5,7 @@ import { createFakePine, routeToFake, type FakePine } from "./mock/pine.js";
 import { ConsentService } from "./consents.js";
 import { MockMandates, NoopMandates, type MandateRail } from "./mandates.js";
 import { PineHttp } from "./pine-http.js";
+import { CheckoutPayRail } from "./rails/checkout.js";
 import { P3PPayRail } from "./rails/p3p.js";
 import type { PayRail } from "./rails/types.js";
 import { PaymentService } from "./payments.js";
@@ -40,7 +41,9 @@ export function createContext(over: ContextOverrides = {}): AppContext {
   const consents = new ConsentService({ config, store, grantex, now });
   const mandates: MandateRail = config.mode === "fallback_checkout" ? new NoopMandates() : new MockMandates({ store, now });
   const pine = config.mode === "mock" ? null : new PineHttp({ baseUrl: config.pine.baseUrl, clientId: config.pine.clientId, clientSecret: config.pine.clientSecret, fetch: outbound, now });
-  const rail: PayRail = new P3PPayRail({ mode: config.mode === "sandbox" ? "sandbox" : "mock", config, fetch: railFetch, pine });
+  const rail: PayRail = config.mode === "fallback_checkout"
+    ? new CheckoutPayRail({ config, pine: pine! })
+    : new P3PPayRail({ mode: config.mode === "sandbox" ? "sandbox" : "mock", config, fetch: railFetch, pine });
   const payments = new PaymentService({ config, store, rail, now, sleep });
   return {
     config,
