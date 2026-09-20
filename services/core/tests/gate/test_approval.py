@@ -72,7 +72,7 @@ def test_confirmed_voice_evidence_is_attached():  # S06 acceptance 9
     assert make(by="MEMBER_03", evidence=ev, task=task).policyholder_confirmation_evidence_id == "ev_VOICE_1"
 
 def test_in_person_checkbox_fallback_is_attached():  # S06 acceptance 9
-    ev = builders.evidence("ev_INPERSON_1", SourceType.user_input)
+    ev = builders.evidence("ev_INPERSON_1", SourceType.user_input).model_copy(update={"confidence": 1.0})
     assert make(by="MEMBER_03", evidence=ev).policyholder_confirmation_evidence_id == "ev_INPERSON_1"
 
 def test_other_evidence_types_do_not_count():
@@ -81,3 +81,13 @@ def test_other_evidence_types_do_not_count():
 
 def test_policyholder_needs_no_confirmation():  # S06 acceptance 9
     assert make(by="MEMBER_01").policyholder_confirmation_evidence_id is None
+
+@pytest.mark.parametrize("confidence", [0.0, 0.79])
+def test_in_person_evidence_below_the_voice_threshold_is_refused(confidence):
+    ev = builders.evidence("ev_INPERSON_2", SourceType.user_input).model_copy(update={"confidence": confidence})
+    with pytest.raises(PolicyholderNotConfirmed):
+        make(by="MEMBER_03", evidence=ev)
+
+def test_in_person_evidence_at_the_threshold_is_accepted():
+    ev = builders.evidence("ev_INPERSON_3", SourceType.user_input).model_copy(update={"confidence": 0.8})
+    assert make(by="MEMBER_03", evidence=ev).policyholder_confirmation_evidence_id == "ev_INPERSON_3"

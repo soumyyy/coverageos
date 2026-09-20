@@ -145,7 +145,9 @@ def approval_expiry(approved_at: str, period_start: str) -> str:
 
 def _confirms(evidence: Evidence, task: VerificationTask | None, rec: Recommendation, candidate_id: str, holder: str) -> bool:
     if evidence.source_type == SourceType.user_input:  # the in-app "confirmed in person" checkbox
-        return True
+        # TRUST BOUNDARY: the gate cannot tell who produced this evidence. The API layer must mint user_input evidence only
+        # from the authenticated policyholder's own session, never from a request body. The gate enforces the confidence floor.
+        return evidence.confidence >= MIN_CONFIRMATION_CONFIDENCE
     if evidence.source_type != SourceType.household_communication or task is None:
         return False
     return (task.status == "completed" and task.outcome == "confirmed" and task.evidence_id == evidence.id

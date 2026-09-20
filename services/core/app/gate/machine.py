@@ -335,7 +335,8 @@ class GateService:
     def reapprove(self, approval_id: str, approved_by: str, acknowledged_unknowns: list[str],
                   policyholder_confirmation: Evidence | None = None) -> GateRecord:
         """paused_terms_changed -> reapproval_required (old); a new ApprovalSnapshot is built from last_final_terms.
-        A premium within the existing mandate reuses it (approved -> ready); a higher premium needs a new consent and mandate."""
+        A premium within the existing mandate reuses it (approved -> ready); a higher premium needs a new consent and mandate.
+        `policyholder_confirmation` of type user_input must be minted by the API layer from the policyholder's own session only."""
         with self._lock:
             old, old_ctx = self._get(approval_id)
             if old.state != S.paused_terms_changed or old.last_final_terms is None:
