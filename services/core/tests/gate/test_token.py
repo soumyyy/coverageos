@@ -90,3 +90,18 @@ def test_expired_and_tampered_reports_bad_signature():
     with pytest.raises(GateTokenInvalid) as e:
         verify_gate_token(forged, secret=S, now_s=NOW + 10_000)
     assert e.value.reason == "bad_signature"
+
+def test_verify_with_no_secret_reports_an_in_enum_reason(monkeypatch):
+    tok = issue_gate_token(*ARGS, secret=S, now_s=NOW)
+    monkeypatch.delenv("GATE_HMAC_SECRET", raising=False)
+    with pytest.raises(GateTokenInvalid) as e:
+        verify_gate_token(tok, now_s=NOW)
+    assert e.value.reason in {"malformed", "bad_signature", "expired"}
+
+def test_negative_amount_or_exp_is_malformed():
+    negative_amount = issue_gate_token(ARGS[0], ARGS[1], ARGS[2], -1, secret=S, now_s=NOW)
+    negative_exp = issue_gate_token(*ARGS, ttl_s=-10_000_000_000, secret=S, now_s=NOW)
+    for tok in (negative_amount, negative_exp):
+        with pytest.raises(GateTokenInvalid) as e:
+            verify_gate_token(tok, secret=S, now_s=NOW)
+        assert e.value.reason == "malformed"

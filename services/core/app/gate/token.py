@@ -57,7 +57,13 @@ def verify_gate_token(token: str, *, secret: str | None = None, now_s: int | Non
     if not isinstance(payload, dict) or set(payload) != set(_FIELDS) or any(
             type(payload[k]) is not t for k, t in _FIELDS.items()):
         raise GateTokenInvalid("malformed")
-    if not hmac.compare_digest(sig, _sign(body, _secret(secret))):
+    if payload["amount_paise"] < 0 or payload["exp"] < 0:
+        raise GateTokenInvalid("malformed")
+    try:
+        key = _secret(secret)
+    except GateTokenInvalid:
+        raise GateTokenInvalid("bad_signature") from None  # fail closed with an in-enum reason: nothing can be verified without a secret
+    if not hmac.compare_digest(sig, _sign(body, key)):
         raise GateTokenInvalid("bad_signature")
     if (_now_s() if now_s is None else now_s) >= payload["exp"]:
         raise GateTokenInvalid("expired")
