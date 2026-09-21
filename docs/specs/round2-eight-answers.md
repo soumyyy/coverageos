@@ -90,23 +90,29 @@ stateDiagram-v2
 
 ### Pine Labs: payments and authorisation (main rail)
 
-| Leverages (exists, tested by us) | Must be built (does not exist) |
+Sources: Pine's official docs, `docs/research/2026-09-21-pine-doc-answers.md`, and our own live UAT runs (`services/payments/spike/README.md`).
+
+| Leverages (exists) | Must be built (does not exist) |
 |---|---|
-| P3P: HTTP 402 → `P3P-Credential` → `Payment-Receipt` (built against a local merchant) | **A payment that is conditional on the terms.** Pine and Grantex authorise an amount and a scope; nothing says "valid only if these policy terms still hold". We built the missing layer: approval snapshot, terms hash, insurer recheck, signed 120 s gate token that payments verifies before any outbound call |
-| Grantex consent, per-transaction caps, budgets (live: consent, grant, budget, and an over-cap request was blocked) | The terms binding inside the consent object. Today it is enforced by us (`terms_binding: local`). We ask Pine whether a grant can carry a terms hash |
-| Orders API hosted checkout with order polling (live: paid with the UAT test card) | The insurer side of "pay then issue": an idempotent issuance keyed to the payment reference, so a paid order produces exactly one policy |
-| UPI One-Time Mandate as the intended rail for recurring yearly renewals | OTM approval returned a Pine-side internal error in UAT and card pre-auth is disabled for our test merchant, so today we use hosted checkout. Both are with Pine `[CHECK: Pine reply]` |
+| P3P: HTTP 402 → `P3P-Credential` → `Payment-Receipt` (built against a local merchant) | **A payment that is conditional on the terms.** Pine binds a token to a resource, an amount and an expiry, and nothing else (documented). Free-form `merchant_metadata` exists on orders, plans and subscriptions (10 pairs of 256 characters on an order) but not on grants or credentials. So nothing says "valid only if these policy terms still hold". We built the missing layer: approval snapshot, terms hash, insurer recheck, and a signed 120 s gate token that payments verifies before any outbound call. The terms hash also travels in order metadata for the audit trail, but enforcement stays with us |
+| Grantex consent, per-transaction caps, budgets (live: consent, grant, budget, and an over-cap request was blocked) | The terms binding inside the consent object. Today it is enforced by us (`terms_binding: local`). Also a documented-versus-actual gap: Pine's SDK page says a concrete cap scope such as `mpp:payment:max_txn_paise:50000` can be requested at consent, but our live run was refused with `INVALID_SCOPE`, so we cap in our own layer |
+| Orders API hosted checkout with order polling (live: paid with the UAT test card); webhooks with a documented signature, retries (0 s, 5 s, 5 min, 30 min, 2 h, 5 h, twice at 10 h) and a stable `webhook-id` for de-duplication | The insurer side of "pay then issue": an idempotent issuance keyed to the payment reference, so a paid order produces exactly one policy |
+| Subscription plans with `frequency: Year`, a separate first-debit amount, a 24-hour pre-debit notice and three automatic retries before the mandate is halted (documented) | **A yearly renewal path.** A One-Time Mandate is a single capture with 60-day validity, so it cannot cover a yearly renewal on its own; renewals must use the plan and subscription route. We have not tested it live |
+| UPI One-Time Mandate, default cap ₹1 lakh for general merchant categories; "certain specified segments" may differ (documented) | OTM approval returned a Pine-side internal error on the hosted page in UAT, which the docs do not mention, and card pre-auth is disabled for our test merchant (a merchant-level switch), so today we use hosted checkout. Our questions to Pine: how an OTM is approved in UAT, who enables pre-auth, and the insurance-category limits |
 | | A payment record that flows back into memory, so next year's evaluation starts from what was really bought |
 
 ### Gnani: voice (accessibility and confirmation layer)
 
-| Leverages (exists, tested by us) | Must be built (does not exist) |
-|---|---|
-| Hindi, English and Hinglish speech-to-text and text-to-speech; measured about 1 s to speak and 0.3 to 0.7 s to transcribe; realtime streaming | **A verifiable spoken confirmation**: a fixed script generated from the recommendation, a question, a confirm-back, a yes/no classification with no LLM, all stored as evidence linked to the approval |
-| Voice agents with outbound calls | **Attribution**: who answered, on which channel, the exact script played, timestamps, a hash of the transcript, masked transcript |
-| Local-language recognition, which is what makes the layer usable by older people and by people with linguistic or visual difficulty | Browser microphone access: Gnani's streaming endpoint needs headers a browser cannot send, so a server-side bridge is required and the key stays server-side |
+Sources: Gnani's official docs, `docs/research/2026-09-21-gnani-doc-answers.md`, and our own live runs (`services/voice/spike/README.md`).
 
-Limits we found: our key covers the Speech APIs only, outbound calls need a separate Platform key, a built agent and a whitelisted number `[CHECK: Gnani reply]`; Chrome's default WebM audio is rejected; a third back-to-back call is rate-limited.
+| Leverages (exists) | Must be built (does not exist) |
+|---|---|
+| Speech-to-text and text-to-speech in the same 10 Indian languages (Bengali, English, Gujarati, Hindi, Kannada, Malayalam, Marathi, Punjabi, Tamil, Telugu), plus Hinglish text-to-speech; measured about 1 s to speak and 0.3 to 0.7 s to transcribe; realtime streaming (live) | **A verifiable spoken confirmation**: a fixed script generated from the recommendation, a question, a confirm-back, a yes/no classification with no LLM, all stored as evidence linked to the approval |
+| Voice agents that place outbound calls to whitelisted numbers; a fixed greeting and end message; a webhook that can supply the exact greeting per call (documented) | An LLM-free middle. Between greeting and end, a Gnani agent is prompt-driven, and DTMF works only through a prompt signal. We found no say-node or switch to disable generation, so a fixed yes/no question mid-call still relies on a prompt. That is why we run our own turn-taking on Gnani's speech APIs instead |
+| Recognition in the person's own language, which is what makes the layer usable by older people and by people who cannot comfortably read or type | **Attribution**: who answered, on which channel, the exact script played, timestamps, a hash of the transcript, masked transcript |
+| On-premise, air-gapped and edge deployment is offered to enterprises (documented as marketing) | Browser microphone access. The streaming endpoint takes raw audio with settings in upgrade headers a browser cannot send, and REST does not accept Chrome's default WebM, so a server-side bridge is required and the key stays server-side. We found no downloadable small local model, and Gnani's own model card says inference runs on their servers |
+
+Limits we found: our key covers the Speech APIs only and outbound calls need a separate Platform key, a built agent and a whitelisted number (the docs never say where the Platform key is generated); a third back-to-back call is rate-limited and no numbers are published; the Speech privacy policy covers website and account data only, so audio and transcript retention is unstated; the free-credit offer we found is a launch blog for early adopters that may already have expired `[CHECK: Gnani]`.
 
 ### Delhivery: logistics (not used)
 
