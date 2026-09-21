@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>S11 voice verification — manual demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+  button { font-size: 16px; padding: 8px 20px; }
+  #captions { min-height: 4em; border: 1px solid #ccc; padding: 12px; margin-top: 16px; white-space: pre-wrap; }
+  #outcome { font-weight: bold; margin-top: 12px; }
+  .label { color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+  <h1>S11 voice verification — manual demo</h1>
+  <p class="label">Simulated policyholder (teammate). Not a real call.</p>
+  <p>
+    Core API base:
+    <input id="apiBase" value="http://localhost:8000" size="30" />
+  </p>
+  <button id="start">Start</button>
+  <div id="captions"></div>
+  <div id="outcome"></div>
+
+  <script type="module">
+    import { mountVoiceSession } from "./voice-session.js";
+
+    const startButton = document.getElementById("start");
+    const captionsEl = document.getElementById("captions");
+    const outcomeEl = document.getElementById("outcome");
+
+    function appendCaption(turn, text) {
+      const line = document.createElement("div");
+      line.textContent = `Turn ${turn}: ${text}`;
+      captionsEl.appendChild(line);
+    }
+
+    startButton.addEventListener("click", async () => {
+      startButton.disabled = true;
+      captionsEl.textContent = "";
+      outcomeEl.textContent = "";
+
+      const apiBase = document.getElementById("apiBase").value.replace(/\/$/, "");
+      const resp = await fetch(`${apiBase}/api/verifications`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          household_id: "hh_FIXTURE_A",
+          recommendation_id: "rec_FIXTURE_A",
+          candidate_id: "cand_FIXTURE_MIG",
+          purpose: "household_confirmation",
+          callee_member_token: "MEMBER_01",
+          language: "hi-IN",
+        }),
+      });
+      const task = await resp.json();
+      if (!resp.ok) {
+        outcomeEl.textContent = `Error: ${JSON.stringify(task)}`;
+        startButton.disabled = false;
+        return;
+      }
+
+      const wsUrl = `${apiBase.replace(/^http/, "ws")}/ws/verifications/${task.verification_id}/session`;
+      await mountVoiceSession({
+        wsUrl,
+        onCaption: ({ turn, text }) => appendCaption(turn, text),
+        onDone: ({ outcome, confidence }) => {
+          outcomeEl.textContent = `Outcome: ${outcome} (confidence ${confidence})`;
+          startButton.disabled = false;
+        },
+        onError: ({ code }) => {
+          outcomeEl.textContent = `Error: ${code}. Use the in-app "confirmed in person" fallback.`;
+          startButton.disabled = false;
+        },
+      });
+    });
+  </script>
+</body>
+</html>
