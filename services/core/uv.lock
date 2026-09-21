@@ -120,6 +120,7 @@ dependencies = [
     { name = "pydantic" },
     { name = "python-ulid" },
     { name = "uvicorn", extra = ["standard"] },
+    { name = "websockets" },
 ]
 
 [package.dev-dependencies]
@@ -137,6 +138,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.8" },
     { name = "python-ulid", specifier = ">=2.7" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.30" },
+    { name = "websockets", specifier = ">=13" },
 ]
 
 [package.metadata.requires-dev]
