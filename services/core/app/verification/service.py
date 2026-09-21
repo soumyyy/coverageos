@@ -29,6 +29,7 @@ class VerificationService:
         raw: RawStore,
         tasks: TaskStore,
         voice: VoiceClient | None,
+        callee_labels: dict[str, str] | None = None,
     ):
         self._masker = masker
         self._evidence = evidence
@@ -36,7 +37,12 @@ class VerificationService:
         self._raw = raw
         self._tasks = tasks
         self._voice = voice
-        self._callee_labels: dict[str, str] = {}
+        # Keyed by verification_id, written in request() and read in complete(). Callers that
+        # construct a fresh VerificationService per call (e.g. the router, one instance per
+        # request) must pass the SAME dict across those instances, or a label set by request()
+        # is invisible to a later complete() on a different instance and silently falls back
+        # to the default.
+        self._callee_labels: dict[str, str] = callee_labels if callee_labels is not None else {}
 
     def request(
         self,

@@ -153,7 +153,7 @@ def test_websocket_happy_path_message_order_and_echo_guard(monkeypatch):
         msg1 = ws.receive_json()
         assert msg1["type"] == "play" and msg1["turn"] == 1
         ws.receive_bytes()  # the WAV
-        ws.send_json({"type": "played"})
+        ws.send_json({"type": "played", "turn": 1})
 
         msg2 = ws.receive_json()
         assert msg2["type"] == "listening" and msg2["turn"] == 1
@@ -164,7 +164,7 @@ def test_websocket_happy_path_message_order_and_echo_guard(monkeypatch):
         msg4 = ws.receive_json()
         assert msg4["type"] == "play" and msg4["turn"] == 2
         ws.receive_bytes()
-        ws.send_json({"type": "played"})
+        ws.send_json({"type": "played", "turn": 2})
 
         msg5 = ws.receive_json()
         assert msg5["type"] == "listening" and msg5["turn"] == 2
@@ -207,7 +207,7 @@ def test_websocket_stt_provider_error_marks_task_failed(monkeypatch):
     with client.websocket_connect(f"/ws/verifications/{vid}/session") as ws:
         ws.receive_json()  # play
         ws.receive_bytes()
-        ws.send_json({"type": "played"})
+        ws.send_json({"type": "played", "turn": 1})
         ws.receive_json()  # listening
         ws.send_bytes(b"\x00" * 1024)
         err = ws.receive_json()
@@ -229,13 +229,13 @@ def test_websocket_no_key_leakage(monkeypatch):
     with client.websocket_connect(f"/ws/verifications/{vid}/session") as ws:
         seen.append(json.dumps(ws.receive_json()))  # play, turn 1
         ws.receive_bytes()
-        ws.send_json({"type": "played"})
+        ws.send_json({"type": "played", "turn": 1})
         seen.append(json.dumps(ws.receive_json()))  # listening, turn 1
         ws.send_bytes(b"\x00" * 1024)
         seen.append(json.dumps(ws.receive_json()))  # heard, turn 1
         seen.append(json.dumps(ws.receive_json()))  # play, turn 2
         ws.receive_bytes()
-        ws.send_json({"type": "played"})
+        ws.send_json({"type": "played", "turn": 2})
         seen.append(json.dumps(ws.receive_json()))  # listening, turn 2
         ws.send_bytes(b"\x00" * 1024)
         seen.append(json.dumps(ws.receive_json()))  # heard, turn 2

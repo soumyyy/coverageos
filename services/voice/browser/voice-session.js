@@ -86,11 +86,12 @@ export async function mountVoiceSession({ wsUrl, onCaption, onDone, onError }) {
     if (typeof event.data !== "string") {
       // Binary frame: the WAV audio for the `play` message we just received.
       if (!pendingPlay) return;
+      const turn = pendingPlay.turn;
       forwardingMic = false;
       const audioBuffer = await decodeWav(audioContext, event.data);
       await playBuffer(audioContext, audioBuffer);
       pendingPlay = null;
-      ws.send(JSON.stringify({ type: "played" }));
+      ws.send(JSON.stringify({ type: "played", turn }));
       return;
     }
 

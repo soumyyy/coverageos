@@ -14,13 +14,12 @@ import sys
 
 from app.contracts import builders
 from app.verification.classify import classify_turn
-from app.verification.gnani import GnaniSTTStream, GnaniTTS
+from app.verification.gnani import WAV_HEADER_BYTES, GnaniSTTStream, GnaniTTS
 from app.verification.models import TranscriptLine
 from app.verification.ports import voice_data_dir
 from app.verification.scripts import build_script
 
 MAX_SCRIPT_DURATION_S = 45.0
-WAV_HEADER_BYTES = 44
 
 
 async def _transcribe(stt: GnaniSTTStream, pcm: bytes, *, max_events: int = 20, timeout_s: float = 2.0) -> str:

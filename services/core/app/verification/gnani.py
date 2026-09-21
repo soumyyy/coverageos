@@ -16,6 +16,7 @@ USER_AGENT = "CoverageOS-Voice/1.0 (+https://github.com/soumyyy/coverageos)"
 TTS_BASE_URL = "https://api.vachana.ai"
 STT_WS_URL = "wss://api.vachana.ai/stt/v3/stream"
 BACKOFFS_S = (1, 2, 4)
+WAV_HEADER_BYTES = 44  # Gnani's streaming WAV header carries 0xFFFFFFFF sizes; derive duration from byte count
 
 
 class VoiceRateLimited(Exception):
@@ -87,7 +88,7 @@ class GnaniTTS:
             resp = await self._http.post("/api/v1/tts/inference", json=body, headers=headers)
             if resp.status_code == 200:
                 wav = resp.content
-                duration_s = (len(wav) - 44) / 32000
+                duration_s = (len(wav) - WAV_HEADER_BYTES) / 32000
                 self._cache[key] = (wav, duration_s)
                 return wav, duration_s
             if resp.status_code == 429:

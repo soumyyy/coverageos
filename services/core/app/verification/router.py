@@ -37,9 +37,11 @@ def _error(code: str, message: str, *, status: int, details: dict | None = None)
 VERIFICATION_NOT_FOUND = "VERIFICATION_NOT_FOUND"
 
 # ---------------------------------------------------------------------------
-# Context: recommendation/household resolution. S08 does not exist yet, so this
-# always resolves to household A / builders.recommendation_a(); S08 swaps this
-# dependency for a real lookup (ruling 6 pattern applied to routing).
+# Context: recommendation/household resolution. S08 (the routes/lookup section) does
+# not exist yet, so this always resolves to household A / builders.recommendation_a().
+# Not one of ruling 6's three named ports (Masker/EvidenceSink/AuditSink) — this is
+# the same "stub behind a swappable seam" approach applied to the S08 gap specifically,
+# so S08 can later replace get_verification_context() with a real lookup in one place.
 # ---------------------------------------------------------------------------
 
 
@@ -96,12 +98,17 @@ _evidence_sink = InMemoryEvidenceSink()
 _audit_sink = InMemoryAuditSink()
 _task_store = LocalTaskStore()
 _raw_store = LocalRawStore()
+# _service_for_channel builds a fresh VerificationService per call (request() and the later
+# complete() can land on different instances, e.g. POST /api/verifications vs. the WS handler),
+# so callee_labels must be a module-level dict shared across all of them, not per-instance state.
+_callee_labels: dict[str, str] = {}
 
 
 def _service_for_channel(channel: str) -> VerificationService:
     voice = FakeVoiceClient(os.environ.get("VOICE_FAKE_SCENARIO", "confirmed_hi")) if channel == "fake" else None
     return VerificationService(
         masker=_masker, evidence=_evidence_sink, audit=_audit_sink, raw=_raw_store, tasks=_task_store, voice=voice,
+        callee_labels=_callee_labels,
     )
 
 
@@ -282,7 +289,7 @@ class _WSBridge:
     async def send_bytes(self, data: bytes) -> None:
         await self._ws.send_bytes(data)
 
-    async def wait_for_control(self, type_: str, timeout_s: float) -> dict | None:
+    async def wait_for_control(self, type_: str, timeout_s: float, *, turn: int | None = None) -> dict | None:
         end = time.monotonic() + timeout_s
         while True:
             remaining = max(0.0, end - time.monotonic())
@@ -292,8 +299,10 @@ class _WSBridge:
                 return None
             if msg.get("type") == "__disconnect__":
                 raise WebSocketDisconnect()
-            if msg.get("type") == type_:
+            if msg.get("type") == type_ and (turn is None or msg.get("turn") == turn):
                 return msg
+            # a stale/mismatched control message (e.g. a late "played" from a previous
+            # turn) is dropped rather than matched, so it can never resolve the wrong wait
 
     async def get_mic_frame(self, timeout_s: float) -> bytes | None:
         try:
@@ -316,7 +325,7 @@ class BrowserSpeaker:
         wav, duration_s = await self._tts.synth(text, lang)
         await self._bridge.send_json({"type": "play", "turn": self._turn.value, "mime": "audio/wav", "duration_s": duration_s})
         await self._bridge.send_bytes(wav)
-        await self._bridge.wait_for_control("played", self._played_timeout_s)
+        await self._bridge.wait_for_control("played", self._played_timeout_s, turn=self._turn.value)
         return duration_s
 
 
@@ -364,6 +373,13 @@ class BrowserListener:
             self._bridge.listening = False
 
 
+async def _safe_send_error(bridge: "_WSBridge", code: str) -> None:
+    try:
+        await bridge.send_json({"type": "error", "code": code})
+    except Exception:
+        pass  # the socket may already be gone; the task-failed record is what matters
+
+
 async def _run_voice_session(ws: WebSocket, verification_id: str) -> None:
     await ws.accept()
     task = _task_store.get(verification_id)
@@ -388,10 +404,16 @@ async def _run_voice_session(ws: WebSocket, verification_id: str) -> None:
         await bridge.send_json({"type": "done", "outcome": completed.outcome, "confidence": completed.confidence})
     except (VoiceProviderError, VoiceRateLimited) as exc:
         error_code = getattr(exc, "error_type", None) or type(exc).__name__
-        await bridge.send_json({"type": "error", "code": error_code})
+        await _safe_send_error(bridge, error_code)
         _task_store.save(task.model_copy(update={"status": "failed"}))
     except WebSocketDisconnect:
-        pass
+        _task_store.save(task.model_copy(update={"status": "failed"}))
+    except Exception:
+        # Spec §4: "On any exception, close the socket, mark the task failed, audit nothing
+        # sensitive." Covers e.g. the STT WebSocket handshake itself failing (bad key, network),
+        # which raises before gnani.py gets a chance to wrap it as VoiceProviderError.
+        await _safe_send_error(bridge, "VOICE_SESSION_ERROR")
+        _task_store.save(task.model_copy(update={"status": "failed"}))
     finally:
         await bridge.stop()
         try:
