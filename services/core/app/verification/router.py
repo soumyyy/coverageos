@@ -247,10 +247,17 @@ class _WSBridge:
 
     def __init__(self, ws: WebSocket):
         self._ws = ws
-        self._mic: asyncio.Queue[bytes] = asyncio.Queue()
+        self._mic: asyncio.Queue[bytes | None] = asyncio.Queue()
         self._control: asyncio.Queue[dict] = asyncio.Queue()
         self.listening = False
+        self.closed = False
         self._pump_task: asyncio.Task | None = None
+
+    async def _mark_closed(self) -> None:
+        """Wake every waiter: the control queue and the mic queue both learn the client is gone."""
+        self.closed = True
+        await self._control.put({"type": "__disconnect__"})
+        await self._mic.put(None)  # sentinel: a listener blocked on mic audio must not wait out its timeout
 
     def start(self) -> None:
         self._pump_task = asyncio.create_task(self._pump())
@@ -268,7 +275,7 @@ class _WSBridge:
             while True:
                 message = await self._ws.receive()
                 if message.get("type") == "websocket.disconnect":
-                    await self._control.put({"type": "__disconnect__"})
+                    await self._mark_closed()
                     return
                 data = message.get("bytes")
                 if data is not None:
@@ -277,11 +284,16 @@ class _WSBridge:
                     continue  # echo guard: drop mic frames sent before `listening`
                 text = message.get("text")
                 if text is not None:
-                    await self._control.put(json.loads(text))
+                    try:
+                        control = json.loads(text)
+                    except ValueError:
+                        continue  # a malformed client message must not kill the pump and hang the session
+                    if isinstance(control, dict):
+                        await self._control.put(control)
         except asyncio.CancelledError:
             return
-        except WebSocketDisconnect:
-            await self._control.put({"type": "__disconnect__"})
+        except (WebSocketDisconnect, RuntimeError):
+            await self._mark_closed()  # RuntimeError: receive() after the socket already closed
 
     async def send_json(self, data: dict) -> None:
         await self._ws.send_json(data)
@@ -290,6 +302,8 @@ class _WSBridge:
         await self._ws.send_bytes(data)
 
     async def wait_for_control(self, type_: str, timeout_s: float, *, turn: int | None = None) -> dict | None:
+        if self.closed:
+            raise WebSocketDisconnect()
         end = time.monotonic() + timeout_s
         while True:
             remaining = max(0.0, end - time.monotonic())
@@ -304,17 +318,32 @@ class _WSBridge:
             # a stale/mismatched control message (e.g. a late "played" from a previous
             # turn) is dropped rather than matched, so it can never resolve the wrong wait
 
+    def drain_mic(self) -> None:
+        """Drop audio left over from a previous turn so it is never transcribed as this turn's answer."""
+        while not self._mic.empty():
+            self._mic.get_nowait()
+
     async def get_mic_frame(self, timeout_s: float) -> bytes | None:
         try:
-            return await asyncio.wait_for(self._mic.get(), timeout=timeout_s)
+            frame = await asyncio.wait_for(self._mic.get(), timeout=timeout_s)
         except asyncio.TimeoutError:
             return None
+        if frame is None:
+            raise WebSocketDisconnect()
+        return frame
+
+
+PLAYED_TIMEOUT_S = 30.0
+
+
+class PlaybackTimeout(Exception):
+    """The browser never confirmed it played the audio (muted tab, hung page): the session cannot continue."""
 
 
 class BrowserSpeaker:
     """Speaker over the WS bridge: sends `play` + the WAV bytes, waits for `played`."""
 
-    def __init__(self, bridge: _WSBridge, tts, turn: _Turn, played_timeout_s: float = 30.0):
+    def __init__(self, bridge: _WSBridge, tts, turn: _Turn, played_timeout_s: float | None = None):
         self._bridge = bridge
         self._tts = tts
         self._turn = turn
@@ -325,7 +354,9 @@ class BrowserSpeaker:
         wav, duration_s = await self._tts.synth(text, lang)
         await self._bridge.send_json({"type": "play", "turn": self._turn.value, "mime": "audio/wav", "duration_s": duration_s})
         await self._bridge.send_bytes(wav)
-        await self._bridge.wait_for_control("played", self._played_timeout_s, turn=self._turn.value)
+        timeout = self._played_timeout_s if self._played_timeout_s is not None else PLAYED_TIMEOUT_S
+        if await self._bridge.wait_for_control("played", timeout, turn=self._turn.value) is None:
+            raise PlaybackTimeout()
         return duration_s
 
 
@@ -341,6 +372,7 @@ class BrowserListener:
         self._clock = clock
 
     async def listen(self, no_speech_timeout_s: float = 10.0, final_timeout_s: float = 8.0) -> list[TranscriptLine]:
+        self._bridge.drain_mic()
         await self._bridge.send_json({"type": "listening", "turn": self._turn.value})
         self._bridge.listening = True
         start = self._clock()
@@ -388,9 +420,21 @@ async def _run_voice_session(ws: WebSocket, verification_id: str) -> None:
         await ws.close()
         return
 
+    if task.status != "pending":
+        # a second connection must never replay a session that already ran (duplicate evidence, double audit)
+        await ws.send_json({"type": "error", "code": "SESSION_ALREADY_STARTED"})
+        await ws.close()
+        return
+    api_key = os.environ.get("GNANI_API_KEY", "")
+    if not api_key:
+        await ws.send_json({"type": "error", "code": "VOICE_NOT_CONFIGURED"})
+        await ws.close()
+        _task_store.save(task.model_copy(update={"status": "failed"}))
+        return
+    _task_store.save(task.model_copy(update={"status": "calling"}))
+
     bridge = _WSBridge(ws)
     bridge.start()
-    api_key = os.environ.get("GNANI_API_KEY", "")
     tts = tts_factory(api_key)
     try:
         async with stt_factory(api_key, task.language) as stt:
@@ -407,6 +451,9 @@ async def _run_voice_session(ws: WebSocket, verification_id: str) -> None:
         await _safe_send_error(bridge, error_code)
         _task_store.save(task.model_copy(update={"status": "failed"}))
     except WebSocketDisconnect:
+        _task_store.save(task.model_copy(update={"status": "failed"}))
+    except PlaybackTimeout:
+        await _safe_send_error(bridge, "PLAYBACK_TIMEOUT")
         _task_store.save(task.model_copy(update={"status": "failed"}))
     except Exception:
         # Spec §4: "On any exception, close the socket, mark the task failed, audit nothing

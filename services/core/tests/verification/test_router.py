@@ -242,3 +242,136 @@ def test_websocket_no_key_leakage(monkeypatch):
         seen.append(json.dumps(ws.receive_json()))  # done
 
     assert not any(key in s for s in seen)
+
+
+# --- bridge robustness ------------------------------------------------------
+
+def test_websocket_disconnect_mid_listen_fails_the_task_promptly(monkeypatch):
+    import time
+
+    monkeypatch.setenv("VOICE_CHANNEL", "gnani_browser_session")
+    _install_fakes(monkeypatch, ["haan", "haan sahi hai"])
+    vid = client.post("/api/verifications", json=_request_body()).json()["verification_id"]
+
+    started = time.monotonic()
+    with client.websocket_connect(f"/ws/verifications/{vid}/session") as ws:
+        ws.receive_json()  # play
+        ws.receive_bytes()
+        ws.send_json({"type": "played", "turn": 1})
+        assert ws.receive_json()["type"] == "listening"
+        # the browser goes away while the server is waiting for the answer (no mic frames sent)
+    elapsed = time.monotonic() - started
+
+    assert elapsed < 3.0, "the session waited out the 10 s no-speech timeout instead of noticing the disconnect"
+    assert client.get(f"/api/verifications/{vid}").json()["task"]["status"] == "failed"
+
+
+def test_websocket_rejects_a_second_connection_for_the_same_verification(monkeypatch):
+    monkeypatch.setenv("VOICE_CHANNEL", "gnani_browser_session")
+    _install_fakes(monkeypatch, ["haan", "haan sahi hai"])
+    vid = client.post("/api/verifications", json=_request_body()).json()["verification_id"]
+
+    with client.websocket_connect(f"/ws/verifications/{vid}/session") as ws:
+        ws.receive_json()
+        ws.receive_bytes()
+        ws.send_json({"type": "played", "turn": 1})
+        ws.receive_json()
+        ws.send_bytes(b"\x00" * 1024)
+        ws.receive_json()  # heard
+        ws.receive_json()  # play turn 2
+        ws.receive_bytes()
+        ws.send_json({"type": "played", "turn": 2})
+        ws.receive_json()
+        ws.send_bytes(b"\x00" * 1024)
+        ws.receive_json()  # heard
+        assert ws.receive_json()["type"] == "done"
+
+    with client.websocket_connect(f"/ws/verifications/{vid}/session") as again:
+        msg = again.receive_json()
+    assert msg == {"type": "error", "code": "SESSION_ALREADY_STARTED"}
+    assert client.get(f"/api/verifications/{vid}").json()["task"]["status"] == "completed"
+
+
+def test_websocket_task_is_calling_while_the_session_runs(monkeypatch):
+    monkeypatch.setenv("VOICE_CHANNEL", "gnani_browser_session")
+    _install_fakes(monkeypatch, ["haan", "haan sahi hai"])
+    vid = client.post("/api/verifications", json=_request_body()).json()["verification_id"]
+    with client.websocket_connect(f"/ws/verifications/{vid}/session") as ws:
+        ws.receive_json()
+        assert client.get(f"/api/verifications/{vid}").json()["task"]["status"] == "calling"
+
+
+def test_websocket_playback_timeout_fails_the_task(monkeypatch):
+    monkeypatch.setenv("VOICE_CHANNEL", "gnani_browser_session")
+    monkeypatch.setattr(router_module, "PLAYED_TIMEOUT_S", 0.2)
+    _install_fakes(monkeypatch, ["haan"])
+    vid = client.post("/api/verifications", json=_request_body()).json()["verification_id"]
+    with client.websocket_connect(f"/ws/verifications/{vid}/session") as ws:
+        ws.receive_json()  # play
+        ws.receive_bytes()
+        # the browser never sends "played"
+        err = ws.receive_json()
+    assert err == {"type": "error", "code": "PLAYBACK_TIMEOUT"}
+    assert client.get(f"/api/verifications/{vid}").json()["task"]["status"] == "failed"
+
+
+def test_malformed_client_message_does_not_hang_the_session(monkeypatch):
+    monkeypatch.setenv("VOICE_CHANNEL", "gnani_browser_session")
+    _install_fakes(monkeypatch, ["haan", "haan sahi hai"])
+    vid = client.post("/api/verifications", json=_request_body()).json()["verification_id"]
+    with client.websocket_connect(f"/ws/verifications/{vid}/session") as ws:
+        ws.receive_json()
+        ws.receive_bytes()
+        ws.send_text("this is not json")
+        ws.send_text("[1, 2, 3]")
+        ws.send_json({"type": "played", "turn": 1})
+        assert ws.receive_json()["type"] == "listening"
+
+
+def test_stale_mic_audio_from_the_previous_turn_is_not_fed_to_the_next_listen():
+    import asyncio
+
+    class RecordingSTT:
+        def __init__(self):
+            self.fed: list[bytes] = []
+            self._events: list[dict] = []
+
+        async def feed(self, pcm: bytes) -> None:
+            self.fed.append(pcm)
+            self._events = [{"type": "transcript", "text": "haan", "is_final": True, "audio_duration_ms": 100}]
+
+        async def next_event(self, timeout_s: float):
+            return self._events.pop(0) if self._events else None
+
+    class StubWS:
+        async def send_json(self, data):
+            pass
+
+    async def run():
+        bridge = router_module._WSBridge(StubWS())
+        bridge._mic.put_nowait(b"STALE-1")
+        bridge._mic.put_nowait(b"STALE-2")
+        stt = RecordingSTT()
+        listener = router_module.BrowserListener(bridge, stt, router_module._Turn(), router_module._masker)
+
+        async def fresh_frame():
+            await asyncio.sleep(0.05)
+            bridge._mic.put_nowait(b"FRESH")
+
+        pusher = asyncio.create_task(fresh_frame())
+        lines = await listener.listen(no_speech_timeout_s=2.0, final_timeout_s=2.0)
+        await pusher
+        return stt.fed, lines
+
+    fed, lines = asyncio.run(run())
+    assert fed == [b"FRESH"]
+    assert [l.text for l in lines] == ["haan"]
+
+
+def test_websocket_without_a_gnani_key_fails_fast_with_a_clear_code(monkeypatch):
+    monkeypatch.setenv("VOICE_CHANNEL", "gnani_browser_session")
+    monkeypatch.delenv("GNANI_API_KEY", raising=False)
+    vid = client.post("/api/verifications", json=_request_body()).json()["verification_id"]
+    with client.websocket_connect(f"/ws/verifications/{vid}/session") as ws:
+        assert ws.receive_json() == {"type": "error", "code": "VOICE_NOT_CONFIGURED"}
+    assert client.get(f"/api/verifications/{vid}").json()["task"]["status"] == "failed"

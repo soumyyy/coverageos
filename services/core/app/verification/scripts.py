@@ -1,4 +1,5 @@
 """Deterministic Hindi/English voice scripts built from a Recommendation and Candidate. No LLM."""
+import re
 from typing import Literal
 
 from app.contracts.decision import Candidate, Recommendation
@@ -11,10 +12,30 @@ from app.verification.words import spoken_rupees
 __all__ = ["build_script", "confirm_back_text", "QUESTION", "CONFIRM_BACK"]
 
 
+_AMOUNT = re.compile(r"₹\s?(\d[\d,]*)(/day)?")
+_TERMINATORS = ("।", ".", "?", "!")
+
+
+def _speak_amounts(text: str, lang: Lang) -> str:
+    """Rewrite ₹ figures in upstream text as spoken words, so no digit reaches the TTS."""
+    def repl(m: re.Match) -> str:
+        words = spoken_rupees(int(m.group(1).replace(",", "")) * 100, lang)
+        return words + (" per day" if m.group(2) else "")
+    return _AMOUNT.sub(repl, text)
+
+
+def _sentence(part: str) -> str:
+    """One clean sentence: first letter capitalised, closed with a full stop if it has no terminator."""
+    part = part.strip()
+    if part and part[0].islower():
+        part = part[0].upper() + part[1:]
+    return part if part.endswith(_TERMINATORS) else part + "."
+
+
 def _reason_text(reason, lang: Lang) -> str:
     if lang == "hi-IN":
-        return REASON_HI.get(reason.code, reason.text)
-    return reason.text
+        return REASON_HI.get(reason.code, _speak_amounts(reason.text, lang))
+    return _speak_amounts(reason.text, lang)
 
 
 def build_script(
@@ -56,7 +77,7 @@ def build_script(
     for part in parts:
         if not deduped or deduped[-1] != part:
             deduped.append(part)
-    return " ".join(deduped)
+    return " ".join(_sentence(part) for part in deduped)
 
 
 def confirm_back_text(heard: Literal["yes", "no"], lang: Lang) -> str:
