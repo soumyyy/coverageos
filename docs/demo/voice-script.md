@@ -13,7 +13,7 @@
 
 ## English
 
-Hello. your daughter has chosen a change for you. Your policy is changing. The plan is Super Star. The cover is ten lakh rupees and the yearly premium is fifty-two thousand rupees. Any room instead of up to ₹5,000/day Your accumulated bonus carries over. The waiting period on the additional amount starts fresh. Fresh waiting periods on the additional ₹5,00,000 Do you agree to this change? Please say yes or no.
+Hello. Your daughter has chosen a change for you. Your policy is changing. The plan is Super Star. The cover is ten lakh rupees and the yearly premium is fifty-two thousand rupees. Any room instead of up to five thousand rupees per day. Your accumulated bonus carries over. The waiting period on the additional amount starts fresh. Fresh waiting periods on the additional five lakh rupees. Do you agree to this change? Please say yes or no.
 
 ## Confirm-back sentences
 

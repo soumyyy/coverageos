@@ -23,7 +23,7 @@ def test_script_english_uses_reason_text_and_is_short():
     rec, cand = _rec_cand()
     s = build_script(rec, cand, lang="en-IN", product_display_name="Super Star",
                       manager_label="your daughter", policyholder_label="you")
-    assert cand.verdict_reasons[0].text in s
+    assert "Any room instead of up to five thousand rupees per day." in s   # the fixture reason, amount spoken
     assert "fifty-two thousand" in s
     assert len(s) <= 650
 
@@ -58,3 +58,14 @@ def test_every_fixture_reason_code_has_a_hindi_phrase():
 def test_confirm_back_fixed_text():
     assert confirm_back_text("yes", "hi-IN") == "मैंने सुना: हाँ। क्या यह सही है?"
     assert confirm_back_text("no", "en-IN") == "I heard: no. Is that right?"
+
+
+def test_english_script_reads_as_clean_sentences_with_spoken_amounts():
+    rec, cand = _rec_cand()
+    s = build_script(rec, cand, lang="en-IN", product_display_name="Super Star",
+                      manager_label="your daughter", policyholder_label="you")
+    assert s.startswith("Hello. Your daughter")
+    assert "₹" not in s and not any(ch.isdigit() for ch in s)
+    assert ". ." not in s and "  " not in s
+    for sentence in s.split(". "):
+        assert sentence[0].isupper(), sentence
