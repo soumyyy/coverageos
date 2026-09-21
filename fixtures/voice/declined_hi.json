@@ -1,0 +1,9 @@
+{
+  "lines": [
+    {"speaker": "agent", "text": "क्या आप इस बदलाव के लिए हाँ कहते हैं? कृपया हाँ या ना बोलिए।", "t_start_s": 0.0, "t_end_s": 8.0},
+    {"speaker": "callee", "text": "nahi", "t_start_s": 8.5, "t_end_s": 9.2},
+    {"speaker": "agent", "text": "मैंने सुना: ना। क्या यह सही है?", "t_start_s": 9.5, "t_end_s": 11.5},
+    {"speaker": "callee", "text": "haan, sahi hai", "t_start_s": 12.0, "t_end_s": 13.4}
+  ],
+  "turn_split_index": 2
+}
