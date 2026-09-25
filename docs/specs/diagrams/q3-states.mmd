@@ -1,0 +1,33 @@
+flowchart TB
+  T["<b>Coverage: states, happy flow (green spine) and unhappy flows (red)</b>"]:::title
+  T ~~~ A
+  A[1. Onboard: upload policy once] --> B[2. Memory built: members, waiting periods served, bonus earned]
+  B --> C[3. Watching]
+  C --> D[4. Renewal window opens, 60 days before]
+  D --> E[5. Compare current policy + 3 alternatives against household limits]
+  E --> F[6. Recommend one option, with reasons and sources]
+  F --> G[7. Confirm: website tap or spoken yes, in their language]
+  G --> H[8. Approved: one option, one price]
+  H --> P1[9. Payment consent given, mandate active]
+  P1 --> P2[10. Recheck insurer's final terms]
+  P2 -->|exact match| P3[11. 2-minute authorisation tied to these terms and this amount]
+  P3 --> P4[12. Paid, receipt]
+  P4 --> P5[13. Insurer issues exactly one policy]
+  P5 --> I[14. Policy in force, memory updated]
+  I -->|next year| C
+
+  D -.->|no response| U1["Reminders at 60/30/15/7 days: web → SMS/WhatsApp → voice call → family helper.<br/>L2: final notice with exact lapse date. L3: renew current policy if within limits"]
+  E -.->|switch window closed| U2[Switch options removed, reason shown]
+  E -.->|nothing better| U3[Recommend renewing as is, say why]
+  G -.->|no / unclear / silence| U4[Nothing approved; family helper confirms in person]
+  P2 -.->|terms changed or price loaded| U5["Paused: exact difference shown, nothing paid → back to step 7"]
+  P4 -.->|payment fails, insurer down, token expired or tampered| U6["Nothing paid; retry starts at step 10"]
+  P5 -.->|new insurer rejects switch| U7["Fall back to renewing current policy → step 8"]
+  B -.->|unclear document| U8[Person confirms each doubtful field]
+  F -.->|fact nobody knows| U9[Listed as unknown; person acknowledges; never guessed]
+
+  classDef good fill:#e3f4e8,stroke:#27ae60,color:#000
+  classDef bad fill:#fde2e2,stroke:#c0392b,color:#000
+  classDef title fill:#fff,stroke:#fff,color:#000,font-size:18px
+  class A,B,C,D,E,F,G,H,P1,P2,P3,P4,P5,I good
+  class U1,U2,U3,U4,U5,U6,U7,U8,U9 bad
