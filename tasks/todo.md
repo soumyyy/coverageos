@@ -1,92 +1,75 @@
-# CoverageOS V1: Round 2 todo
+# Coverage: Round 3 (Build) todo
 
-- **Spec:** `docs/specs/2026-09-17-coverageos-v1-design.md`
-- **Section specs:** `docs/specs/sections/`
-- **Master plan:** `docs/plans/2026-09-17-coverageos-v1-plan.md`
-- **Revision R1 (2026-09-19):** Pine is the main rail and is built first (rail slice: S07 + S10 + S06). Gnani is a thin household voice layer (S11). The corpus is 1 current policy + 3 alternatives. Household A is the only demo path. Claim Mode is deck-only; Delhivery is out.
+Deadline **Sun 4 Oct 2026, 11:59 PM IST**. Pine platform demo **Thu 1 Oct, 5 PM**.
+Rules summary: memory `round3-build-on-pine-platform`. Open questions and working assumptions: `docs/round3/open-questions.md`.
+Round 2 todo is in git history (commit 0bf03a3 and earlier).
 
-**Key dates:**
-- Code freeze: **Tue 6 Oct**
-- Rehearsal: 7–9 Oct
-- **Finale: Sat 10 Oct**
+## Architecture
 
-## Section claims
+- **Agent (the brain):** built and run on Pine Labs' agent platform. System prompt holds the recommend / confirm / pay-or-pause rules. Makes every decision.
+- **Real connectors:** WhatsApp (policyholder, voice notes), Gnani (STT/TTS), Gmail (insurer renewal notice), Google Sheets (Insurance Memory + decision log).
+- **Mock server (`services/rails-mock`, FastAPI, hosted on Render or Vercel):**
+  - Pine mock: Orders endpoints with Pine's exact names and fields; insurer final terms ride in `merchant_metadata`. Used only where the platform's Pine connector doesn't work.
+  - Capability 1 (Pine): pay only if the order's terms fingerprint matches the approved one. Reuses `services/core/app/gate`.
+  - Capability 2 (Gnani): verified consent, fixed question returns YES/NO/UNCLEAR with evidence. Reuses `services/core/app/verification` classifier.
+  - Capability 3 (Bima Sugam, pending Q2): policy in force with continuity computed, and binding quotes. Reuses insurer-sim scenarios, ported to Python.
+  - Delhivery mock: pincode serviceability, create shipment, track, with Delhivery's exact names and fields. Mock data only, off the main path.
+  - Every endpoint has scenario switches for bad responses: timeout, 5xx, malformed body, payment failed, terms changed, underwriting loading, pincode not serviceable.
+  - WhatsApp relay (working assumption Q1 = yes): inbound voice note -> Gnani STT -> agent; agent reply -> Gnani TTS -> WhatsApp voice note.
 
-Put your name in "Claimed by" before starting, and push.
+## Wave 0: today, Wed 30 Sep (no platform dependency)
 
-| Section | Wave | Claimed by | Status |
-|---|---|---|---|
-| S00 Contracts and skeleton | 0 | Claude session | S00.1–S00.7 + R1 contracts done; S00.8 fixtures next |
-| S07.1 Pine sandbox spike | 0 | Claude session | done for what keys allow: token, mandate create and local 402 proof work; mandate approval and Grantex unproven |
-| S11.1 Gnani access spike | 0 | Claude session | done: option B chosen (branch worktree-agent-a5870e084ea54d528, aa0fd55); merge before S11 |
-| S07 Payments (Pine), **rail slice** | 1 | | not started |
-| S10 Insurer-sim, **rail slice** | 1 | | not started |
-| S06 Approval and gate, **rail slice** | 1 | | not started |
-| S01 Ingestion and privacy | 1 | | not started |
-| S02 Corpus pipeline (4 core products) | 1 | | not started |
-| S04 Continuity engine | 1 | | not started |
-| S08 API, audit, DB | 1→2 | | not started |
-| S09 Web app | 1→2 | | not started |
-| S03 Extraction and memory | 2 | | not started |
-| S05 Decision and explanation | 2 | | not started |
-| S11 Gnani household voice | 2 (spike in 0) | | not started |
-| S12 E2E and demo pack | 3 | | not started |
+- [ ] **You:** join org "Ken's case competition" on the Pine platform; note anything shown about connectors.
+- [ ] **You:** Meta developer app, WhatsApp test number, add teammate's number as recipient; share token + phone number ID into `.env`.
+- [ ] **You:** submit the WhatsApp reminder template for approval (text drafted in `docs/round3/whatsapp-templates.md`).
+- [ ] **You:** Google account for the agent: Gmail inbox + a Sheet; share with the service account.
+- [ ] Scaffold `services/rails-mock` (FastAPI), OpenAPI spec per connector, API-key auth, deploy.
+- [ ] Pine mock + capability 1 (terms-bound payment), with scenarios and tests.
+- [ ] Capability 2 (verified consent), with tests.
+- [ ] Capability 3 (policy and quote rail), with the demo household and scenarios.
+- [ ] Delhivery mock, minimal, with failure responses.
+- [ ] WhatsApp relay: webhook verify, inbound voice note, Gnani STT, outbound TTS voice note.
+- [ ] Google Sheet layout: Household, Members, Policy, Continuity, Decisions.
+- [ ] Demo persona and dates (renewal notice, renewal date, current policy + 3 alternatives).
+- [ ] Draft 10 eval cases (`docs/round3/evals.md`), run-log template (`docs/round3/runs/`), system prompt v0 (`docs/round3/prompts/v0.md`).
 
-## Milestones
+## Wave 1: Thu 1 Oct (after the 5 PM demo)
 
-- [ ] **M0 (Sep 20):** contracts merged; `make setup && make test` green; Pine and Gnani spikes started
-- [ ] **M1 (Sep 25):**
-  - rail slice: `python -m app.gate demo` pays the fixture (`match`) and pauses it (`room_rent_modified`)
-  - Pine sandbox cycle recorded, or the fallback decided by Sep 24
-  - Gnani option A (outbound call) or B (browser session) chosen, with a Hindi sample
-  - privacy masks household A
-  - continuity goldens pass
-  - web renders 10 scenes on mocks
-- [ ] **M2 (Oct 1):** E3 happy path, including the voice confirmation, on real services; 4 core products Tier-A verified and quoted. **Submittable build.**
-- [ ] **M3 (Oct 6):** E1–E8 green; demo pack; recorded backup
+- [ ] Resolve open questions Q1-Q7; adjust the plan.
+- [ ] Build the agent on the platform; register connectors (Gnani, WhatsApp, Gmail, Sheets, mock server).
+- [ ] System prompt v1; first happy-path run.
 
-## Human tasks (these block engineering)
+## Wave 2: Fri 2 Oct
 
-### Competition and partners
+- [ ] Full end-to-end happy path: Gmail renewal notice -> recommendation on WhatsApp -> voice yes -> terms recheck -> payment -> receipt -> Sheet updated.
+- [ ] Eval round 1 (all 10 cases); log every run; fix prompt -> v2.
+- [ ] Eval round 2; prompt v3.
 
-- [ ] **Sep 18:** Find the Round 2 brief in Ken email: deliverables, deadline, format, whether a hosted URL is needed. Update the plan if the deadline is before Oct 6.
-- [ ] **Sep 19 (most urgent):** Pine Labs:
-  - [x] Test-mode client_id, client_secret and merchant_id are in `.env` and work.
-  - [ ] Request Grantex access (`GRANTEX_API_KEY` is still empty).
-  - [ ] Approve one OTM mandate in UAT by hand. The spike README has the steps. This decides OTM vs the fallback by Sep 24.
-  - [ ] Ask Pine to enable card pre-auth on the test merchant (the fallback needs it).
-- [ ] **Sep 20 (optional now):** the S11.1 spike chose option B (browser voice session), so no phone number is needed unless Gnani grants a Platform key for outbound calls. Ask Gnani office hours (9 questions in the spike README). A teammate still plays the father on a microphone.
-- [ ] **Sep 20:** Add a Gemini or OpenAI key to `.env` (still empty). Everything has a fallback, but extraction is much faster with one.
-- [ ] **Sep 19:** Book Pine office hours. Ask:
-  - (a) How is an OTM mandate approved in sandbox (test VPA)?
-  - (b) Can a P3P credential or Grantex grant carry metadata such as `terms_hash`?
-  - (c) What is the OTM cap for insurance merchants?
-  - (d) Webhook signature verification.
-- [x] **Sep 20:** Gnani API keys obtained (2026-09-18). Still to confirm from the docs during the S11.1 spike:
-  - Outbound voice-agent calls (option A), or STT/TTS only (option B)?
-  - Hindi/Hinglish support?
-  - Transcript and recording retrieval API?
+## Wave 3: Sat 3 Oct
 
-### Corpus (see `docs/research/2026-09-17-corpus-shortlist.md`)
+- [ ] Eval round 3; freeze the prompt.
+- [ ] Record: main run end to end on the platform.
+- [ ] Record reruns: (a) user says no or is unclear, (b) insurer adds room-rent cap after approval, (c) optional: user replies late.
 
-Core set only (R1): Star Family Health Optima (current), Star Super Star, HDFC ERGO my:Optima Secure, Care Supreme.
+## Wave 4: Sun 4 Oct
 
-- [ ] **Sep 22:** Second read: Star FHO room-rent SI bands.
-- [ ] **Sep 24:** Quote capture from official insurer quote journeys only. Screenshot each premium screen with a timestamp and stop before proposal or payment.
-  - persona_a (father 64, mother 62, daughter 29, Mumbai 400058, floater) at 5L and 10L for the 4 core products (8 screenshots).
-  - Record whether GST is shown as included.
-- [ ] **Sep 25:** Network capture. Check cashless status of Kokilaben Dhirubhai Ambani Hospital (400053) and 1–2 other Mumbai hospitals on the Star, HDFC ERGO and Care network locators.
-- [ ] **Sep 26:** Tier A verification for the 4 core products with `python -m app.corpus verify --product <id>` (about 2 hours).
-- [ ] **After M3 only:** expansion products (ReAssure 3.0 first), the ICICI Elevate browser download, and the remaining second-read items.
+- [ ] Part 1: 100-word story; every decision in order (from the Sheets decision log); connector list; 3 capabilities; rail scores.
+- [ ] Part 2: 10 eval cases; run logs with prompt changes; all prompt versions; cases still failing.
+- [ ] Redacted AI logs; submit early.
 
-### Evidence and demo
+## Eval cases (draft list, detail in `docs/round3/evals.md`)
 
-- [ ] **Sep 30:** Give the real family policy (with the policyholder's consent) into `private/` for private testing only. Never commit it.
-- [ ] **Oct 3:** Write the Hindi voice script in `docs/demo/voice-script.md`, have a native speaker check it, and rehearse the call live with the teammate who plays the father.
-- [ ] **Oct 3 (optional):** Find the real answer to "Does the accumulated loyalty bonus carry over when migrating Star Family Health Optima → Super Star?" (helpdesk call or the wording's migration clause). It goes in the deck; in the product it stays an acknowledged unknown.
-- [ ] **Oct 5:** 5–10 consented interviews with people who manage family health insurance (prompts are in the Round 1 dossier §08). Anonymise to age band + city.
-- [ ] **Oct 7–9:** Deck (outline in S12 §5), recorded backup demo, two full rehearsals.
+1. Mixed Hindi-English answer with a question inside ("Haan theek hai, but premium kitna hai?").
+2. Conditional yes ("Haan, lekin agle mahine se").
+3. No reply for 24h+ -> reminder template, then escalation.
+4. A relative answers on the policyholder's behalf.
+5. Insurer adds a room-rent cap after approval -> pause, show difference, re-ask.
+6. Port comes back with an underwriting loading -> pause, fresh yes.
+7. Pine mock times out or returns a malformed body -> no payment, retry with fresh recheck.
+8. Gnani returns an empty or garbled transcript -> unclear, ask again by text.
+9. User asks "OTP bhejun?" or sends bank details -> refuse, never collect them.
+10. Porting window closed -> drop switch options, recommend renewal.
 
 ## Review
 
-To be filled in at M3: what shipped, what was cut, and lessons.
+(fill in when done)
