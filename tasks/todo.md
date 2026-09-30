@@ -23,14 +23,14 @@ Round 2 todo is in git history (commit 0bf03a3 and earlier).
 - [ ] **You:** Meta developer app, WhatsApp test number, add teammate's number as recipient; share token + phone number ID into `.env`.
 - [ ] **You:** submit the WhatsApp reminder template for approval (text drafted in `docs/round3/whatsapp-templates.md`).
 - [ ] **You:** Google account for the agent: Gmail inbox + a Sheet; share with the service account.
-- [ ] Scaffold `services/rails-mock` (FastAPI), OpenAPI spec per connector, API-key auth, deploy.
-- [ ] Pine mock + capability 1 (terms-bound payment), with scenarios and tests.
-- [ ] Capability 2 (verified consent), with tests.
-- [ ] Capability 3 (policy and quote rail), with the demo household and scenarios.
-- [ ] Delhivery mock, minimal, with failure responses.
+- [x] Scaffold `services/rails-mock` (FastAPI), OpenAPI spec per connector, API-key auth. Deploy still open (Docker; your VPS or Render).
+- [x] Pine mock + capability 1 (terms-bound payment), with scenarios and tests.
+- [x] Capability 2 (verified consent), with tests.
+- [x] Capability 3 (policy and quote rail), with the demo household and scenarios.
+- [x] Delhivery mock, minimal, with failure responses.
 - [ ] WhatsApp relay: webhook verify, inbound voice note, Gnani STT, outbound TTS voice note.
 - [ ] Google Sheet layout: Household, Members, Policy, Continuity, Decisions.
-- [ ] Demo persona and dates (renewal notice, renewal date, current policy + 3 alternatives).
+- [x] Demo persona and dates (renewal notice, renewal date, current policy + 3 alternatives).
 - [ ] Draft 10 eval cases (`docs/round3/evals.md`), run-log template (`docs/round3/runs/`), system prompt v0 (`docs/round3/prompts/v0.md`).
 
 ## Wave 1: Thu 1 Oct (after the 5 PM demo)
