@@ -57,12 +57,11 @@ uv run uvicorn railsmock.main:create_app --factory --port 8080
 uv run pytest
 ```
 
-Docker (state persists in the `/data` volume, so a late reply still finds its order):
+Deployed at **https://coverage.eclipsn.com** on the `e` server: a user-level systemd service (`deploy/coverage-rails-mock.service`, about 60 MB RAM) on `127.0.0.1:8795`, reached through the existing Cloudflare tunnel. State lives in `~/projects/coverage-rails-mock/data/`, secrets in `~/projects/coverage-rails-mock/.env` (never committed).
 
-```
-docker build -t coverage-rails-mock .
-docker run -d -p 8080:8080 -v rails-mock-data:/data --env-file .env coverage-rails-mock
-```
+Redeploy after a change: `sh deploy/deploy.sh`. Logs: `ssh e journalctl --user -u coverage-rails-mock -f`.
+
+The Dockerfile is optional, for hosts without Python 3.12.
 
 ## Environment
 
