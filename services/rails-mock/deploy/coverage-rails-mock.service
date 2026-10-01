@@ -1,0 +1,19 @@
+[Unit]
+Description=Coverage rails mock (Ken Round 3)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/openclaw/projects/coverage-rails-mock
+EnvironmentFile=/home/openclaw/projects/coverage-rails-mock/.env
+ExecStart=/home/openclaw/projects/coverage-rails-mock/.venv/bin/uvicorn railsmock.main:create_app --factory --host 127.0.0.1 --port 8795 --workers 1 --proxy-headers
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+MemoryMax=200M
+
+[Install]
+WantedBy=default.target
