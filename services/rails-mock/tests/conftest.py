@@ -16,7 +16,7 @@ DL = {"Authorization": "Token k-dl"}
 @pytest.fixture
 def settings(tmp_path):
     return replace(load(), api_key="k-api", admin_key="k-admin", pine_static_token="k-pine", delhivery_token="k-dl",
-                   db_path=str(tmp_path / "t.sqlite3"), timeout_s=0.01,
+                   db_path=str(tmp_path / "t.sqlite3"), timeout_s=0.01, media_dir=str(tmp_path / "media"),
                    renewal_date=date(2026, 11, 15), today_override=date(2026, 10, 2))
 
 

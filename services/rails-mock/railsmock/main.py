@@ -3,12 +3,15 @@
   /gnani       capability 2 (verified consent)                         -> /gnani/openapi.json
   /bima-sugam  capability 3 (policy and quote rail)                    -> /bima-sugam/openapi.json
   /delhivery   Delhivery mock                                          -> /delhivery/openapi.json
+  /relay       WhatsApp inbox + Gnani voice (plumbing, real APIs)      -> /relay/openapi.json
+Plus the Meta webhook at /whatsapp/webhook and public voice-note audio at /media/{id}.ogg.
 Operator controls live under /_mock (x-admin-key).
 Run: uvicorn railsmock.main:create_app --factory"""
+import httpx
 from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel
 
-from railsmock import delhivery, demo_data, gnani_consent, pine, policy_rail, scenarios
+from railsmock import delhivery, demo_data, gnani_consent, pine, policy_rail, relay, scenarios
 from railsmock.config import Settings, load
 from railsmock.store import Store
 
@@ -19,9 +22,10 @@ class ScenarioSet(BaseModel):
     remaining: int | None = None   # None = until changed; n = only the next n requests
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(settings: Settings | None = None, http: httpx.AsyncClient | None = None) -> FastAPI:
     settings = settings or load()
     store = Store(settings.db_path)
+    http = http or httpx.AsyncClient()
     app = FastAPI(title="Coverage rails mock", version="1.0", docs_url="/_docs", openapi_url="/_openapi.json")
     app.state.settings, app.state.store = settings, store
 
@@ -29,6 +33,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.mount("/gnani", gnani_consent.build(settings, store))
     app.mount("/bima-sugam", policy_rail.build(settings, store))
     app.mount("/delhivery", delhivery.build(settings, store))
+    relay.mount(app, settings, store, http)
 
     def admin(x_admin_key: str = Header(default="")) -> None:
         if x_admin_key != settings.admin_key:
@@ -56,7 +61,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def state():
         return {ns: store.items(ns) for ns in (pine.NS_ORDER, policy_rail.NS_POLICY_ORDER, policy_rail.NS_ISSUED,
                                                gnani_consent.NS_EVIDENCE, delhivery.NS_SHIPMENT, delhivery.NS_PICKUP,
-                                               scenarios.NS)}
+                                               scenarios.NS, relay.NS_INBOX)}
+
+    @app.get("/_mock/events", dependencies=[Depends(admin)])
+    def events():
+        """Relay event log (inbound messages, transcripts, agent triggers, delivery statuses) for the run logs."""
+        return {"events": list(store.items(relay.NS_EVENT).values())}
 
     @app.get("/_mock/demo-household", dependencies=[Depends(admin)])
     def demo_household():

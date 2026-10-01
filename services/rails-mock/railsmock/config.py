@@ -20,6 +20,19 @@ class Settings:
     today_override: date | None
     policyholder_phone: str
     public_base_url: str
+    # WhatsApp relay (Meta Cloud API) and real Gnani speech APIs
+    whatsapp_verify_token: str
+    whatsapp_app_secret: str
+    whatsapp_access_token: str
+    whatsapp_phone_number_id: str
+    gnani_api_key: str
+    gnani_voice: str
+    stt_language: str
+    media_dir: str
+    # AgenticOrg agent trigger; when unset, inbound messages wait in the relay inbox for the agent to poll
+    agenticorg_base_url: str
+    agenticorg_api_key: str
+    agenticorg_agent_id: str
 
     def today(self) -> date:
         return self.today_override or datetime.now(IST).date()
@@ -45,4 +58,15 @@ def load() -> Settings:
         today_override=_date("MOCK_TODAY", None),
         policyholder_phone=env("MOCK_POLICYHOLDER_PHONE", "919800000000"),
         public_base_url=env("MOCK_PUBLIC_BASE_URL", "http://localhost:8080").rstrip("/"),
+        whatsapp_verify_token=env("WHATSAPP_VERIFY_TOKEN", ""),
+        whatsapp_app_secret=env("WHATSAPP_APP_SECRET", ""),
+        whatsapp_access_token=env("WHATSAPP_ACCESS_TOKEN", ""),
+        whatsapp_phone_number_id=env("WHATSAPP_PHONE_NUMBER_ID", ""),
+        gnani_api_key=env("GNANI_API_KEY", ""),
+        gnani_voice=env("GNANI_TTS_VOICE", "Chitra"),
+        stt_language=env("RELAY_STT_LANGUAGE", "hi-IN"),
+        media_dir=env("RELAY_MEDIA_DIR", "media"),
+        agenticorg_base_url=env("AGENTICORG_BASE_URL", "").rstrip("/"),
+        agenticorg_api_key=env("AGENTICORG_API_KEY", ""),
+        agenticorg_agent_id=env("AGENTICORG_AGENT_ID", ""),
     )
