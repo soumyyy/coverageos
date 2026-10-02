@@ -26,6 +26,7 @@ from fastapi.responses import FileResponse, PlainTextResponse, Response
 from pydantic import BaseModel, Field
 
 from railsmock import telegram, twilio
+from railsmock.auth import api_key_dependency
 from railsmock.config import Settings
 from railsmock.store import Store
 from railsmock.voice import Gnani, GnaniError
@@ -306,9 +307,7 @@ def mount(app: FastAPI, settings: Settings, store: Store, http: httpx.AsyncClien
                     "POST /v1/speak only makes the voice note and returns its public URL. Authenticate with x-api-key.",
     )
 
-    def auth(x_api_key: str = Header(default="")) -> None:
-        if x_api_key != settings.api_key:
-            raise HTTPException(401, {"code": "UNAUTHORIZED", "message": "Missing or invalid x-api-key"})
+    auth = api_key_dependency(settings.api_key)
 
     @sub.get("/v1/inbox", dependencies=[Depends(auth)])
     def inbox(status: str = Query("new", description="new, done or all")):

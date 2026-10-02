@@ -178,3 +178,11 @@ def test_openapi_servers_point_at_public_base(client, settings):
 def test_public_pages_for_meta(client):
     assert "privacy policy" in client.get("/privacy").text
     assert "DELETE" in client.get("/data-deletion").text
+
+
+def test_api_key_accepted_in_common_header_styles(client):
+    url = f"/bima-sugam/v1/policies/{POLICY}"
+    for headers, params in (({"x-api-key": "k-api"}, {}), ({"Authorization": "Bearer k-api"}, {}),
+                            ({"Authorization": "ApiKey k-api"}, {}), ({"api-key": "k-api"}, {}), ({}, {"api_key": "k-api"})):
+        assert client.get(url, headers=headers, params=params).status_code == 200, headers
+    assert client.get(url, headers={"Authorization": "Bearer wrong"}).status_code == 401
