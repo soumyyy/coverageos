@@ -6,8 +6,9 @@ Inbound:  Meta webhook -> verify signature -> de-duplicate -> (voice note) downl
 Outbound: the agent sends WhatsApp messages with the platform's own WhatsApp connector. For a voice reply it first
           calls POST /relay/v1/speak, which turns text into a Gnani voice note and returns a public audio URL.
 
-Transports: Meta Cloud API (/whatsapp/webhook) and the Twilio WhatsApp sandbox (/twilio/whatsapp). Both become the
-same inbox items. Replies go out through RELAY_SEND_PROVIDER (twilio while Meta's account awaits verification).
+Transports: Telegram (/telegram/webhook, the demo channel), Meta Cloud API (/whatsapp/webhook) and the Twilio
+WhatsApp sandbox (/twilio/whatsapp). All become the same inbox items. Replies go out through RELAY_SEND_PROVIDER:
+telegram, because WhatsApp sending needs Meta business verification or a paid Twilio account.
 
 Routes: GET/POST /whatsapp/webhook (Meta), POST /twilio/whatsapp and /twilio/status (Twilio), GET /media/{id}.ogg
 (public audio), and the /relay connector (x-api-key): GET /v1/inbox, POST /v1/inbox/{id}/ack, POST /v1/speak,
@@ -24,7 +25,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, FastAPI, Header, HTTPEx
 from fastapi.responses import FileResponse, PlainTextResponse, Response
 from pydantic import BaseModel, Field
 
-from railsmock import twilio
+from railsmock import telegram, twilio
 from railsmock.config import Settings
 from railsmock.store import Store
 from railsmock.voice import Gnani, GnaniError
@@ -46,13 +47,14 @@ class SendRequest(BaseModel):
     text: str = Field(min_length=1, max_length=1500, description="The reply, in the policyholder's language")
     language: str = Field(default="hi-IN", description="Gnani language code for the voice note")
     voice: bool = Field(default=True, description="Also send the reply as a Gnani voice note")
-    to: str | None = Field(default=None, description="WhatsApp number with country code; defaults to the policyholder")
+    to: str | None = Field(default=None, description="Chat id or number; defaults to the policyholder")
 
 
 class Relay:
     def __init__(self, settings: Settings, store: Store, http: httpx.AsyncClient):
         self.s, self.store, self.http = settings, store, http
         self.gnani = Gnani(settings.gnani_api_key, settings.gnani_voice, http)
+        self.telegram = telegram.Telegram(settings.telegram_bot_token, http)
         self.twilio = twilio.Twilio(settings.twilio_account_sid, settings.twilio_auth_token,
                                     settings.twilio_whatsapp_from, http)
         self.media = Path(settings.media_dir)
@@ -134,22 +136,55 @@ class Relay:
             item["error"] = f"unsupported media type: {mime}"
         await self.finish(item)
 
-    async def speak_to_file(self, text: str, language: str) -> str:
+    async def handle_telegram(self, update: dict) -> None:
+        msg = update.get("message") or {}
+        key = f"tg:{update.get('update_id')}"
+        if not msg or self.store.get(NS_SEEN, key):
+            return                                    # Telegram retries until we answer 200; process once
+        self.store.put(NS_SEEN, key, True)
+        chat = str(msg.get("chat", {}).get("id", ""))
+        sender = msg.get("from", {})
+        voice = msg.get("voice") or msg.get("audio")
+        kind = "audio" if voice else ("text" if "text" in msg else "unsupported_media")
+        item = {"message_id": f"tg-{chat}-{msg.get('message_id')}", "from": chat, "transport": "telegram",
+                "contact_name": " ".join(filter(None, [sender.get("first_name"), sender.get("last_name")])) or None,
+                "is_policyholder": bool(self.s.telegram_policyholder_chat_id) and chat == self.s.telegram_policyholder_chat_id,
+                "type": kind, "received_at": datetime.fromtimestamp(int(msg.get("date", 0)), timezone.utc)
+                .isoformat().replace("+00:00", "Z") if msg.get("date") else _now(),
+                "text": msg.get("text"), "transcript": None, "stt": None, "error": None, "status": "new"}
+        if voice:
+            await self.transcribe_into(item, lambda: self.telegram.download(voice["file_id"]))
+        elif kind == "unsupported_media":
+            item["error"] = "unsupported message type (send text or a voice note)"
+        await self.finish(item)
+
+    async def speak_audio(self, text: str, language: str) -> tuple[str, bytes]:
         audio = await self.gnani.speak(text, language)
         name = f"{secrets.token_urlsafe(16)}.ogg"
         (self.media / name).write_bytes(audio)
         self.log("speak", language=language, chars=len(text), file=name)
-        return f"{self.s.public_base_url}/media/{name}"
+        return f"{self.s.public_base_url}/media/{name}", audio
+
+    async def speak_to_file(self, text: str, language: str) -> str:
+        return (await self.speak_audio(text, language))[0]
 
     async def send(self, req: "SendRequest") -> dict:
-        to = req.to or self.s.policyholder_phone
-        audio_url, results = None, []
+        provider = self.s.send_provider
+        to = req.to or (self.s.telegram_policyholder_chat_id if provider == "telegram" else self.s.policyholder_phone)
+        audio_url, audio, results = None, None, []
         if req.voice:
             try:
-                audio_url = await self.speak_to_file(req.text, req.language)
+                audio_url, audio = await self.speak_audio(req.text, req.language)
             except GnaniError as exc:
                 results.append({"kind": "voice", "ok": False, "error": f"Gnani TTS failed ({exc.status})"})
-        if self.s.send_provider == "twilio":
+        if provider == "telegram":
+            if not (self.telegram.configured and to):
+                raise HTTPException(503, {"code": "TELEGRAM_NOT_CONFIGURED",
+                                          "message": "Set TELEGRAM_BOT_TOKEN and TELEGRAM_POLICYHOLDER_CHAT_ID"})
+            if audio:
+                results.append({"kind": "voice", **await self.telegram.send_voice(to, audio)})
+            results.append({"kind": "text", **await self.telegram.send_text(to, req.text)})
+        elif provider == "twilio":
             if not self.twilio.configured:
                 raise HTTPException(503, {"code": "TWILIO_NOT_CONFIGURED"})
             # Trial accounts reject StatusCallback ("limited parameter access"); delivery shows in the Twilio console.
@@ -225,6 +260,15 @@ def mount(app: FastAPI, settings: Settings, store: Store, http: httpx.AsyncClien
         background.add_task(relay.handle_webhook, json.loads(body))
         return {"status": "received"}                # answer Meta fast; process after the response
 
+    @app.post("/telegram/webhook", include_in_schema=False)
+    async def telegram_inbound(request: Request, background: BackgroundTasks,
+                               x_telegram_bot_api_secret_token: str = Header(default="")):
+        if not settings.telegram_webhook_secret or not hmac.compare_digest(
+                x_telegram_bot_api_secret_token, settings.telegram_webhook_secret):
+            raise HTTPException(401, "bad secret")
+        background.add_task(relay.handle_telegram, await request.json())
+        return {"ok": True}
+
     @app.post("/twilio/whatsapp", include_in_schema=False)
     async def twilio_inbound(request: Request, background: BackgroundTasks,
                              x_twilio_signature: str = Header(default="")):
@@ -257,7 +301,7 @@ def mount(app: FastAPI, settings: Settings, store: Store, http: httpx.AsyncClien
         servers=[{"url": f"{settings.public_base_url}/relay"}],
         title="Coverage WhatsApp relay (inbox + Gnani voice)",
         version="1.0",
-        description="Plumbing, no decisions. GET /v1/inbox returns WhatsApp messages from the policyholder, with "
+        description="Plumbing, no decisions. GET /v1/inbox returns Telegram/WhatsApp messages from the policyholder, with "
                     "voice notes already transcribed by Gnani. POST /v1/send sends a reply as a Gnani voice note plus text. "
                     "POST /v1/speak only makes the voice note and returns its public URL. Authenticate with x-api-key.",
     )

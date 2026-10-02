@@ -35,6 +35,14 @@ class Fakes:
             return httpx.Response(200, json={"success": True, "transcript": self.stt_text, "request_id": "r1", "model": "prisma"})
         if url == "https://api.vachana.ai/api/v1/tts/inference":
             return httpx.Response(200, content=b"OggS" + b"\x00" * 100)
+        if url.startswith("https://api.telegram.org/botTG/getFile"):
+            return httpx.Response(200, json={"ok": True, "result": {"file_path": "voice/file_1.oga"}})
+        if url == "https://api.telegram.org/file/botTG/voice/file_1.oga":
+            return httpx.Response(200, content=OGG)
+        if url.startswith("https://api.telegram.org/botTG/send"):
+            return httpx.Response(200, json={"ok": True, "result": {"message_id": len(self.calls)}})
+        if url.startswith("https://api.telegram.org/botTG/setWebhook"):
+            return httpx.Response(200, json={"ok": True, "result": True})
         if url == "https://api.twilio.com/media/ME1":
             return httpx.Response(200, content=OGG, headers={"content-type": "audio/ogg"})
         if url.startswith("https://api.twilio.com/2010-04-01/Accounts/ACtest/Messages.json"):
@@ -179,3 +187,47 @@ def test_twilio_status_logged(relay_client, settings):
     assert post_twilio(relay_client, settings, form, path="/twilio/status").status_code == 200
     events = relay_client.get("/_mock/events", headers=ADMIN).json()["events"]
     assert events[-1]["kind"] == "status" and events[-1]["status"] == "delivered"
+
+
+@pytest.fixture
+def tg_client(settings, fakes, tmp_path):
+    s = replace(settings, gnani_api_key="gk", media_dir=str(tmp_path / "media"), send_provider="telegram",
+                telegram_bot_token="TG", telegram_webhook_secret="tg-secret", telegram_policyholder_chat_id="555")
+    return TestClient(create_app(s, http=httpx.AsyncClient(transport=httpx.MockTransport(fakes.handler))))
+
+
+def tg_update(update_id, chat_id=555, **msg):
+    return {"update_id": update_id, "message": {"message_id": update_id, "date": 1790000000,
+                                                "chat": {"id": chat_id}, "from": {"first_name": "Kamla"}, **msg}}
+
+
+def test_telegram_voice_note_transcribed_and_deduped(tg_client, fakes):
+    hdr = {"x-telegram-bot-api-secret-token": "tg-secret"}
+    upd = tg_update(1, voice={"file_id": "F1", "mime_type": "audio/ogg"})
+    assert tg_client.post("/telegram/webhook", json=upd, headers=hdr).status_code == 200
+    tg_client.post("/telegram/webhook", json=upd, headers=hdr)
+    items = tg_client.get("/relay/v1/inbox", headers=API).json()["messages"]
+    assert len(items) == 1 and items[0]["transport"] == "telegram"
+    assert items[0]["is_policyholder"] is True and items[0]["transcript"] == "haan, sahi hai"
+
+
+def test_telegram_other_chat_not_policyholder_and_bad_secret(tg_client):
+    hdr = {"x-telegram-bot-api-secret-token": "tg-secret"}
+    tg_client.post("/telegram/webhook", json=tg_update(2, chat_id=999, text="haan kar do"), headers=hdr)
+    assert tg_client.get("/relay/v1/inbox", headers=API).json()["messages"][0]["is_policyholder"] is False
+    assert tg_client.post("/telegram/webhook", json=tg_update(3, text="x"),
+                          headers={"x-telegram-bot-api-secret-token": "nope"}).status_code == 401
+
+
+def test_send_via_telegram_voice_then_text(tg_client, fakes):
+    r = tg_client.post("/relay/v1/send", headers=API, json={"text": "Namaste Kamla ji"}).json()
+    assert r["provider"] == "telegram" and r["to"] == "555" and r["delivered_to_provider"] is True
+    calls = [c.url.path for c in fakes.calls if "api.telegram.org" in str(c.url)]
+    assert calls == ["/botTG/sendVoice", "/botTG/sendMessage"]
+
+
+def test_register_webhook(tg_client, fakes):
+    assert tg_client.post("/_mock/telegram/register", headers=ADMIN).json()["ok"] is True
+    call = next(c for c in fakes.calls if c.url.path.endswith("/setWebhook"))
+    body = json.loads(call.content)
+    assert body["url"].endswith("/telegram/webhook") and body["secret_token"] == "tg-secret"
