@@ -88,3 +88,13 @@ def test_invalid_options(http, extra, capsys):
         main(["E05", "--base-url", "http://testserver", "--admin-key", "k-admin", *extra], client=http)
     assert exc.value.code == 2
     assert "secret" not in capsys.readouterr().err
+
+
+def test_kb_documents_match_mock_quotes(tmp_path):
+    from evals import build_kb
+    build_kb.main(str(tmp_path))
+    quotes = (tmp_path / "coverage-kb-2-renewal-quotes.md").read_text()
+    for ref in ("q_renew_suraksha_floater", "q_migrate_suraksha_plus", "q_port_nirmal_arogya", "q_port_sahyog_senior"):
+        assert ref in quotes
+    assert "₹44,200" in quotes and "sha256:" in quotes
+    assert "Room rent limit per day: ₹5,000" in (tmp_path / "coverage-kb-1-household-and-policy.md").read_text()
