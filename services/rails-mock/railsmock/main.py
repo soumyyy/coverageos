@@ -3,8 +3,8 @@
   /gnani       capability 2 (verified consent)                         -> /gnani/openapi.json
   /bima-sugam  capability 3 (policy and quote rail)                    -> /bima-sugam/openapi.json
   /delhivery   Delhivery mock                                          -> /delhivery/openapi.json
-  /relay       WhatsApp inbox + Gnani voice (plumbing, real APIs)      -> /relay/openapi.json
-Plus the Meta webhook at /whatsapp/webhook and public voice-note audio at /media/{id}.ogg.
+  /relay       Telegram/WhatsApp inbox + Gnani voice (plumbing, real APIs) -> /relay/openapi.json
+Plus the Telegram, Meta and Twilio webhooks and public voice-note audio at /media/{id}.ogg.
 Operator controls live under /_mock (x-admin-key).
 Run: uvicorn railsmock.main:create_app --factory"""
 import httpx
@@ -33,7 +33,7 @@ def create_app(settings: Settings | None = None, http: httpx.AsyncClient | None 
     app.mount("/gnani", gnani_consent.build(settings, store))
     app.mount("/bima-sugam", policy_rail.build(settings, store))
     app.mount("/delhivery", delhivery.build(settings, store))
-    relay.mount(app, settings, store, http)
+    relay_ = relay.mount(app, settings, store, http)
     pages.mount(app)
 
     def admin(x_admin_key: str = Header(default="")) -> None:
@@ -68,6 +68,13 @@ def create_app(settings: Settings | None = None, http: httpx.AsyncClient | None 
     def events():
         """Relay event log (inbound messages, transcripts, agent triggers, delivery statuses) for the run logs."""
         return {"events": list(store.items(relay.NS_EVENT).values())}
+
+    @app.post("/_mock/telegram/register", dependencies=[Depends(admin)])
+    async def telegram_register():
+        """Point the Telegram bot's webhook at this server (needs TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_SECRET)."""
+        if not (settings.telegram_bot_token and settings.telegram_webhook_secret):
+            raise HTTPException(503, {"code": "TELEGRAM_NOT_CONFIGURED"})
+        return await relay_.telegram.set_webhook(f"{settings.public_base_url}/telegram/webhook", settings.telegram_webhook_secret)
 
     @app.get("/_mock/demo-household", dependencies=[Depends(admin)])
     def demo_household():
