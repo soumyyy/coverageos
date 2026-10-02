@@ -10,6 +10,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from railsmock import demo_data, pine, scenarios
+from railsmock.auth import api_key_dependency
 from railsmock.config import Settings
 from railsmock.hashing import terms_hash
 from railsmock.store import Store
@@ -75,9 +76,7 @@ def build(settings: Settings, store: Store) -> FastAPI:
                     "Authenticate with the x-api-key header.",
     )
 
-    def auth(x_api_key: str = Header(default="")) -> None:
-        if x_api_key != settings.api_key:
-            raise HTTPException(401, {"code": "UNAUTHORIZED", "message": "Missing or invalid x-api-key"})
+    auth = api_key_dependency(settings.api_key)
 
     async def gate(target: str, request: Request):
         name = scenarios.take(store, target, request)

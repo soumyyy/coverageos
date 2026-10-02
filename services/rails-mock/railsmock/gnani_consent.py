@@ -12,6 +12,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from railsmock import scenarios
+from railsmock.auth import api_key_dependency
 from railsmock.config import Settings
 from railsmock.store import Store
 
@@ -131,9 +132,7 @@ def build(settings: Settings, store: Store) -> FastAPI:
                     "Authenticate with the x-api-key header.",
     )
 
-    def auth(x_api_key: str = Header(default="")) -> None:
-        if x_api_key != settings.api_key:
-            raise HTTPException(401, {"code": "UNAUTHORIZED", "message": "Missing or invalid x-api-key"})
+    auth = api_key_dependency(settings.api_key)
 
     @app.post("/v1/consent/verify", dependencies=[Depends(auth)])
     async def verify(body: VerifyRequest, request: Request):
