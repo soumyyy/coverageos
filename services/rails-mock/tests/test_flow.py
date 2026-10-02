@@ -173,3 +173,8 @@ def test_each_connector_has_its_own_openapi(client):
 def test_openapi_servers_point_at_public_base(client, settings):
     spec = client.get("/pine/openapi.json").json()
     assert spec["servers"] == [{"url": f"{settings.public_base_url}/pine"}]
+
+
+def test_public_pages_for_meta(client):
+    assert "privacy policy" in client.get("/privacy").text
+    assert "DELETE" in client.get("/data-deletion").text

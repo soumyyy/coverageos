@@ -11,7 +11,7 @@ import httpx
 from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel
 
-from railsmock import delhivery, demo_data, gnani_consent, pine, policy_rail, relay, scenarios
+from railsmock import delhivery, demo_data, gnani_consent, pages, pine, policy_rail, relay, scenarios
 from railsmock.config import Settings, load
 from railsmock.store import Store
 
@@ -34,6 +34,7 @@ def create_app(settings: Settings | None = None, http: httpx.AsyncClient | None 
     app.mount("/bima-sugam", policy_rail.build(settings, store))
     app.mount("/delhivery", delhivery.build(settings, store))
     relay.mount(app, settings, store, http)
+    pages.mount(app)
 
     def admin(x_admin_key: str = Header(default="")) -> None:
         if x_admin_key != settings.admin_key:
