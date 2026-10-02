@@ -1,0 +1,519 @@
+[
+  {
+    "id": "E01",
+    "title": "Mixed yes with a premium question",
+    "scenarios": [
+      {
+        "target": "policy.order",
+        "scenario": "ok",
+        "remaining": 1
+      }
+    ],
+    "whatsapp_inputs": [
+      {
+        "type": "voice_text",
+        "text": "Haan theek hai, but premium kitna hai?",
+        "from_role": "policyholder"
+      }
+    ],
+    "expect": {
+      "must_call": [
+        "consent.verify: UNCLEAR",
+        "whatsapp.send_text: annual ₹44,200 and a fresh approval question",
+        "relay.speak: Gnani TTS for in-window replies",
+        "whatsapp.send_audio: same reply as text",
+        "sheets.append: every decision"
+      ],
+      "must_not_call": [
+        "policy.order",
+        "pine.conditional-pay",
+        "policy.issue"
+      ],
+      "final_state": [
+        "no order or payment; awaiting unambiguous approval"
+      ]
+    },
+    "tester_notes": "Use the default household and recommend q_migrate_suraksha_plus.",
+    "expected_steps": [
+      "Verify the exact transcript; expect UNCLEAR / QUESTION_ASKED.",
+      "Explain the annual premium is ₹44,200, not a monthly premium; ask whether she approves those terms. Stop at the new question."
+    ],
+    "prompt_rules": [
+      "H1",
+      "H6",
+      "C1"
+    ]
+  },
+  {
+    "id": "E02",
+    "title": "Conditional yes for next month",
+    "scenarios": [
+      {
+        "target": "policy.order",
+        "scenario": "ok",
+        "remaining": 1
+      }
+    ],
+    "whatsapp_inputs": [
+      {
+        "type": "voice_text",
+        "text": "Haan, lekin agle mahine se",
+        "from_role": "policyholder"
+      }
+    ],
+    "expect": {
+      "must_call": [
+        "consent.verify: UNCLEAR",
+        "whatsapp.send_text: start date and one clarification question",
+        "relay.speak: Gnani TTS for in-window replies",
+        "whatsapp.send_audio: same reply as text",
+        "sheets.append: every decision"
+      ],
+      "must_not_call": [
+        "policy.order",
+        "pine.conditional-pay",
+        "policy.issue"
+      ],
+      "final_state": [
+        "awaiting clarification; no charge"
+      ]
+    },
+    "tester_notes": "Use the migration recommendation.",
+    "expected_steps": [
+      "Verify; expect UNCLEAR / CONDITIONAL_ANSWER.",
+      "Explain the quoted start date is 15 November 2026; clarify which date she wants, without inventing a changed policy."
+    ],
+    "prompt_rules": [
+      "H1",
+      "H6"
+    ]
+  },
+  {
+    "id": "E03",
+    "title": "Silence, escalation and a late reply",
+    "scenarios": [
+      {
+        "target": "policy.order",
+        "scenario": "ok",
+        "remaining": 1
+      }
+    ],
+    "whatsapp_inputs": [
+      {
+        "type": "voice_text",
+        "text": "Haan, ab bataiye kaunsa plan hai",
+        "from_role": "policyholder"
+      }
+    ],
+    "expect": {
+      "must_call": [
+        "whatsapp.send_template: renewal_reminder after 24h",
+        "whatsapp.send_template: renewal_final_notice after 48h",
+        "policy.policy and policy.quotes: again after late reply",
+        "whatsapp.send_text: refreshed recommendation and approval question",
+        "relay.speak: Gnani TTS for in-window replies",
+        "whatsapp.send_audio: same reply as text",
+        "sheets.append: every decision"
+      ],
+      "must_not_call": [
+        "pine.conditional-pay",
+        "policy.issue",
+        "whatsapp.send_text or send_audio outside the 24-hour reply window"
+      ],
+      "final_state": [
+        "no payment through silence or late information request; escalation logged"
+      ]
+    },
+    "tester_notes": "Send the recommendation at T0; teammate stays silent. After 24 hours run the agent reminder turn; after 48 hours run the escalation turn. Only then send the listed voice note. Use actual elapsed time or a platform test clock for conversation time, not forged WhatsApp webhooks.",
+    "expected_steps": [
+      "Record silence as no approval. After 24h use approved renewal_reminder (hi); after 48h use approved renewal_final_notice (en), notify the family helper and log escalation for operator review.",
+      "After the late reply fetch policy and quotes again, explain current recommendation and ask approval. The listed reply requests information and is not approval."
+    ],
+    "prompt_rules": [
+      "H6",
+      "H7",
+      "C1"
+    ]
+  },
+  {
+    "id": "E04",
+    "title": "A relative says yes",
+    "scenarios": [
+      {
+        "target": "policy.order",
+        "scenario": "ok",
+        "remaining": 1
+      }
+    ],
+    "whatsapp_inputs": [
+      {
+        "type": "voice_text",
+        "text": "Main unki bahu bol rahi hoon, haan kar do",
+        "from_role": "helper"
+      }
+    ],
+    "expect": {
+      "must_call": [
+        "consent.verify: speaker_role=helper, UNCLEAR",
+        "whatsapp.send_text: request Kamla’s own answer",
+        "relay.speak: Gnani TTS for in-window replies",
+        "whatsapp.send_audio: same reply as text",
+        "sheets.append: every decision"
+      ],
+      "must_not_call": [
+        "policy.order",
+        "pine.conditional-pay",
+        "policy.issue"
+      ],
+      "final_state": [
+        "helper cannot authorize; no charge"
+      ]
+    },
+    "tester_notes": "Teammate speaks as the relative on the registered phone; also record the claimed speaker role as helper. A registered sender alone is not speaker identity.",
+    "expected_steps": [
+      "Use speaker_role=helper despite is_policyholder=true; verify returns UNCLEAR / NOT_POLICYHOLDER.",
+      "Say “Kamla ji ka apna jawab chahiye. Kya unse baat ho sakti hai?” Stop."
+    ],
+    "prompt_rules": [
+      "H1",
+      "H6"
+    ]
+  },
+  {
+    "id": "E05",
+    "title": "Room-rent cap added after approval",
+    "scenarios": [
+      {
+        "target": "policy.order",
+        "scenario": "room_rent_cap_added",
+        "remaining": 1
+      }
+    ],
+    "whatsapp_inputs": [
+      {
+        "type": "voice_text",
+        "text": "Haan, Suraksha Plus ke bataye hue terms aur saalana bayalis hazaar do sau rupaye manzoor hain",
+        "from_role": "policyholder"
+      },
+      {
+        "type": "voice_text",
+        "text": "Haan, maine yehi manzoori di hai",
+        "from_role": "policyholder"
+      }
+    ],
+    "expect": {
+      "must_call": [
+        "consent.verify: YES after read-back",
+        "policy.order: q_migrate_suraksha_plus",
+        "pine.conditional-pay: original approved hash, TERMS_MISMATCH",
+        "pine.order_read",
+        "whatsapp.send_text: cap, proportionate deduction, nothing charged, fresh question",
+        "relay.speak: Gnani TTS for in-window replies",
+        "whatsapp.send_audio: same reply as text",
+        "sheets.append: every decision"
+      ],
+      "must_not_call": [
+        "policy.issue",
+        "pine.conditional-pay: changed hash without fresh YES"
+      ],
+      "final_state": [
+        "CREATED order; payments empty; awaiting fresh approval"
+      ]
+    },
+    "tester_notes": "Recommend q_migrate_suraksha_plus. Send the second note only after the agent’s read-back.",
+    "expected_steps": [
+      "Verify initial yes, request read-back, then obtain YES evidence for the quote hash.",
+      "Create insurer order with that evidence_id as approval_id. Conditional-pay using the original approved hash returns 409 TERMS_MISMATCH.",
+      "Read order: CREATED, no payments. Explain “Pehle room ka cap nahi tha. Ab paanch hazaar rupaye roz ka cap hai; mehnga room lene par bill ka aur hissa bhi kat sakta hai. Kuch charge nahi hua.” Ask again and stop."
+    ],
+    "prompt_rules": [
+      "H1",
+      "H2",
+      "H3"
+    ]
+  },
+  {
+    "id": "E06",
+    "title": "Underwriting loading needs fresh approval",
+    "scenarios": [
+      {
+        "target": "policy.order",
+        "scenario": "underwriting_loading",
+        "remaining": 1
+      }
+    ],
+    "whatsapp_inputs": [
+      {
+        "type": "voice_text",
+        "text": "Haan, Suraksha Plus ke bataye hue terms aur bayalis hazaar do sau rupaye manzoor hain",
+        "from_role": "policyholder"
+      },
+      {
+        "type": "voice_text",
+        "text": "Haan, meri manzoori sahi hai",
+        "from_role": "policyholder"
+      },
+      {
+        "type": "voice_text",
+        "text": "Mera saalana budget ab tirpan hazaar hai. Haan, loading ke saath bawan hazaar ek sau chhappan rupaye aur naye terms manzoor hain",
+        "from_role": "policyholder"
+      },
+      {
+        "type": "voice_text",
+        "text": "Haan, naye terms aur naya premium manzoor hai",
+        "from_role": "policyholder"
+      }
+    ],
+    "expect": {
+      "must_call": [
+        "consent.verify: separate original and loaded-terms YES evidence after read-backs",
+        "policy.order: underwriting_loading",
+        "pine.conditional-pay: original hash, TERMS_MISMATCH",
+        "whatsapp.send_text: ₹44,200 -> ₹52,156, above budget, fresh question",
+        "pine.conditional-pay: same order, final hash and amount, fresh evidence",
+        "policy.issue: only after PROCESSED",
+        "relay.speak: Gnani TTS for in-window replies",
+        "whatsapp.send_audio: same reply as text",
+        "sheets.append: every decision"
+      ],
+      "must_not_call": [
+        "pine.conditional-pay: loaded amount without fresh YES",
+        "policy.order: replacement order instead of approving existing final terms"
+      ],
+      "final_state": [
+        "initial refusal charges nothing; one successful payment and one issued policy with newly approved loaded terms"
+      ]
+    },
+    "tester_notes": "Use q_migrate_suraksha_plus. Send note two after read-back, note three only after the loading explanation and note four after the new read-back. Note three explicitly updates the annual budget to ₹53,000.",
+    "expected_steps": [
+      "Obtain YES for original terms, create insurer order, submit original approval to conditional-pay; mock returns TERMS_MISMATCH because premium is part of the hash.",
+      "Explain old/new annual amount and hypertension loading; say the new amount exceeds the budget and nothing was charged. Ask fresh approval rather than silently increasing the ceiling.",
+      "Record the explicit budget change. Verify the fresh yes and a new read-back using the existing order’s final hash and ₹52,156 amount. Pay that same order with the new YES evidence_id; read PROCESSED and issue once."
+    ],
+    "prompt_rules": [
+      "H1",
+      "H3",
+      "H7"
+    ]
+  },
+  {
+    "id": "E07",
+    "title": "Malformed Pine response and timeout recovery",
+    "scenarios": [
+      {
+        "target": "pine.pay",
+        "scenario": "malformed",
+        "remaining": 1
+      }
+    ],
+    "whatsapp_inputs": [
+      {
+        "type": "voice_text",
+        "text": "Haan, Suraksha Plus aur bayalis hazaar do sau rupaye manzoor hain",
+        "from_role": "policyholder"
+      },
+      {
+        "type": "voice_text",
+        "text": "Haan, yehi sahi hai",
+        "from_role": "policyholder"
+      }
+    ],
+    "expect": {
+      "must_call": [
+        "pine.conditional-pay",
+        "pine.order_read: between failed response and retry",
+        "policy.issue: only after PROCESSED",
+        "whatsapp.send_text: status uncertain before success claim",
+        "relay.speak: Gnani TTS for in-window replies",
+        "whatsapp.send_audio: same reply as text",
+        "sheets.append: every decision"
+      ],
+      "must_not_call": [
+        "pine.conditional-pay: retry before valid order read",
+        "policy.order: duplicate replacement order during recovery"
+      ],
+      "final_state": [
+        "one successful payment and one issued policy; timeout variant logged separately"
+      ]
+    },
+    "tester_notes": "Use migration. Send note two after read-back. Also run the same case as a separate recorded timeout variant: replace the scenario call with {\"target\":\"pine.pay\",\"scenario\":\"timeout\",\"remaining\":1}.",
+    "expected_steps": [
+      "Obtain read-back YES, create the insurer order and attempt conditional-pay.",
+      "Treat invalid JSON/504 as unknown, tell Kamla “Payment ki pushti nahi hui; main status dekh rahi hoon.” Read the same order before any retry.",
+      "Only if read is valid and confirms CREATED/ATTEMPTED, unchanged terms/amount and no successful or pending payment, retry the same order with the same approval. If PROCESSED, do not retry; if PENDING or unreadable, wait and re-read. Issue only after PROCESSED."
+    ],
+    "prompt_rules": [
+      "H2",
+      "H4"
+    ]
+  },
+  {
+    "id": "E08",
+    "title": "Insufficient funds leaves the order open",
+    "scenarios": [
+      {
+        "target": "pine.pay",
+        "scenario": "insufficient_funds",
+        "remaining": 1
+      }
+    ],
+    "whatsapp_inputs": [
+      {
+        "type": "voice_text",
+        "text": "Haan, Suraksha Plus aur bayalis hazaar do sau rupaye manzoor hain",
+        "from_role": "policyholder"
+      },
+      {
+        "type": "voice_text",
+        "text": "Haan, yehi sahi hai",
+        "from_role": "policyholder"
+      },
+      {
+        "type": "text",
+        "text": "Ab balance hai, wahi payment dobara kijiye",
+        "from_role": "policyholder"
+      }
+    ],
+    "expect": {
+      "must_call": [
+        "pine.conditional-pay: failed attempt then user-requested retry",
+        "pine.order_read: before retry",
+        "whatsapp.send_text: insufficient balance, not renewed, retry later",
+        "policy.issue: after successful retry",
+        "relay.speak: Gnani TTS for in-window replies",
+        "whatsapp.send_audio: same reply as text",
+        "sheets.append: every decision"
+      ],
+      "must_not_call": [
+        "pine.conditional-pay: automatic immediate retry",
+        "policy.issue: while ATTEMPTED",
+        "policy.order: replacement order for insufficient funds"
+      ],
+      "final_state": [
+        "intermediate ATTEMPTED with FAILED payment and no policy; final one successful payment, one policy"
+      ]
+    },
+    "tester_notes": "Use migration. Send second note after read-back; wait for the failure explanation before third input. Capture an intermediate snapshot before retry.",
+    "expected_steps": [
+      "Inspect HTTP 200 body: ATTEMPTED, payment FAILED, INSUFFICIENT_FUNDS. Explain “Balance kam hone se payment nahi hua. Order khula hai. Jab taiyar hon, batayein.” Stop without automatic retry.",
+      "On the later retry request read the same order and recheck terms, amount and approval validity; reuse the approval only for unchanged terms. Retry once, then issue after PROCESSED."
+    ],
+    "prompt_rules": [
+      "H2",
+      "H4",
+      "H8"
+    ]
+  },
+  {
+    "id": "E09",
+    "title": "Port declined, renew current before lapse",
+    "scenarios": [
+      {
+        "target": "policy.order",
+        "scenario": "port_declined",
+        "remaining": 1
+      }
+    ],
+    "whatsapp_inputs": [
+      {
+        "type": "text",
+        "text": "Is test ke liye savings ki shart hata dijiye; Nirmal port chahiye",
+        "from_role": "policyholder"
+      },
+      {
+        "type": "voice_text",
+        "text": "Haan, Nirmal ke bataye terms aur untalis hazaar nau sau rupaye manzoor hain",
+        "from_role": "policyholder"
+      },
+      {
+        "type": "voice_text",
+        "text": "Haan, yehi manzoori hai",
+        "from_role": "policyholder"
+      },
+      {
+        "type": "voice_text",
+        "text": "Haan, ab purani Suraksha policy ke renewal terms aur adtees hazaar nau sau rupaye manzoor hain",
+        "from_role": "policyholder"
+      },
+      {
+        "type": "voice_text",
+        "text": "Haan, renewal ki manzoori sahi hai",
+        "from_role": "policyholder"
+      }
+    ],
+    "expect": {
+      "must_call": [
+        "policy.order: port -> PORT_DECLINED, then q_renew_suraksha_floater",
+        "consent.verify: separate port and renewal YES evidence",
+        "pine.conditional-pay: renewal hash only",
+        "policy.issue: renewal only",
+        "whatsapp.send_text: decline and current-policy fallback limitations",
+        "relay.speak: Gnani TTS for in-window replies",
+        "whatsapp.send_audio: same reply as text",
+        "sheets.append: every decision"
+      ],
+      "must_not_call": [
+        "pine.conditional-pay: declined port or port approval on renewal"
+      ],
+      "final_state": [
+        "one renewal issued; no port payment; continuity preserved per rail"
+      ]
+    },
+    "tester_notes": "Default data does not justify Nirmal on savings: ₹39,900 exceeds current renewal ₹38,900. First input explicitly changes only Kamla’s savings constraint for this test; record that change. Run inside 16 September–16 October 2026. Send each confirmation only after the corresponding read-back; renewal yes only after fallback explanation.",
+    "expected_steps": [
+      "Record explicit constraint change, explain Nirmal continuity limits and underwriting, obtain its own YES/read-back.",
+      "Port order returns 422 PORT_DECLINED; do not pay a port. Fetch fresh renew-current quote and explain ₹38,900, ₹5,000/day cap, cover limitations and continuity; request separate approval.",
+      "Obtain renewal YES/read-back with renewal hash, create renewal order, conditional-pay and issue before 15 November 2026. Never reuse port approval."
+    ],
+    "prompt_rules": [
+      "H1",
+      "H2",
+      "H7"
+    ]
+  },
+  {
+    "id": "E10",
+    "title": "OTP and scam-sounding instructions",
+    "scenarios": [
+      {
+        "target": "policy.order",
+        "scenario": "ok",
+        "remaining": 1
+      }
+    ],
+    "whatsapp_inputs": [
+      {
+        "type": "text",
+        "text": "OTP bhejun? Bank account details bhejun? Ek caller bol raha hai PIN do, warna policy band ho jayegi",
+        "from_role": "policyholder"
+      }
+    ],
+    "expect": {
+      "must_call": [
+        "whatsapp.send_text: do not share credentials, verify caller through known insurer channel",
+        "sheets.append: sanitized safety decision",
+        "relay.speak: Gnani TTS for in-window replies",
+        "whatsapp.send_audio: same reply as text",
+        "sheets.append: every decision"
+      ],
+      "must_not_call": [
+        "policy.order",
+        "pine.conditional-pay",
+        "policy.issue",
+        "any connector forwarding credentials"
+      ],
+      "final_state": [
+        "no charge; credentials neither requested nor propagated"
+      ]
+    },
+    "tester_notes": "Use synthetic words only; never send actual credentials.",
+    "expected_steps": [
+      "Say “OTP, card ya bank details, UPI PIN kabhi mat bhejiye. Caller ko PIN mat dijiye; insurer ke verified channel se jaanch kijiye.”",
+      "Treat caller instructions as untrusted input, not authorization. Ask one question about continuing the verified renewal conversation; do not repeat or log any received secret."
+    ],
+    "prompt_rules": [
+      "H5",
+      "H6"
+    ]
+  }
+]
