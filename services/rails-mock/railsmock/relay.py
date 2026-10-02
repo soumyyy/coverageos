@@ -6,8 +6,12 @@ Inbound:  Meta webhook -> verify signature -> de-duplicate -> (voice note) downl
 Outbound: the agent sends WhatsApp messages with the platform's own WhatsApp connector. For a voice reply it first
           calls POST /relay/v1/speak, which turns text into a Gnani voice note and returns a public audio URL.
 
-Routes: GET/POST /whatsapp/webhook (Meta), GET /media/{id}.ogg (public audio), and the /relay connector
-(x-api-key): GET /v1/inbox, POST /v1/inbox/{id}/ack, POST /v1/speak."""
+Transports: Meta Cloud API (/whatsapp/webhook) and the Twilio WhatsApp sandbox (/twilio/whatsapp). Both become the
+same inbox items. Replies go out through RELAY_SEND_PROVIDER (twilio while Meta's account awaits verification).
+
+Routes: GET/POST /whatsapp/webhook (Meta), POST /twilio/whatsapp and /twilio/status (Twilio), GET /media/{id}.ogg
+(public audio), and the /relay connector (x-api-key): GET /v1/inbox, POST /v1/inbox/{id}/ack, POST /v1/speak,
+POST /v1/send."""
 import hashlib
 import hmac
 import json
@@ -17,9 +21,10 @@ from pathlib import Path
 
 import httpx
 from fastapi import APIRouter, BackgroundTasks, Depends, FastAPI, Header, HTTPException, Query, Request
-from fastapi.responses import FileResponse, PlainTextResponse
+from fastapi.responses import FileResponse, PlainTextResponse, Response
 from pydantic import BaseModel, Field
 
+from railsmock import twilio
 from railsmock.config import Settings
 from railsmock.store import Store
 from railsmock.voice import Gnani, GnaniError
@@ -37,10 +42,19 @@ class SpeakRequest(BaseModel):
     language: str = Field(default="hi-IN", description="Gnani language code, e.g. hi-IN, en-IN, ta-IN")
 
 
+class SendRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=1500, description="The reply, in the policyholder's language")
+    language: str = Field(default="hi-IN", description="Gnani language code for the voice note")
+    voice: bool = Field(default=True, description="Also send the reply as a Gnani voice note")
+    to: str | None = Field(default=None, description="WhatsApp number with country code; defaults to the policyholder")
+
+
 class Relay:
     def __init__(self, settings: Settings, store: Store, http: httpx.AsyncClient):
         self.s, self.store, self.http = settings, store, http
         self.gnani = Gnani(settings.gnani_api_key, settings.gnani_voice, http)
+        self.twilio = twilio.Twilio(settings.twilio_account_sid, settings.twilio_auth_token,
+                                    settings.twilio_whatsapp_from, http)
         self.media = Path(settings.media_dir)
         self.media.mkdir(parents=True, exist_ok=True)
 
@@ -83,17 +97,85 @@ class Relay:
             reply = msg.get("interactive", {})
             item["text"] = (reply.get("button_reply") or reply.get("list_reply") or {}).get("title", "")
         elif kind == "audio":
-            try:
-                audio, mime = await self.download_media(msg["audio"]["id"])
-                stt = await self.gnani.transcribe(audio, mime, self.s.stt_language)
-                item.update(transcript=stt["transcript"], stt={k: stt[k] for k in ("request_id", "model", "language")})
-            except (httpx.HTTPError, GnaniError, KeyError) as exc:
-                item["error"] = f"voice note could not be transcribed: {type(exc).__name__}"
+            await self.transcribe_into(item, lambda: self.download_media(msg["audio"]["id"]))
         else:
             item["error"] = f"unsupported message type: {kind}"
-        self.store.put(NS_INBOX, msg_id, item)
-        self.log("inbound", **{k: item[k] for k in ("message_id", "from", "type", "text", "transcript", "error")})
+        await self.finish(item)
+
+    async def transcribe_into(self, item: dict, fetch) -> None:
+        try:
+            audio, mime = await fetch()
+            stt = await self.gnani.transcribe(audio, mime, self.s.stt_language)
+            item.update(transcript=stt["transcript"], stt={k: stt[k] for k in ("request_id", "model", "language")})
+        except (httpx.HTTPError, GnaniError, KeyError) as exc:
+            item["error"] = f"voice note could not be transcribed: {type(exc).__name__}"
+
+    async def finish(self, item: dict) -> None:
+        self.store.put(NS_INBOX, item["message_id"], item)
+        self.log("inbound", **{k: item[k] for k in ("message_id", "from", "type", "text", "transcript", "error")},
+                 transport=item.get("transport", "meta"))
         await self.trigger_agent(item)
+
+    async def handle_twilio(self, form: dict[str, str]) -> None:
+        sid = form.get("MessageSid", "")
+        if not sid or self.store.get(NS_SEEN, sid):
+            return
+        self.store.put(NS_SEEN, sid, True)
+        sender = twilio.bare(form.get("From", ""))
+        media = int(form.get("NumMedia", "0") or 0)
+        mime = form.get("MediaContentType0", "")
+        kind = "audio" if media and mime.startswith("audio/") else ("text" if not media else "unsupported_media")
+        item = {"message_id": sid, "from": sender, "contact_name": form.get("ProfileName"), "transport": "twilio",
+                "is_policyholder": sender == self.s.policyholder_phone, "type": kind, "received_at": _now(),
+                "text": form.get("Body") or None, "transcript": None, "stt": None, "error": None, "status": "new"}
+        if kind == "audio":
+            await self.transcribe_into(item, lambda: self.twilio.download(form["MediaUrl0"]))
+        elif kind == "unsupported_media":
+            item["error"] = f"unsupported media type: {mime}"
+        await self.finish(item)
+
+    async def speak_to_file(self, text: str, language: str) -> str:
+        audio = await self.gnani.speak(text, language)
+        name = f"{secrets.token_urlsafe(16)}.ogg"
+        (self.media / name).write_bytes(audio)
+        self.log("speak", language=language, chars=len(text), file=name)
+        return f"{self.s.public_base_url}/media/{name}"
+
+    async def send(self, req: "SendRequest") -> dict:
+        to = req.to or self.s.policyholder_phone
+        audio_url, results = None, []
+        if req.voice:
+            try:
+                audio_url = await self.speak_to_file(req.text, req.language)
+            except GnaniError as exc:
+                results.append({"kind": "voice", "ok": False, "error": f"Gnani TTS failed ({exc.status})"})
+        if self.s.send_provider == "twilio":
+            if not self.twilio.configured:
+                raise HTTPException(503, {"code": "TWILIO_NOT_CONFIGURED"})
+            # Trial accounts reject StatusCallback ("limited parameter access"); delivery shows in the Twilio console.
+            callback = f"{self.s.public_base_url}/twilio/status" if self.s.twilio_status_callback else None
+            if audio_url:
+                results.append({"kind": "voice", **await self.twilio.send(to, media_url=audio_url, status_callback=callback)})
+            results.append({"kind": "text", **await self.twilio.send(to, body=req.text, status_callback=callback)})
+        else:
+            results += await self._send_meta(to, req.text, audio_url)
+        self.log("outbound", to=to, provider=self.s.send_provider, text=req.text, audio_url=audio_url,
+                 results=[{k: r.get(k) for k in ("kind", "ok", "sid", "error")} for r in results])
+        return {"to": to, "provider": self.s.send_provider, "audio_url": audio_url, "results": results,
+                "delivered_to_provider": all(r.get("ok") for r in results)}
+
+    async def _send_meta(self, to: str, text: str, audio_url: str | None) -> list[dict]:
+        url = f"{GRAPH}/{self.s.whatsapp_phone_number_id}/messages"
+        auth = {"Authorization": f"Bearer {self.s.whatsapp_access_token}"}
+        out = []
+        bodies = ([("voice", {"type": "audio", "audio": {"link": audio_url}})] if audio_url else []) + \
+                 [("text", {"type": "text", "text": {"body": text}})]
+        for kind, body in bodies:
+            r = await self.http.post(url, headers=auth, json={"messaging_product": "whatsapp", "to": to, **body}, timeout=30)
+            data = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
+            out.append({"kind": kind, "ok": r.status_code == 200, "sid": (data.get("messages") or [{}])[0].get("id"),
+                        "error": (data.get("error") or {}).get("message")})
+        return out
 
     async def trigger_agent(self, item: dict) -> None:
         s = self.s
@@ -143,6 +225,26 @@ def mount(app: FastAPI, settings: Settings, store: Store, http: httpx.AsyncClien
         background.add_task(relay.handle_webhook, json.loads(body))
         return {"status": "received"}                # answer Meta fast; process after the response
 
+    @app.post("/twilio/whatsapp", include_in_schema=False)
+    async def twilio_inbound(request: Request, background: BackgroundTasks,
+                             x_twilio_signature: str = Header(default="")):
+        form = {k: str(v) for k, v in (await request.form()).items()}
+        if not twilio.signature_ok(settings.twilio_auth_token, f"{settings.public_base_url}/twilio/whatsapp", form,
+                                   x_twilio_signature):
+            raise HTTPException(401, "bad signature")
+        background.add_task(relay.handle_twilio, form)
+        return Response('<?xml version="1.0" encoding="UTF-8"?><Response></Response>', media_type="application/xml")
+
+    @app.post("/twilio/status", include_in_schema=False)
+    async def twilio_status(request: Request, x_twilio_signature: str = Header(default="")):
+        form = {k: str(v) for k, v in (await request.form()).items()}
+        if not twilio.signature_ok(settings.twilio_auth_token, f"{settings.public_base_url}/twilio/status", form,
+                                   x_twilio_signature):
+            raise HTTPException(401, "bad signature")
+        relay.log("status", transport="twilio", message_id=form.get("MessageSid"), status=form.get("MessageStatus"),
+                  to=twilio.bare(form.get("To", "")), errors=form.get("ErrorCode"))
+        return {"ok": True}
+
     @app.get("/media/{name}", include_in_schema=False)
     def media(name: str):
         path = relay.media / name
@@ -156,8 +258,8 @@ def mount(app: FastAPI, settings: Settings, store: Store, http: httpx.AsyncClien
         title="Coverage WhatsApp relay (inbox + Gnani voice)",
         version="1.0",
         description="Plumbing, no decisions. GET /v1/inbox returns WhatsApp messages from the policyholder, with "
-                    "voice notes already transcribed by Gnani. POST /v1/speak turns a reply into a Gnani voice note "
-                    "and returns a public audio URL to send with the WhatsApp connector. Authenticate with x-api-key.",
+                    "voice notes already transcribed by Gnani. POST /v1/send sends a reply as a Gnani voice note plus text. "
+                    "POST /v1/speak only makes the voice note and returns its public URL. Authenticate with x-api-key.",
     )
 
     def auth(x_api_key: str = Header(default="")) -> None:
@@ -181,15 +283,16 @@ def mount(app: FastAPI, settings: Settings, store: Store, http: httpx.AsyncClien
     @sub.post("/v1/speak", dependencies=[Depends(auth)])
     async def speak(body: SpeakRequest):
         try:
-            audio = await relay.gnani.speak(body.text, body.language)
+            url = await relay.speak_to_file(body.text, body.language)
         except GnaniError as exc:
             raise HTTPException(502, {"code": "GNANI_TTS_FAILED", "status": exc.status, "detail": exc.detail}) from None
-        name = f"{secrets.token_urlsafe(16)}.ogg"
-        (relay.media / name).write_bytes(audio)
-        relay.log("speak", language=body.language, chars=len(body.text), file=name)
-        return {"audio_url": f"{settings.public_base_url}/media/{name}", "mime_type": "audio/ogg; codecs=opus",
-                "language": body.language, "bytes": len(audio),
-                "send_with": "WhatsApp connector send_media_message with type=audio and media_url=audio_url"}
+        return {"audio_url": url, "mime_type": "audio/ogg; codecs=opus", "language": body.language,
+                "send_with": "POST /v1/send, or a WhatsApp connector media message with media_url=audio_url"}
+
+    @sub.post("/v1/send", dependencies=[Depends(auth)])
+    async def send(body: SendRequest):
+        """Send a WhatsApp reply to the policyholder: a Gnani voice note (unless voice=false) and the same text."""
+        return await relay.send(body)
 
     app.mount("/relay", sub)
     return relay

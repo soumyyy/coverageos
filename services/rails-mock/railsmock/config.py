@@ -33,6 +33,12 @@ class Settings:
     agenticorg_base_url: str
     agenticorg_api_key: str
     agenticorg_agent_id: str
+    # Twilio WhatsApp sandbox (used to send while Meta's business account is locked)
+    twilio_account_sid: str
+    twilio_auth_token: str
+    twilio_whatsapp_from: str
+    send_provider: str           # "twilio" or "meta"
+    twilio_status_callback: bool # off for trial accounts
 
     def today(self) -> date:
         return self.today_override or datetime.now(IST).date()
@@ -69,4 +75,9 @@ def load() -> Settings:
         agenticorg_base_url=env("AGENTICORG_BASE_URL", "").rstrip("/"),
         agenticorg_api_key=env("AGENTICORG_API_KEY", ""),
         agenticorg_agent_id=env("AGENTICORG_AGENT_ID", ""),
+        twilio_account_sid=env("TWILIO_ACCOUNT_SID", ""),
+        twilio_auth_token=env("TWILIO_AUTH_TOKEN", ""),
+        twilio_whatsapp_from=env("TWILIO_WHATSAPP_FROM", "+14155238886"),
+        send_provider=env("RELAY_SEND_PROVIDER", "twilio"),
+        twilio_status_callback=env("TWILIO_STATUS_CALLBACK", "0") == "1",
     )
