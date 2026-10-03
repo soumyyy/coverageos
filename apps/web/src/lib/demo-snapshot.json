@@ -1,0 +1,55 @@
+{
+  "captured": "2026-10-03",
+  "sources": [
+    {
+      "name": "coverage-kb-1-household-and-policy.md",
+      "content": "# Coverage KB 1: the Sharma household and the policy in force\n\nSource: Coverage Insurance Memory (household) and the policy record. All people and insurers are fictitious.\n\n## Household\n- Policyholder: Kamla Sharma, age 63, prefers Hindi (hi-IN).\n- City: Mumbai 400053.\n- Member MEMBER_01: Kamla Sharma, self, age 63, declared conditions: hypertension.\n- Member MEMBER_02: Suresh Sharma, spouse, age 66, declared conditions: none.\n- Family helper: Anjali Sharma (daughter). The helper can encourage a reply but cannot approve.\n\n## The household's own constraints\n- Maximum annual premium: ₹45,000.\n- Minimum sum insured: ₹10,00,000.\n- Room rent: no cap wanted.\n- Must stay cashless at: Kokilaben Dhirubhai Ambani Hospital, Andheri West.\n- Port to a new insurer only if it saves at least 15% against renewing the current policy.\n\n## Policy in force\n- Policy ref SHF-2019-004821 (ending 4821), Suraksha Health Insurance Ltd, Suraksha Family Floater, UIN SURHLIP19001V011920, floater.\n- Sum insured ₹5,00,000 plus cumulative bonus ₹3,00,000.\n- Current annual premium ₹36,500.\n- Period 2025-11-15 to 2026-11-14. Renewal date 2026-11-15. Grace period ends 2026-12-15.\n- Continuously insured since 2019-11-15.\n- Porting window: 2026-09-16 to 2026-10-16 (60 to 30 days before renewal).\n\n### Terms of the policy in force\n- Room rent: capped\n- Room rent limit per day: ₹5,000\n- Proportionate deduction: yes\n- Co-pay %: 0\n- Co-pay applies when: none\n- Initial waiting (days): 30\n- Pre-existing disease waiting (months): 36\n- Specific illness waiting (months): 24\n- Restoration: none\n- Cumulative bonus: 10% a year, up to 100%\n- Pre-hospitalisation (days): 30\n- Post-hospitalisation (days): 60\n- Cashless network includes: Kokilaben Dhirubhai Ambani Hospital, Andheri West\n\n### Continuity earned (per member)\n- MEMBER_01: continuous 82 months. Pre-existing disease waiting completed, specific illness waiting completed, moratorium completed.\n- MEMBER_02: continuous 82 months. Pre-existing disease waiting completed, specific illness waiting completed, moratorium completed.\n"
+    },
+    {
+      "name": "coverage-kb-2-renewal-quotes.md",
+      "content": "# Coverage KB 2: renewal quotes for policy SHF-2019-004821\n\nSource: insurer quotes (Bima Sugam policy and quote rail). Premiums are illustrative. Each quote has a terms fingerprint (terms_hash); approval is for that exact fingerprint and amount.\n\n## q_renew_suraksha_floater: renew to Suraksha Health Insurance Ltd Suraksha Family Floater\n- Annual premium ₹38,900; sum insured ₹5,00,000; valid until 2026-11-14.\n- terms_hash: sha256:891823a86b330ffb2f03f0c3bbfb022b539b0effe6cb33167b786409f80e900b\n- Room rent: capped\n- Room rent limit per day: ₹5,000\n- Proportionate deduction: yes\n- Co-pay %: 0\n- Co-pay applies when: none\n- Initial waiting (days): 30\n- Pre-existing disease waiting (months): 36\n- Specific illness waiting (months): 24\n- Restoration: none\n- Cumulative bonus: 10% a year, up to 100%\n- Pre-hospitalisation (days): 30\n- Post-hospitalisation (days): 60\n- Cashless network includes: Kokilaben Dhirubhai Ambani Hospital, Andheri West\n- Continuity: Everything carries: same policy renewed without a break.\n- Underwriting: not required.\n- Unknowns: none\n\n## q_migrate_suraksha_plus: migrate to Suraksha Health Insurance Ltd Suraksha Family Plus\n- Annual premium ₹44,200; sum insured ₹10,00,000; valid until 2026-11-14.\n- terms_hash: sha256:2569772c1187d8d3d0ecb616faeb9c77908bfe9d29fa605b0b5ef9a04a699f87\n- Room rent: any_room\n- Room rent limit per day: none\n- Proportionate deduction: no\n- Co-pay %: 0\n- Co-pay applies when: none\n- Initial waiting (days): 30\n- Pre-existing disease waiting (months): 36\n- Specific illness waiting (months): 24\n- Restoration: 100% of sum insured, unlimited times\n- Cumulative bonus: 50% a year, up to 100%\n- Pre-hospitalisation (days): 60\n- Post-hospitalisation (days): 180\n- Cashless network includes: Kokilaben Dhirubhai Ambani Hospital, Andheri West\n- Continuity: Same insurer. Waiting periods already served carry for the first ₹5,00,000; they start again only on the extra ₹5,00,000 of cover.\n- Underwriting: may apply to the enhanced sum insured.\n- Unknowns: Whether the accrued cumulative bonus of ₹3,00,000 moves to the new plan or is converted.\n\n## q_port_nirmal_arogya: port to Nirmal General Insurance Ltd Arogya Shield\n- Annual premium ₹39,900; sum insured ₹10,00,000; valid until 2026-10-16.\n- terms_hash: sha256:f2e025461c898fac53a58ede46fdd8d5ea9d7d092033184f5ff4479d6f93a70e\n- Room rent: any_room\n- Room rent limit per day: none\n- Proportionate deduction: no\n- Co-pay %: 0\n- Co-pay applies when: none\n- Initial waiting (days): 30\n- Pre-existing disease waiting (months): 36\n- Specific illness waiting (months): 24\n- Restoration: 100% of sum insured, once a year\n- Cumulative bonus: 20% a year, up to 100%\n- Pre-hospitalisation (days): 60\n- Post-hospitalisation (days): 90\n- Cashless network includes: Kokilaben Dhirubhai Ambani Hospital, Andheri West\n- Continuity: Porting credit covers the previous sum insured plus bonus (₹8,00,000); waiting periods start again on the rest. The accrued bonus itself does not continue as bonus.\n- Underwriting: required; the new insurer may load the premium or decline.\n- Unknowns: none\n\n## q_port_sahyog_senior: port to Sahyog Health Insurance Ltd Senior Care Plus\n- Annual premium ₹31,200; sum insured ₹10,00,000; valid until 2026-10-16.\n- terms_hash: sha256:2d25d395fbd5196902846682fc131ae0d697c938bd52354e221cf875abf8b9be\n- Room rent: single_private_room\n- Room rent limit per day: none\n- Proportionate deduction: yes\n- Co-pay %: 20\n- Co-pay applies when: mandatory for members aged 61 and above\n- Initial waiting (days): 30\n- Pre-existing disease waiting (months): 24\n- Specific illness waiting (months): 24\n- Restoration: none\n- Cumulative bonus: 10% a year, up to 50%\n- Pre-hospitalisation (days): 30\n- Post-hospitalisation (days): 60\n- Cashless network includes: none listed\n- Continuity: Porting credit covers the previous sum insured plus bonus; waiting periods start again on the rest.\n- Underwriting: required.\n- Unknowns: none\n"
+    },
+    {
+      "name": "coverage-kb-3-rules.md",
+      "content": "# Coverage KB 3: rules Coverage follows\n\n## Continuity (IRDAI portability and migration, simplified for this demo)\n- Renewing the same policy without a break keeps every waiting period served, the moratorium and the cumulative bonus.\n- Migration (same insurer, new product) and porting (new insurer) credit waiting periods already served up to the previous sum insured (porting: plus accrued bonus). On any extra cover the waiting periods start again.\n- Porting is allowed only between 60 and 30 days before the renewal date. Outside that window, only renewal or migration are possible.\n- The new insurer may underwrite a port or an increase in cover: it can load the premium or decline.\n- If the policy is not renewed by the end of the grace period, continuity is lost: waiting periods start again.\n\n## Approval (Coverage's own rules)\n- Coverage proposes one option at one price, with reasons for every option and the unknowns. The policyholder approves; nobody else can.\n- A yes that contains a question or a condition is not a yes. Silence is never a yes.\n- Before paying, Coverage rechecks the insurer's final terms. If anything changed (premium, room rent, co-pay, version), nothing is paid and the policyholder decides again.\n- Coverage never asks for, accepts or repeats an OTP, card number, bank details or UPI PIN.\n- Coverage always keeps \"renew the current policy\" as the fallback so the household is never left uncovered.\n\n## Payment\n- Premiums are paid through Pine Labs hosted checkout. Coverage creates the order for the exact approved amount and reads its status; only PROCESSED means paid. A failed or unclear payment is never retried without reading the order first.\n"
+    }
+  ],
+  "handoff": {
+    "demo": true,
+    "source_mode": "embedded_snapshot",
+    "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+    "quote_ref": "q_migrate_suraksha_plus",
+    "plan": "Suraksha Family Plus",
+    "insurer": "Suraksha Health Insurance Ltd",
+    "annual_premium_inr": 44200,
+    "amount_paise": 4420000,
+    "currency": "INR",
+    "terms_hash": "sha256:2569772c1187d8d3d0ecb616faeb9c77908bfe9d29fa605b0b5ef9a04a699f87",
+    "quote_valid_until": "2026-11-14",
+    "speaker": "Kamla Sharma (synthetic roleplay)",
+    "identity_verified": false,
+    "first_yes": true,
+    "readback_presented": true,
+    "readback_confirmed": true,
+    "consent_rehearsal_result": "completed_for_original_snapshot",
+    "changed_terms_test_invalidated_approval": true,
+    "final_terms_verified": false,
+    "unresolved_terms": [
+      "Treatment of accrued cumulative bonus of INR 300000 on migration",
+      "Enhanced-cover underwriting and final premium"
+    ],
+    "payment_state": "not_started",
+    "checkout_ready": false,
+    "operator_handoff": "pending",
+    "blocking_reasons": [
+      "Later changed-terms rehearsal invalidated the original approval; it cannot authorize a revised quote",
+      "Fresh insurer final terms not verified",
+      "Policyholder identity and separate payment authorization not verified"
+    ],
+    "source_files": [
+      "coverage-kb-1-household-and-policy.md",
+      "coverage-kb-2-renewal-quotes.md",
+      "coverage-kb-3-rules.md"
+    ]
+  }
+}

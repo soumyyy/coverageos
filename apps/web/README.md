@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Coverage demo UI
 
-## Getting Started
+The Next.js app provides a case dashboard at `/` and a policyholder view at
+`/policyholder`. Both show the synthetic Sharma household, four saved quotes,
+continuity trade-offs, a two-step consent rehearsal and source evidence.
 
-First, run the development server:
+## Run
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+From the repository root:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm --filter web dev --hostname 127.0.0.1 --port 3100
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://127.0.0.1:3100 or http://127.0.0.1:3100/policyholder.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What is connected
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The UI uses a versioned snapshot generated from the three `docs/round3/kb/`
+documents and the recorded paused handoff in
+`docs/round3/runs/2026-10-03-checkout-handoff.json`. To refresh those saved
+sources after editing the documents, run `pnpm --filter web demo:sync`.
 
-## Learn More
+The evidence view links to the saved AgenticOrg recommendation agent. Its seven
+observed outcomes are summaries from the recorded 3 October run, not live status
+or verbatim transcript exports. The case JSON export includes the exact original
+quote amount/hash and separately labelled local UI rehearsal state.
 
-To learn more about Next.js, take a look at the following resources:
+The UI does not call an LLM, Pine, Gnani or any payment endpoint. Interactions are
+local and reset when switching routes or refreshing. No real consent or identity
+verification occurs. Checkout stays disabled in all states: final insurer terms,
+bonus transfer, underwriting, identity and a separate payment grant remain
+unverified. The changed-terms action uses the same clearly labelled synthetic
+variation tested on the portal, never a purported fresh quote.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Validation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```sh
+pnpm --filter web lint
+pnpm --filter web build
+pnpm --filter web exec playwright install chromium
+pnpm --filter web test:e2e
+```
 
-## Deploy on Vercel
+The browser checks cover both consent flows, refusal, changed-term invalidation,
+source/hand-off consistency, source dialogs, quote trade-offs, paused export and
+phone viewport overflow. No test starts a real transaction.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Integration still required
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Replace snapshot read models with authenticated backend responses when those
+paths are verified. Keep agent decisions inside the platform, pass through actual
+connector evidence and preserve the existing final-terms/payment gate. UI
+rehearsal state must never be accepted as an execution grant.
