@@ -60,6 +60,50 @@ class GateService:
         self._records: dict[str, GateRecord] = {}
         self._ctx: dict[str, _Ctx] = {}
         self._lock = threading.RLock()
+        self._checkpoint_revision = 0
+
+    def checkpoint(self) -> dict:
+        """Private operator storage, never a browser response. Preserve attempt keys and pending orders."""
+        with self._lock:
+            self._checkpoint_revision += 1
+            runs = {}
+            for key, rec in self._records.items():
+                ctx = self._ctx[key]
+                runs[key] = {"record": rec.model_dump(mode="json"), "context": {
+                    "request": ctx.request.model_dump(mode="json"), "proposal_id": ctx.proposal_id,
+                    "consent_url": ctx.consent_url, "mandate_status": ctx.mandate_status,
+                    "mandate_amount_paise": ctx.mandate_amount_paise, "attempt": ctx.attempt,
+                    "checkout_url": ctx.checkout_url,
+                    "issuance": ctx.issuance.model_dump(mode="json") if ctx.issuance else None,
+                }}
+            return {"version": 1, "revision": self._checkpoint_revision, "runs": runs,
+                    "audit_log": copy.deepcopy(self.audit_log)}
+
+    def restore(self, saved: dict) -> None:
+        """Recover a checkpoint without executing anything. Pending payments keep their original key."""
+        with self._lock:
+            if self._records or saved.get("version") != 1:
+                raise ValueError("invalid gate checkpoint")
+            records, contexts = {}, {}
+            for key, item in saved["runs"].items():
+                rec = GateRecord.model_validate(item["record"])
+                data = item["context"]
+                if key != rec.approval.approval_id or data["attempt"] < 1:
+                    raise ValueError("invalid checkpoint approval")
+                # These phases precede the persisted `paying` transition and any payment call.
+                if rec.state in (S.rechecking, S.matched):
+                    rec.history.append({"from": rec.state.value, "to": S.ready.value, "at": self.now(),
+                                        "reason": "restart before payment; fresh recheck required"})
+                    rec.state = S.ready
+                records[key] = rec
+                contexts[key] = _Ctx(request=QuoteRequest.model_validate(data["request"]),
+                    proposal_id=data.get("proposal_id"), consent_url=data.get("consent_url"),
+                    mandate_status=data.get("mandate_status"), mandate_amount_paise=data.get("mandate_amount_paise"),
+                    attempt=data["attempt"], checkout_url=data.get("checkout_url"),
+                    issuance=Issuance.model_validate(data["issuance"]) if data.get("issuance") else None)
+            self._records, self._ctx = records, contexts
+            self._checkpoint_revision = saved["revision"]
+            self.audit_log = saved["audit_log"]
 
     # ---- bookkeeping -------------------------------------------------------------------------------------------------
     def _emit(self, type_: str, rec: GateRecord, summary: str, data: dict | None = None) -> None:

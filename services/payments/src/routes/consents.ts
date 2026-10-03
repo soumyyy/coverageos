@@ -22,6 +22,15 @@ export function registerConsents(app: FastifyInstance, ctx: AppContext): void {
 
   app.get("/consents/:id", async (req) => view(await ctx.consents.get((req.params as { id: string }).id)));
 
+  app.post("/consents/:id/callback", { schema: { body: {
+    type: "object", additionalProperties: false, required: ["code", "state"],
+    properties: { code: { type: "string", minLength: 1, maxLength: 4096 }, state: { type: "string", minLength: 32, maxLength: 256 } },
+  } } }, async (req) => {
+    const id = (req.params as { id: string }).id;
+    const body = req.body as { code: string; state: string };
+    return view(await ctx.consents.handleCallback(body, id));
+  });
+
   app.post("/consents/:id/exchange", { schema: { body: { type: "object", required: ["code"], properties: { code: { type: "string", minLength: 1 } } } } },
     async (req) => view(await ctx.consents.grantWithCode((req.params as { id: string }).id, (req.body as { code: string }).code)));
 

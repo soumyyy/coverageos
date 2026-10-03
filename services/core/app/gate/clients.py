@@ -103,6 +103,9 @@ class PaymentsClient(_Base):
     def get_consent(self, consent_id: str) -> ConsentStatus:
         return ConsentStatus.model_validate(self._call("GET", f"/consents/{consent_id}").json())
 
+    def exchange_consent_callback(self, consent_id: str, code: str, state: str) -> ConsentStatus:
+        return ConsentStatus.model_validate(self._call("POST", f"/consents/{consent_id}/callback", {"code": code, "state": state}).json())
+
     def create_mandate(self, approval_id: str, consent_id: str, amount_paise: int) -> Mandate:
         body = dict(approval_id=approval_id, consent_id=consent_id, amount_paise=amount_paise)
         return Mandate.model_validate(self._call("POST", "/mandates", body).json())

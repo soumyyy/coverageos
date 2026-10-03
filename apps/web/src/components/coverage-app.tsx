@@ -467,6 +467,9 @@ export function CoverageApp({ view }: { view: "dashboard" | "policyholder" }) {
                       Review the consent gate
                       <Icon name="arrow" size={16} />
                     </button>
+                    <Link className="text-button" href="/sandbox-checkout">
+                      Practice the earlier Pine checkout ↗
+                    </Link>
                   </section>
                   <Journey consent={consent} />
                 </aside>
@@ -838,6 +841,9 @@ export function CoverageApp({ view }: { view: "dashboard" | "policyholder" }) {
                   <button className="button secondary full-width" disabled>
                     <Icon name="lock" size={15} /> Checkout unavailable
                   </button>
+                  <Link className="text-button" href="/sandbox-checkout">
+                    Open separate sandbox practice ↗
+                  </Link>
                 </section>
                 <section className="panel scenario-panel">
                   <span className="eyebrow">TRY THE SAFEGUARD</span>
