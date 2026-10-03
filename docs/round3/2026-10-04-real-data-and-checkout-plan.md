@@ -70,10 +70,10 @@ Open http://127.0.0.1:3100/sandbox-checkout. In fallback mode the user approves 
 
 ## Remaining work, in priority order
 
-- Receive and mask the owner's policy; verify extracted facts and exact historical wording. Until then the household comparison remains synthetic.
+- A life benefit illustration has now been inspected and its supported layout can be uploaded and reviewed. Still obtain an issued-policy schedule if existing cover is claimed, a health schedule, and the exact applicable wording. The original Sharma household remains synthetic.
 - Build the verified insurer directory and product inventory, separately for life and health. Ingest/review relevant CIS/wordings, with coverage and freshness indicators.
 - Obtain comparable real dated quotes, policy-specific hospital evidence for health, and underwriting/final terms. Public PDFs alone cannot supply these.
-- Connect the personalised case to backend extraction, continuity, deterministic comparison and audit evidence. The current household UI is a static recorded case.
+- Connect the personalised case to backend extraction, continuity, deterministic comparison and audit evidence. The Sharma demo is a static recorded case; the main UI now organises uploaded facts with user review, but does not run an integrated recommendation engine.
 - Integrate actual policyholder identity and Gnani voice confirmation; do not substitute fixture confirmation for human consent.
 - Run a fresh user-approved Grantex/Pine UAT handoff from this UI and record both successful matching terms and changed-term refusal. No new live consent/payment has been created merely by wiring the screen.
 - Resolve the AgenticOrg connector failure or get an accepted platform fallback. A separate app's checkout does not by itself meet the Round 3 requirement that agent runs occur through platform connectors. The saved recommendation agent currently has zero tools/connectors.

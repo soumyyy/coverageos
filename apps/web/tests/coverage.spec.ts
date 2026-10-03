@@ -22,7 +22,7 @@ test("source snapshot matches all three KB documents and the recorded handoff", 
   expect(formatINR(123)).toBe("₹1.23");
 });
 
-for (const route of ["/", "/policyholder"]) {
+for (const route of ["/demo", "/demo/policyholder"]) {
   test(`${route}: consent is two-stage, never authorizes payment and changed terms invalidate it`, async ({
     page,
   }) => {
@@ -36,7 +36,7 @@ for (const route of ["/", "/policyholder"]) {
     await page.goto(route);
     await page
       .getByRole("button", {
-        name: route === "/" ? "Consent & payment" : "Your decision",
+        name: route === "/demo" ? "Consent & payment" : "Your decision",
         exact: true,
       })
       .click();
@@ -87,7 +87,7 @@ for (const route of ["/", "/policyholder"]) {
 test("all source documents open in a keyboard-dismissible evidence dialog", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/demo");
   await page
     .getByRole("button", { name: "Evidence & activity", exact: true })
     .click();
@@ -111,7 +111,7 @@ test("all source documents open in a keyboard-dismissible evidence dialog", asyn
 test("comparison exposes each option's continuity and limits", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/demo");
   await page.getByRole("button", { name: "Compare all options" }).click();
   await expect(page.locator(".quote-card")).toHaveCount(4);
   await page.getByRole("button", { name: "View trade-offs" }).nth(2).click();
@@ -128,7 +128,7 @@ test("comparison exposes each option's continuity and limits", async ({
 test("case export preserves the paused handoff and contains no payment permission", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/demo");
   const pending = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export case", exact: true }).click();
   const file = await pending;
@@ -146,12 +146,12 @@ test("both views fit a phone viewport through comparison and consent", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const route of ["/", "/policyholder"]) {
+  for (const route of ["/demo", "/demo/policyholder"]) {
     await page.goto(route);
     for (const name of [
-      route === "/" ? "Case overview" : "Your cover",
-      route === "/" ? "Policy comparison" : "Your options",
-      route === "/" ? "Consent & payment" : "Your decision",
+      route === "/demo" ? "Case overview" : "Your cover",
+      route === "/demo" ? "Policy comparison" : "Your options",
+      route === "/demo" ? "Consent & payment" : "Your decision",
     ]) {
       await page.getByRole("button", { name, exact: true }).click();
       expect(

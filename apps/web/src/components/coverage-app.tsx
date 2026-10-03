@@ -220,7 +220,7 @@ export function CoverageApp({ view }: { view: "dashboard" | "policyholder" }) {
             <span className="demo-badge">SYNTHETIC DEMO</span>
             <Link
               className="view-link"
-              href={isPersonal ? "/" : "/policyholder"}
+              href={isPersonal ? "/demo" : "/demo/policyholder"}
             >
               {isPersonal ? "Dashboard" : "Policyholder view"}
               <Icon name="external" size={14} />

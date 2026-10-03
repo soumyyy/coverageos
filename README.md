@@ -16,7 +16,7 @@ And even when an AI agent can answer, one thing stops people trusting it with th
 
 ## What CoverageOS does
 
-Health insurance only. One household, one complete flow:
+The original decision and payment engine targets health insurance. The new UI adds separate life and health document-review journeys; life recommendations and real insurer quotes are not implemented yet. The target health journey is:
 
 1. **Upload** a policy schedule (PDF or photo). Identity is masked before anything reaches a model.
 2. **Reconstruct** the policy from the insurer's official wording and build an *Insurance Memory*: what is covered, since when, for whom.
@@ -59,6 +59,10 @@ Design rules that hold everywhere:
 - The LLM sees masked text only, every call is logged, and a test scans the logs for personal data.
 - Every fact carries evidence. "No evidence" is shown as a warning, never hidden.
 - No payment without explicit approval, a fresh re-check and a valid gate token.
+
+## Current UI
+
+The main dashboard now provides a five-step onboarding journey for separate life and health document reviews. Add a redacted PDF, verify extracted facts against page references, compare user-supplied documents, and record a follow-up preference. The older synthetic household case is at `/demo`; the connected Pine UAT rehearsal is at `/sandbox-checkout`. See [the UI README](apps/web/README.md) for supported extraction, limits, local startup and hosting requirements.
 
 ## Status
 

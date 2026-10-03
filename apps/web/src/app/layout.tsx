@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Coverage — Your family's insurance, understood",
   description:
-    "A synthetic Coverage demo: compare renewal options, understand continuity and rehearse informed consent.",
+    "Understand life and health insurance through a guided document review, evidence-based comparison and clear next steps.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,5 +1,4 @@
-import { CoverageApp } from "@/components/coverage-app";
-
+import { OnboardingApp } from "@/components/onboarding-app";
 export default function Policyholder() {
-  return <CoverageApp view="policyholder" />;
+  return <OnboardingApp personal />;
 }
