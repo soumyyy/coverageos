@@ -1,0 +1,16 @@
+[Unit]
+Description=Coverage guided dashboard
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/projects/coverage-dashboard/current/apps/web
+EnvironmentFile=%h/projects/coverage-dashboard/runtime.env
+ExecStart=/usr/bin/node %h/projects/coverage-dashboard/current/apps/web/server.js
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+MemoryMax=384M
+
+[Install]
+WantedBy=default.target

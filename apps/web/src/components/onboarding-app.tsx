@@ -25,6 +25,7 @@ const steps = [
   "Compare cover",
   "Your next step",
 ];
+const hostedDemo = process.env.NEXT_PUBLIC_HOSTED_DEMO === "1";
 const money = (value?: string) =>
   value && Number.isFinite(Number(value)) && Number(value) > 0
     ? new Intl.NumberFormat("en-IN", {
@@ -180,11 +181,14 @@ export function OnboardingApp({ personal = false }: { personal?: boolean }) {
     setBusy(true);
     setError("");
     try {
-      const response = await fetch("/api/intake", {
-        method: "POST",
-        headers: { "Content-Type": "application/pdf" },
-        body: file,
-      });
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/api/intake`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/pdf" },
+          body: file,
+        },
+      );
       const result = await response.json();
       if (!response.ok)
         throw new Error(result.error || "The PDF could not be read.");
@@ -352,7 +356,9 @@ export function OnboardingApp({ personal = false }: { personal?: boolean }) {
             Every choice stays yours.
           </p>
           <Link href="/demo">Explore the sample health case ↗</Link>
-          <Link href="/sandbox-checkout">Sandbox checkout practice ↗</Link>
+          {!hostedDemo && (
+            <Link href="/sandbox-checkout">Sandbox checkout practice ↗</Link>
+          )}
         </div>
       </aside>
       <div className="onboard-workspace">
@@ -878,14 +884,17 @@ export function OnboardingApp({ personal = false }: { personal?: boolean }) {
                   <div className="onboard-rule" />
                   <h3>See how the safeguard works.</h3>
                   <p>
-                    A separate synthetic fixture lets you practice consent, a
-                    changed-contract stop, and Pine UAT checkout.
+                    {hostedDemo
+                      ? "The sample health case lets you rehearse consent and see why a changed contract stops the journey."
+                      : "A separate synthetic fixture lets you practice consent, a changed-contract stop, and Pine UAT checkout."}
                   </p>
                   <Link
                     className="onboard-text-button"
-                    href="/sandbox-checkout"
+                    href={hostedDemo ? "/demo" : "/sandbox-checkout"}
                   >
-                    Open sandbox practice →
+                    {hostedDemo
+                      ? "Explore the consent demo →"
+                      : "Open sandbox practice →"}
                   </Link>
                 </section>
                 <section className="onboard-card">

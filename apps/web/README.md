@@ -69,11 +69,12 @@ through upload → extraction → review → comparison and is not a repository 
 
 ## Hosting
 
-The hosting provider and public/private access choice are awaiting clarification.
-Do not expose this local operator stack directly to the internet. A public demo
-can serve synthetic samples with intake and rail feature flags disabled. Private
-real-policy intake needs authenticated users, access controls, TLS and an agreed
-storage/retention design before enabling the server features. The Next frontend
-requires a server runtime for its API routes; the Python PDF reader and payment
-services require separate reachable backend processes. Browser-only static
-hosting does not run those APIs.
+The public dashboard is live at https://coverage.eclipsn.com/dashboard, with the
+policyholder entry at `/dashboard/policyholder`. It uses the existing `ssh e`
+server and Cloudflare Tunnel. See [deployment notes](deploy/README.md) for
+services, verification, redeploy and rollback.
+
+The hosted app supports transient redacted-PDF intake and reviewed comparisons.
+It has no stored accounts or policy history, and live checkout is disabled.
+The Pine/Grantex operator practice remains available on the local stack. Private
+persistent policy workspaces need an authenticated storage/access design.

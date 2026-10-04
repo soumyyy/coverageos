@@ -68,7 +68,7 @@ function safeLink(raw: string | null) {
 
 async function api(body?: Record<string, unknown>, info = false) {
   const response = await fetch(
-    info ? "/api/checkout?view=info" : "/api/checkout",
+    `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${info ? "/api/checkout?view=info" : "/api/checkout"}`,
     {
       method: body ? "POST" : "GET",
       headers: { "Content-Type": "application/json" },
@@ -161,8 +161,14 @@ export function SandboxCheckout() {
   function finishConsent() {
     try {
       const url = new URL(callback);
-      const expected = new URL(info?.consent_return_url ?? "https://example.com/grantex/callback");
-      if (url.protocol !== "https:" || url.origin !== expected.origin || url.pathname !== expected.pathname)
+      const expected = new URL(
+        info?.consent_return_url ?? "https://example.com/grantex/callback",
+      );
+      if (
+        url.protocol !== "https:" ||
+        url.origin !== expected.origin ||
+        url.pathname !== expected.pathname
+      )
         throw new Error();
       if (url.searchParams.get("error")) {
         void act({ action: "cancel" });
@@ -187,9 +193,16 @@ export function SandboxCheckout() {
       state: run.state,
       amount_paise: run.approval.max_payable_paise,
       terms_hash: run.approval.terms_hash,
-      receipt: run.receipt ? { payment_id: run.receipt.payment_id, pine_order_id: run.receipt.pine_order_id,
-        amount_paise: run.receipt.amount_paise, status: run.receipt.status, mode: run.receipt.mode,
-        failure_code: run.receipt.failure_code } : null,
+      receipt: run.receipt
+        ? {
+            payment_id: run.receipt.payment_id,
+            pine_order_id: run.receipt.pine_order_id,
+            amount_paise: run.receipt.amount_paise,
+            status: run.receipt.status,
+            mode: run.receipt.mode,
+            failure_code: run.receipt.failure_code,
+          }
+        : null,
       diff: run.diff,
       issuance: run.issuance,
       history: run.history,

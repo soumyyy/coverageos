@@ -44,7 +44,7 @@ else:
     with os.fdopen(fd, "w") as output: json.dump(settings, output)
 env.update(settings)
 env.update({"PINE_MODE": args.mode, "PORT": "8100", "INSURER_SIM_PORT": "8200", "DEMO_MODE": "1",
-    "COVERAGE_ENABLE_RAIL_DEMO": "1", "COVERAGE_WEB_URL": "http://127.0.0.1:3100",
+    "COVERAGE_ENABLE_RAIL_DEMO": "1", "COVERAGE_ENABLE_DOCUMENT_INTAKE": "1", "COVERAGE_WEB_URL": "http://127.0.0.1:3100",
     "COVERAGE_CORE_URL": "http://127.0.0.1:8000", "PAYMENTS_URL": "http://127.0.0.1:8100",
     "INSURER_SIM_URL": "http://127.0.0.1:8200", "INSURER_SIM_PUBLIC_URL": "http://127.0.0.1:8200", "SIM_CORPUS": "min",
     "PAYMENTS_DB_PATH": str(common / "data" / f"payments-rehearsal-{args.mode}.db"),

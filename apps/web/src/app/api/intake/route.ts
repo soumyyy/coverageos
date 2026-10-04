@@ -10,7 +10,7 @@ export async function POST(request: NextRequest) {
   )
     return reply("Same-origin request required.", 403);
   const key = process.env.COVERAGE_RAIL_DEMO_KEY;
-  if (!key || process.env.COVERAGE_ENABLE_RAIL_DEMO !== "1")
+  if (!key || process.env.COVERAGE_ENABLE_DOCUMENT_INTAKE !== "1")
     return reply("Private document intake is not enabled on this server.", 503);
   const reader = request.body?.getReader();
   if (!reader) return reply("Choose a PDF.", 400);

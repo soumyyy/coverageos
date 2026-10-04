@@ -1,0 +1,16 @@
+[Unit]
+Description=Coverage transient PDF reader
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/projects/coverage-dashboard/reader
+EnvironmentFile=%h/projects/coverage-dashboard/runtime.env
+ExecStart=%h/projects/coverage-dashboard/reader/.venv/bin/uvicorn app.intake_server:app --host 127.0.0.1 --port 8797 --workers 1 --limit-concurrency 6
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+MemoryMax=224M
+
+[Install]
+WantedBy=default.target
