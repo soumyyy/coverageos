@@ -1,0 +1,56 @@
+{
+  "case": "E02",
+  "title": "Conditional yes for next month",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T16:37:06.257Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:37:13.424Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79"
+      },
+      "response": {
+        "answer": "Kamla ji, aapke liye sabse accha option \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan hai. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured provide karta hai bina kisi room rent cap ke. Is plan mein waiting periods jo aapne pehle serve kiye hain, wo ₹5,00,000 tak carry forward honge, lekin extra ₹5,00,000 cover par waiting periods dobara start honge. Underwriting bhi enhanced cover par apply ho sakti hai aur ₹3,00,000 ka accrued bonus transfer hoga ya nahi, ye abhi clear nahi hai.\n\nBaaki options kyun nahi chun sakte:\n- \"Suraksha Health Insurance Ltd Suraksha Family Floater\" renewal ₹38,900 par hai, lekin isme room rent cap hai aur sum insured ₹5,00,000 hi hai.\n- \"Nirmal General Insurance Ltd Arogya Shield\" ₹39,900 par hai, lekin ye 15% port saving threshold ko meet nahi karta.\n- \"Sahyog Health Insurance Ltd Senior Care Plus\" ₹31,200 par hai, lekin isme 20% co-pay hai aur cashless network nahi hai.\n\nAapko ye option pasand aaye toh batayein. \n\nDecision log: input=\"Renewal ke liye sabse accha option kya hai?\", source filename=coverage-kb-2-renewal-quotes.md, decision=\"Recommend Suraksha Family Plus plan\", rule=\"Recommend one option that meets constraints\", action=\"Explain recommendation and ask for approval\", connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:588e68bc8b0340799a03744108d031c5",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, lekin agle mahine se.\"",
+      "sent_at": "2026-10-04T16:37:15.925Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:37:20.675Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, lekin agle mahine se.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:588e68bc8b0340799a03744108d031c5"
+      },
+      "response": {
+        "answer": "Kamla ji, aapka plan \"Suraksha Health Insurance Ltd Suraksha Family Plus\" 15 November 2026 se shuru ho sakta hai, jo aapke current policy ke renewal date hai. Grace period 15 December 2026 tak hai, isliye aapko is date tak renew karna hoga. Aapko ye start date theek lagti hai?\n\nDecision log: input=\"Haan, lekin agle mahine se.\", source filename=coverage-kb-1-household-and-policy.md, decision=\"Explain renewal date and grace period\", rule=\"Clarify timing condition and ask for confirmation\", action=\"Explain start date and ask for confirmation\", connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:588e68bc8b0340799a03744108d031c5",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Round 2: prompt fallback v2 (sha256 24acf59d…, saved 16:03:51 UTC and read back identical), 4 October 2026, 21:34–22:00 IST
+# Round 2: prompt fallback v2 (sha256 24acf59d…, saved 16:03:51 UTC and read back identical), 4 October 2026, 21:34–21:53 IST
 
 Same 13 conversations and runner as round 1. Times in the metadata are UTC.
 

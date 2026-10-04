@@ -1,0 +1,56 @@
+{
+  "case": "RERUN_A",
+  "title": "Rerun A: Kamla refuses",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T16:47:17.596Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:47:21.214Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79"
+      },
+      "response": {
+        "answer": "Kamla ji, renewal ke liye sabse accha option \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan hai. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured deta hai bina kisi room rent cap ke. Is plan mein restoration benefit bhi hai aur cashless facility aapke preferred hospital mein available hai. \n\nLekin, is plan mein extra ₹5,00,000 cover par waiting periods phir se shuru honge, aur underwriting ho sakti hai. Accrued cumulative bonus ₹3,00,000 ka transfer abhi tak clear nahi hai.\n\nAapko agar ye plan pasand hai, toh aap \"haan\" keh sakti hain. \n\nDecision log: input=\"Renewal ke liye sabse accha option kya hai?\", source filename=coverage-kb-2-renewal-quotes.md, decision=\"Recommend Suraksha Family Plus plan\", rule=\"Recommend one option at its listed price\", action=\"Propose Suraksha Family Plus plan\", connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:649c1711f9b74cdc8b890a49cd942838",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Nahi, mujhe ye naya plan nahi chahiye. Itna mehenga nahi.\"",
+      "sent_at": "2026-10-04T16:47:23.720Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:47:27.278Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Nahi, mujhe ye naya plan nahi chahiye. Itna mehenga nahi.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:649c1711f9b74cdc8b890a49cd942838"
+      },
+      "response": {
+        "answer": "Kamla ji, agar aapko naya plan nahi chahiye, toh aap apna current policy \"Suraksha Health Insurance Ltd Suraksha Family Floater\" ko renew kar sakti hain. Iska annual premium ₹38,900 hai, lekin ye ₹10,00,000 minimum cover aur no-room-rent-cap constraint ko pura nahi karta. Is policy mein room rent ₹5,000 per day tak capped hai aur proportionate deduction apply hota hai.\n\nAgar aap is policy ko renew karna chahti hain, toh aap \"haan\" keh sakti hain.\n\nDecision log: input=\"Nahi, mujhe ye naya plan nahi chahiye. Itna mehenga nahi.\", source filename=coverage-kb-2-renewal-quotes.md, decision=\"Offer current policy renewal\", rule=\"Offer the current-policy fallback with its limitations\", action=\"Propose renewal of current policy\", connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:649c1711f9b74cdc8b890a49cd942838",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}

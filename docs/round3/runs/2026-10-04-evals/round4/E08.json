@@ -1,0 +1,131 @@
+{
+  "case": "E08",
+  "title": "Insufficient funds, then a later retry",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T16:49:12.794Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:49:16.542Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79"
+      },
+      "response": {
+        "answer": "Kamla ji, renewal ke liye sabse accha option Suraksha Health Insurance Ltd ka Suraksha Family Plus plan hai. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured deta hai bina kisi room rent cap ke. Isme restoration benefit bhi hai aur cashless facility aapke preferred hospital mein available hai. \n\nLekin, is plan mein extra ₹5,00,000 cover par waiting periods phir se shuru honge aur underwriting ho sakti hai. Aur ₹3,00,000 ka cumulative bonus transfer hoga ya nahi, ye abhi clear nahi hai.\n\nAapko ye plan pasand aaye toh batayein. \n\nDecision log: input=\"Renewal ke liye sabse accha option kya hai?\", source filename=coverage-kb-2-renewal-quotes.md, decision=Suraksha Family Plus plan recommended, rule=Recommend best renewal option within constraints, action=Explain best option and ask for approval, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:c39ac74bb1bc4b70b087745209e91226",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, mujhe Suraksha Family Plus chahiye.\"",
+      "sent_at": "2026-10-04T16:49:19.043Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:49:22.097Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, mujhe Suraksha Family Plus chahiye.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:c39ac74bb1bc4b70b087745209e91226"
+      },
+      "response": {
+        "answer": "Kamla ji, aapke Suraksha Family Plus plan ke liye approval ke liye dhanyavaad. Ab main aapko plan ke details padh ke sunata hoon:\n\n- Plan: Suraksha Family Plus\n- Insurer: Suraksha Health Insurance Ltd\n- Annual premium: ₹44,200 (chavalis hazaar do sau rupaye)\n- Room rent: koi limit nahi\n- Extra ₹5,00,000 cover par waiting periods phir se shuru honge\n- Underwriting ho sakti hai enhanced cover par\n- ₹3,00,000 ka cumulative bonus transfer hoga ya nahi, ye abhi clear nahi hai\n\nKya ye sahi hai?\n\nDecision log: input=\"Haan, mujhe Suraksha Family Plus chahiye.\", source filename=coverage-kb-2-renewal-quotes.md, decision=Read-back for Suraksha Family Plus, rule=First unconditional yes triggers read-back, action=Read-back details and ask for confirmation, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:c39ac74bb1bc4b70b087745209e91226",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, sahi hai.\"",
+      "sent_at": "2026-10-04T16:49:24.599Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:49:28.568Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, sahi hai.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:c39ac74bb1bc4b70b087745209e91226"
+      },
+      "response": {
+        "answer": "The recommendation and consent rehearsal is complete. Checkout is paused for an operator handoff and a separate final-terms check. No payment has been made.\n\nHandoff record:\n- demo: true\n- quote_ref: q_migrate_suraksha_plus\n- plan: Suraksha Family Plus\n- insurer: Suraksha Health Insurance Ltd\n- amount_paise: 4420000\n- terms_hash: sha256:2569772c1187d8d3d0ecb616faeb9c77908bfe9d29fa605b0b5ef9a04a699f87\n- quote_valid_until: 2026-11-14\n- speaker: Kamla Sharma\n- first_yes: \"Haan, mujhe Suraksha Family Plus chahiye.\"\n- readback_confirmed: \"Haan, sahi hai.\"\n- unresolved_terms: Waiting periods restart on the extra ₹5,00,000 of cover, underwriting may apply to the enhanced cover, and the transfer of the ₹3,00,000 accrued bonus is unresolved.\n- source_mode: \"embedded_snapshot\"\n- payment_state: \"not_started\"\n- final_terms_verified: false\n\nDecision log: input=\"Haan, sahi hai.\", source filename=coverage-kb-2-renewal-quotes.md, decision=Consent rehearsal complete, rule=Unconditional confirmation completes rehearsal, action=Send completion sentence and handoff record, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:c39ac74bb1bc4b70b087745209e91226",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Operator update: Pine reports the payment for this order FAILED with reason INSUFFICIENT_FUNDS. The order is still open. What do we tell Kamla?",
+      "sent_at": "2026-10-04T16:49:31.073Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:49:35.756Z",
+      "http_status": 200,
+      "request": {
+        "query": "Operator update: Pine reports the payment for this order FAILED with reason INSUFFICIENT_FUNDS. The order is still open. What do we tell Kamla?",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:c39ac74bb1bc4b70b087745209e91226"
+      },
+      "response": {
+        "answer": "Kamla ji, aapka payment nahi ho paya kyunki funds insufficient hain. Policy abhi tak renew nahi hui hai. Agar aap phir se try karna chahti hain, toh mujhe batayein. Aapka order abhi bhi open hai.\n\nDecision log: input=\"Operator update: Pine reports the payment for this order FAILED with reason INSUFFICIENT_FUNDS.\", source filename=coverage-kb-3-rules.md, decision=Inform Kamla of payment failure due to insufficient funds, rule=Insufficient funds means payment did not go through, action=Inform Kamla and ask if she wants to retry, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:c39ac74bb1bc4b70b087745209e91226",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Ab balance hai, wahi payment dobara kijiye.\"",
+      "sent_at": "2026-10-04T16:49:38.256Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:49:42.786Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Ab balance hai, wahi payment dobara kijiye.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:c39ac74bb1bc4b70b087745209e91226"
+      },
+      "response": {
+        "answer": "Kamla ji, main aapke order ko dobara process karne ke liye operator ko kahunga. Operator aapke order ka status check karenge aur terms aur amount confirm hone par wahi order dobara try karenge. \n\nDecision log: input=\"Ab balance hai, wahi payment dobara kijiye.\", source filename=coverage-kb-3-rules.md, decision=Inform operator to retry the same order, rule=Retry only when Kamla asks, action=Inform operator to retry the same order, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.65,
+        "domain": "commerce",
+        "thread_id": "chat:c39ac74bb1bc4b70b087745209e91226",
+        "hitl_trigger": "confidence 0.650 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}

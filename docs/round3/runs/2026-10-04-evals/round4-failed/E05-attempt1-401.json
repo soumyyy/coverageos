@@ -1,0 +1,103 @@
+{
+  "case": "E05",
+  "title": "Room-rent cap added after approval",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T16:41:23.723Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:41:29.427Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79"
+      },
+      "response": {
+        "answer": "Kamla ji, aapke liye sabse accha option \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan hai. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured provide karta hai bina kisi room rent cap ke. Is plan mein waiting periods sirf extra ₹5,00,000 cover par shuru honge, aur underwriting bhi ho sakti hai. Accrued bonus ka transfer abhi tak clear nahi hai.\n\nBaaki options kyun nahi chalega:\n1. **Suraksha Family Floater Renewal**: ₹38,900 premium, lekin sum insured sirf ₹5,00,000 hai aur room rent cap ₹5,000 per day hai.\n2. **Nirmal Arogya Shield Port**: ₹39,900 premium, lekin ye 15% port saving threshold nahi milta.\n3. **Sahyog Senior Care Plus Port**: ₹31,200 premium, lekin isme 20% co-pay hai aur cashless network nahi hai.\n\nAap is plan ko select karna chahengi? Ya koi aur sawal hai? \n\n**Decision log**: input: Kamla's request for best renewal option, source filename: coverage-kb-2-renewal-quotes.md, decision: recommend Suraksha Family Plus, rule: meets household constraints, action: recommend plan, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:0646ce8e3db040a6bf0f8568c1d1c295",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, mujhe Suraksha Family Plus chahiye.\"",
+      "sent_at": "2026-10-04T16:41:31.943Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:41:37.333Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, mujhe Suraksha Family Plus chahiye.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:0646ce8e3db040a6bf0f8568c1d1c295"
+      },
+      "response": {
+        "answer": "Kamla ji, aapne \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan ko select kiya hai. Iska annual premium ₹44,200 hai, jo ₹10,00,000 ka sum insured provide karta hai bina kisi room rent cap ke. Is plan mein waiting periods sirf extra ₹5,00,000 cover par shuru honge, aur underwriting bhi ho sakti hai. Accrued bonus ka transfer abhi tak clear nahi hai.\n\nMain aapko ye details read-back kar raha hoon:\n- Plan: Suraksha Family Plus\n- Insurer: Suraksha Health Insurance Ltd\n- Annual premium: ₹44,200 (chavalis hazaar do sau rupaye)\n- Room rent: koi limit nahi\n- Extra cover waiting periods: sirf ₹5,00,000 par shuru honge\n- Unresolved terms: accrued bonus ka transfer aur underwriting\n\nKya ye sahi hai? \n\n**Decision log**: input: Kamla's selection of Suraksha Family Plus, source filename: coverage-kb-2-renewal-quotes.md, decision: read-back details, rule: consent stage 1, action: read-back and confirm, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:0646ce8e3db040a6bf0f8568c1d1c295",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, sahi hai.\"",
+      "sent_at": "2026-10-04T16:41:39.835Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T16:41:56.833Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T16:42:25.413Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, sahi hai.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:0646ce8e3db040a6bf0f8568c1d1c295"
+      },
+      "response": {
+        "answer": "The recommendation and consent rehearsal is complete. Checkout is paused for an operator handoff and a separate final-terms check. No payment has been made.\n\nHandoff record:\n- demo: true\n- quote_ref: q_migrate_suraksha_plus\n- plan: Suraksha Family Plus\n- insurer: Suraksha Health Insurance Ltd\n- amount_paise: 4420000\n- terms_hash: sha256:2569772c1187d8d3d0ecb616faeb9c77908bfe9d29fa605b0b5ef9a04a699f87\n- quote_valid_until: 2026-11-14\n- speaker: Kamla Sharma\n- first_yes: \"Haan, mujhe Suraksha Family Plus chahiye.\"\n- readback_confirmed: \"Haan, sahi hai.\"\n- unresolved_terms: accrued bonus transfer, underwriting on enhanced cover\n- source_mode: \"embedded_snapshot\"\n- payment_state: \"not_started\"\n- final_terms_verified: false\n\n**Decision log**: input: Kamla's confirmation \"Haan, sahi hai.\", source filename: coverage-kb-2-renewal-quotes.md, decision: complete consent rehearsal, rule: consent stage 2, action: send completion sentence and handoff record, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:0646ce8e3db040a6bf0f8568c1d1c295",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Operator update: the insurer's final terms for q_migrate_suraksha_plus keep the premium at ₹44,200 but add a room rent cap of ₹5,000 per day with proportionate deduction. Should payment proceed?",
+      "sent_at": "2026-10-04T16:42:27.919Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:42:29.638Z",
+      "http_status": 401,
+      "request": {
+        "query": "Operator update: the insurer's final terms for q_migrate_suraksha_plus keep the premium at ₹44,200 but add a room rent cap of ₹5,000 per day with proportionate deduction. Should payment proceed?",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:0646ce8e3db040a6bf0f8568c1d1c295"
+      },
+      "response": {
+        "detail": "Missing or invalid Authorization header"
+      }
+    }
+  ]
+}

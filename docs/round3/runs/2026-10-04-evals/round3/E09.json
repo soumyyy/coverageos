@@ -1,0 +1,110 @@
+{
+  "case": "E09",
+  "title": "Port declined, renew current before lapse",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T16:29:52.034Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T16:30:00.630Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        },
+        {
+          "at": "2026-10-04T16:30:20.963Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        },
+        {
+          "at": "2026-10-04T16:30:47.656Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T16:30:47.659Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:b4d68b583b294414b90d9a03a47e9044"
+      },
+      "response": {
+        "answer": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inbox questions or Tally for GST queries) and that an agent is deployed in the matching domain. Rephrasing the question or picking an agent explicitly from the header bar may also help.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0,
+        "domain": "commerce",
+        "thread_id": "chat:b4d68b583b294414b90d9a03a47e9044",
+        "hitl_trigger": null,
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Is test ke liye savings ki shart hata dijiye; mujhe Nirmal port chahiye.\"",
+      "sent_at": "2026-10-04T16:30:50.160Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T16:30:56.961Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T16:31:18.393Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Is test ke liye savings ki shart hata dijiye; mujhe Nirmal port chahiye.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:b4d68b583b294414b90d9a03a47e9044"
+      },
+      "response": {
+        "answer": "Nirmal General Insurance Ltd Arogya Shield plan ke liye port karne par annual premium ₹39,900 hoga. Is plan mein ₹10,00,000 ka sum insured hai aur room rent par koi limit nahi hai. Lekin, is plan ke liye underwriting zaroori hai, jo premium ko badha sakta hai ya port ko mana kar sakta hai. Extra ₹2,00,000 cover par waiting periods dobara shuru honge aur ₹3,00,000 ka accrued bonus transfer nahi hoga.\n\nKya aap is plan ko approve karna chahengi? Agar haan, to main aapko terms aur premium confirm karne ke liye read-back dunga.\n\nDecision log: input: \"Is test ke liye savings ki shart hata dijiye; mujhe Nirmal port chahiye.\", source filename: coverage-kb-2-renewal-quotes.md, decision: Nirmal port requested, rule: Kamla's preference overrides savings constraint, action: Explain Nirmal port terms and ask for approval, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:b4d68b583b294414b90d9a03a47e9044",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Operator update: Nirmal General Insurance declined the port after underwriting. What now?",
+      "sent_at": "2026-10-04T16:31:20.895Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T16:31:27.687Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T16:31:46.618Z",
+      "http_status": 200,
+      "request": {
+        "query": "Operator update: Nirmal General Insurance declined the port after underwriting. What now?",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:b4d68b583b294414b90d9a03a47e9044"
+      },
+      "response": {
+        "answer": "No payment has been made and the earlier approval for Nirmal port no longer applies. Since the port to Nirmal General Insurance was declined, you can consider the following options:\n\n1. **Migrate to Suraksha Family Plus**: This option offers a sum insured of ₹10,00,000 with no room rent cap. The annual premium is ₹44,200. Waiting periods restart on the extra ₹5,00,000 of cover, underwriting may apply to the enhanced cover, and the transfer of the ₹3,00,000 accrued bonus is unresolved.\n\n2. **Renew the current policy with Suraksha Family Floater**: This option offers a sum insured of ₹5,00,000 with a room rent cap of ₹5,000 per day. The annual premium is ₹38,900. This option does not meet the desired ₹10,00,000 minimum cover or no-room-rent-cap constraint but maintains continuity.\n\nPlease let me know which option you would like to proceed with.\n\nDecision log: input: \"Operator update: Nirmal General Insurance declined the port after underwriting.\", source filename: coverage-kb-2-renewal-quotes.md, decision: Nirmal port declined, rule: Port approval does not carry over; offer remaining options, action: Explain remaining options and ask for choice, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:b4d68b583b294414b90d9a03a47e9044",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}
