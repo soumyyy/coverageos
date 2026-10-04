@@ -1,0 +1,34 @@
+import { test, expect } from "@playwright/test";
+
+test("Hinglish chat preserves unclear replies, helper restrictions, acknowledgements and two separate confirmations", async ({ page }) => {
+  const external: string[] = [];
+  page.on("request", request => { if (/pinepg|agenticorg|\/api\/.*(order|payment)/.test(request.url())) external.push(request.url()); });
+  await page.goto("/conversation");
+  const first = page.getByRole("button", { name: "Haan, terms dobara sunaaiye" });
+  await expect(first).toBeDisabled();
+  await expect(page.getByRole("checkbox")).toHaveCount(0);
+  await page.getByRole("button", { name: "Haan, lekin premium kitna hai?", exact: true }).click();
+  await expect(page.getByText("Step 2 of 2 · Read-back", { exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: /Bonus transfer abhi clear/ }).click();
+  await expect(first).toBeDisabled();
+  await page.getByRole("button", { name: /Final premium abhi verify/ }).click();
+  await page.getByRole("button", { name: "Anjali", exact: true }).click();
+  await expect(first).toBeDisabled();
+  await expect(page.getByText(/Kamla ke liye approve nahi kar sakti/)).toBeVisible();
+  await page.getByRole("button", { name: "Kamla", exact: true }).click();
+  await first.click();
+  await expect(page.getByText("Step 2 of 2 · Read-back", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Checkout unavailable" })).toBeDisabled();
+  const confirm = page.getByRole("button", { name: "Haan, sahi hai", exact: true });
+  await page.getByRole("button", { name: /Bonus transfer abhi clear/ }).click();
+  await expect(confirm).toBeDisabled();
+  await page.getByRole("button", { name: /Bonus transfer abhi clear/ }).click();
+  await confirm.click();
+  await expect(page.getByRole("status")).toContainText("Demo read-back confirmed");
+  await expect(page.getByRole("button", { name: "Checkout unavailable" })).toBeDisabled();
+  await page.getByRole("button", { name: "Reset local rehearsal" }).click();
+  await expect(first).toBeDisabled();
+  await page.getByRole("button", { name: "Nahi, aage nahi badhna", exact: true }).click();
+  await expect(page.getByText(/Current renewal at ₹38,900 remains the fallback/)).toBeVisible();
+  expect(external).toEqual([]);
+});
