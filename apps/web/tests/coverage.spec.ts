@@ -44,11 +44,13 @@ for (const route of ["/demo", "/demo/policyholder"]) {
     await confirm.click();
     await expect(page.getByRole("status")).toContainText("Demo read-back confirmed");
     await expect(page.getByRole("button", { name: "Checkout unavailable" })).toBeDisabled();
-    await page.getByRole("button", { name: "Try changed terms" }).click();
+    await page.getByRole("link", { name: "Try changed terms" }).click();
     await expect(page.getByText(/Approval invalidated/)).toBeVisible();
     await expect(page.getByText(/₹44,200 → ₹44,500/)).toBeVisible();
     await expect(page.getByText(/No cap → ₹3,000\/day/)).toBeVisible();
     await expect(confirm).toHaveCount(0);
+    await page.getByRole("link", { name: "Ask Kamla again" }).click();
+    await expect(firstYes).toBeDisabled();
     await page.getByRole("button", { name: "Reset local rehearsal" }).click();
     await expect(firstYes).toBeDisabled();
     await page.getByRole("button", { name: "No, I don’t want to proceed", exact: true }).click();

@@ -221,3 +221,19 @@
   .family-changes { margin-top: 24px; margin-bottom: 22px; }
   .family-recommendation-detail > summary, .family-other-options > summary { padding-top: 16px; padding-bottom: 16px; }
 }
+.family-stop-hero { max-width: 780px; margin: 5px auto 0; text-align: center; padding: 14px 0 30px; }
+.family-stop-symbol { background: #f4e7d7; color: #95623e; border-radius: 50%; width: 92px; height: 92px; display: grid; place-items: center; margin: 0 auto 22px; }
+.family-stop-hero .family-kicker { color: #95623e; margin-bottom: 14px; }
+.family-stop-hero h1 { font-size: 58px; }
+.family-stop-explanation { font-size: 18px; margin: 20px 0 28px !important; }
+.family-stopped-changes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; background: #fffdf8; border-radius: 20px; padding: 27px 30px; box-shadow: 0 4px 24px #364c3810; }
+.family-stopped-changes > div > span { font-size: 13px; color: var(--family-muted); display: block; margin-bottom: 10px; }
+.family-stopped-changes > div > div { font-size: 23px; color: #a0a594; }
+.family-stopped-changes > div > div > span { color: #6e786c; }
+.family-stopped-changes strong { color: #95623e; font-weight: 500; }
+.family-no-charge { margin: 24px 0 26px; }
+.family-no-charge > strong { font-size: 42px; font-weight: 500; letter-spacing: -1.3px; color: var(--family-green); }
+.family-no-charge p { margin-top: 5px; font-size: 15px; }
+.family-stop-hero .family-button { min-width: 252px; }
+.family-stop-footnote { font-size: 12px; margin-top: 19px !important; }
+@media (max-width: 600px) { .family-stop-hero { padding-top: 10px; } .family-stop-symbol { width: 76px; height: 76px; margin-bottom: 22px; } .family-stop-hero h1 { font-size: 38px; } .family-stop-explanation { font-size: 17px; margin: 20px 0 24px !important; } .family-stopped-changes { grid-template-columns: 1fr; padding: 24px; gap: 24px; } .family-stopped-changes > div > div { font-size: 24px; } .family-no-charge { margin: 22px 0; } .family-no-charge > strong { font-size: 38px; } .family-stop-hero .family-button { width: 100%; } }

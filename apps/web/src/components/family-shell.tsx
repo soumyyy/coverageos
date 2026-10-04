@@ -30,9 +30,9 @@ function download(name: string, value: string, type: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function FamilyShell({ children, active = "home", consent = "idle", acknowledgements = [false, false, false] }: {
+export function FamilyShell({ children, active = "home", consent = "idle", acknowledgements = [false, false, false], revisedTerms = false }: {
   children: ReactNode; active?: "home" | "conversation" | "recommendation" | "stopped";
-  consent?: ConsentState; acknowledgements?: boolean[];
+  consent?: ConsentState; acknowledgements?: boolean[]; revisedTerms?: boolean;
 }) {
   const [evidence, setEvidence] = useState(false);
   return <div className="family-app">
@@ -48,11 +48,11 @@ export function FamilyShell({ children, active = "home", consent = "idle", ackno
     </header>
     <main id="family-main" className="family-main">{children}</main>
     <footer className="family-footer"><span>Looking after the people you love.</span><span>Illustrative family & insurers · No live quote or payment</span></footer>
-    {evidence && <FamilyEvidence onClose={() => setEvidence(false)} consent={consent} acknowledgements={acknowledgements}/>}
+    {evidence && <FamilyEvidence onClose={() => setEvidence(false)} consent={consent} acknowledgements={acknowledgements} revisedTerms={revisedTerms}/>}
   </div>;
 }
 
-function FamilyEvidence({ onClose, consent, acknowledgements }: { onClose: () => void; consent: ConsentState; acknowledgements: boolean[] }) {
+function FamilyEvidence({ onClose, consent, acknowledgements, revisedTerms }: { onClose: () => void; consent: ConsentState; acknowledgements: boolean[]; revisedTerms: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [sourceIndex, setSourceIndex] = useState<number | null>(null);
   useEffect(() => { ref.current?.showModal(); }, []);
@@ -64,11 +64,12 @@ function FamilyEvidence({ onClose, consent, acknowledgements }: { onClose: () =>
     <h2 id="family-evidence-title">Evidence</h2>
     <p>This family and these insurers are fictional. Figures match the saved demo sources, not live insurer quotes.</p>
     <dl className="family-provenance"><div><dt>Source snapshot</dt><dd>3 October 2026</dd></div><div><dt>Demo clock</dt><dd>4 October 2026 · renewal in 42 days</dd></div><div><dt>Policy reference</dt><dd>SHF-2019-004821</dd></div><div><dt>Exact proposed terms</dt><dd><code>{snapshot.handoff.terms_hash}</code></dd></div></dl>
+    {revisedTerms && <p className="family-small">Current screen: synthetic changed-terms variation, ₹44,500/year and ₹3,000/day room cap. The fingerprint above belongs to the original quote; it cannot approve the variation.</p>}
     <h3>Source documents</h3>
     <div className="family-source-list">{snapshot.sources.map((item, i) => <button key={item.name} aria-pressed={sourceIndex === i} onClick={() => setSourceIndex(i)}>{labels[i]} <span aria-hidden="true">↗</span></button>)}</div>
     {source && <section className="family-source"><h3>{labels[sourceIndex!]}</h3><p>{source.name}</p><button className="family-button secondary" onClick={() => download(source.name, source.content, "text/markdown")}>Download source</button><pre className="source-text">{source.content}</pre></section>}
     <details className="family-evidence-history"><summary>Recorded platform results</summary><p>Operator summaries from 3 October 2026, not verbatim transcripts. Displayed confidence 70%, floor 88%; seven human approvals pending at capture. Native Pine connector test failed. Fallback shadow agent: no tools or connectors.</p><ol><li>Recommendation returned with follow-up gaps.</li><li>A yes with a premium question was not approval.</li><li>Anjali could not approve for Kamla.</li><li>Refusal preserved renewal as the fallback.</li><li>First unconditional yes prompted read-back.</li><li>Read-back confirmation produced a paused handoff.</li><li>Changed terms invalidated earlier confirmation.</li></ol></details>
     <p className="family-small">This local rehearsal does not verify identity, capture real voice or grant payment permission. Final terms, bonus transfer, underwriting and separate payment authorisation remain unresolved.</p>
-    <button className="family-button secondary" onClick={() => download("coverage-sharma-handoff.json", JSON.stringify({ ...snapshot.handoff, local_consent_rehearsal_state: consent, local_acknowledgements: acknowledgements, ui_mode: "synthetic_local_rehearsal", payment_state: "not_started", checkout_ready: false, final_terms_verified: false, export_note: "Historical handoff is retained for provenance, not as payment permission. Local rehearsal requires fresh final terms, identity and a separate payment grant." }, null, 2), "application/json")}>Export case</button>
+    <button className="family-button secondary" onClick={() => download("coverage-sharma-handoff.json", JSON.stringify({ ...snapshot.handoff, local_consent_rehearsal_state: consent, local_terms_variation: revisedTerms ? { source: "synthetic_changed_terms_fixture", annual_premium_inr: 44500, room_rent_limit_per_day_inr: 3000, terms_hash: null } : null, local_acknowledgements: acknowledgements, ui_mode: "synthetic_local_rehearsal", payment_state: "not_started", checkout_ready: false, final_terms_verified: false, export_note: "Historical handoff is retained for provenance, not as payment permission. Local rehearsal requires fresh final terms, identity and a separate payment grant." }, null, 2), "application/json")}>Export case</button>
   </dialog>;
 }

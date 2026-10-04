@@ -38,7 +38,7 @@ export function FamilyConversation({ revisedTerms = false }: { revisedTerms?: bo
     dispatch("reset"); setSpeaker(null); setBonusAck(false); setPriceAck(false); setQuestion(false);
   }
   function askQuestion() { setQuestion(true); dispatch("reset"); }
-  return <FamilyShell active="conversation" consent={consent} acknowledgements={acks}>
+  return <FamilyShell active="conversation" consent={consent} acknowledgements={acks} revisedTerms={revisedTerms}>
     <div className="family-page-heading"><span className="family-kicker">A conversation, not a form</span><h1>{say("Let’s talk it through, Kamla.", "Kamla, pehle baat kar lete hain.")}</h1><p>{say("Take your time. Understand the terms, then make your own decision.", "Aaram se samjhein. Phir aap apna faisla lein.")}</p><div className="family-language" role="group" aria-label="Conversation language"><span>Kamla, 63 · Choose your language</span><button aria-pressed={!hindi} onClick={() => setHindi(false)}>English</button><button aria-pressed={hindi} onClick={() => setHindi(true)}>Hindi (opt in)</button></div></div>
     <div className="family-conversation-layout">
       <section className="family-chat" aria-label="Conversation with Kamla" lang={hindi ? "hi-Latn" : "en"}>
@@ -71,9 +71,9 @@ export function FamilyConversation({ revisedTerms = false }: { revisedTerms?: bo
         </div>
       </section>
       <aside className="family-conversation-aside">
-        <div className="family-conversation-summary"><span className="family-kicker">What you’re discussing</span><h2>Suraksha<br/>Family Plus</h2><div className="family-conversation-price">{premium}<span>/ year</span></div><ul><li>₹10 lakh shared cover</li><li>{revisedTerms ? "₹3,000/day room cap" : "Any room · no rent cap"}</li><li>No co-pay</li><li>Kokilaben in demo network</li></ul><Link href="/recommendation">See the before & after →</Link></div>
+        <div className="family-conversation-summary"><span className="family-kicker">{revisedTerms ? "Changed terms · Demo variation" : "What you’re discussing"}</span><h2>Suraksha<br/>Family Plus</h2><div className="family-conversation-price">{premium}<span>/ year</span></div><ul><li>₹10 lakh shared cover</li><li>{revisedTerms ? "₹3,000/day room cap" : "Any room · no rent cap"}</li><li>No co-pay</li><li>Kokilaben in demo network</li></ul><Link href="/recommendation">{revisedTerms ? "See the original proposal →" : "See the before & after →"}</Link></div>
         <div className="family-payment-paused"><span className="family-lock" aria-hidden="true">⌑</span><h3>Your money stays with you.</h3><p>₹0 charged. No order created.</p><button className="family-button secondary" disabled>Checkout unavailable</button><p className="family-small">Local roleplay only. No real voice captured or identity verified.</p></div>
-        {!revisedTerms && <button className="family-change-example" onClick={() => dispatch("change")}>Try changed terms <span aria-hidden="true">→</span></button>}
+        {!revisedTerms && <Link className="family-change-example" href="/payment-stopped" onClick={() => dispatch("change")}>Try changed terms <span aria-hidden="true">→</span></Link>}
       </aside>
     </div>
   </FamilyShell>;
