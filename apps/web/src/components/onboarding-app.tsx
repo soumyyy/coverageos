@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ChangeEvent, useEffect, useRef, useState } from "react";
 import { PolicyOptions } from "./policy-options";
 import { ReviewedComparison } from "./reviewed-comparison";
+import { FamilyShell } from "./family-shell";
 import {
   axisWithdrawalSource,
   isWithdrawnAxisVersion,
@@ -13,6 +14,15 @@ import {
 type Kind = "life" | "health";
 type Fact = { value: string; page: number | null; status?: string };
 type Fields = Record<string, Fact>;
+type Reading = { pages: number; page: number; facts: { key: string; value: string; page: number }[]; done: boolean; sourceUrl: string };
+function revealPause(signal: AbortSignal, milliseconds: number) {
+  return new Promise<void>((resolve, reject) => {
+    if (signal.aborted) { reject(new DOMException("Cancelled", "AbortError")); return; }
+    const cancel = () => { clearTimeout(timer); reject(new DOMException("Cancelled", "AbortError")); };
+    const timer = setTimeout(() => { signal.removeEventListener("abort", cancel); resolve(); }, milliseconds);
+    signal.addEventListener("abort", cancel, { once: true });
+  });
+}
 type Document = {
   id: string;
   label: string;
@@ -148,15 +158,20 @@ export function OnboardingApp({
   const [ack, setAck] = useState(false);
   const [reviewAck, setReviewAck] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [reading, setReading] = useState<Reading | null>(null);
+  const readingRequest = useRef<AbortController | null>(null);
   const [error, setError] = useState("");
   const [chosen, setChosen] = useState("");
   const [decisionAck, setDecisionAck] = useState(false);
   const [savedDecision, setSavedDecision] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const revealedFacts = useRef<HTMLDivElement>(null);
+  const readingPanel = useRef<HTMLDivElement>(null);
+  const shownReading = useRef("");
   const heading = useRef<HTMLHeadingElement>(null);
   const previousStage = useRef(`${step}:${kind}:${showOptions}`);
   const blobs = useRef<string[]>([]);
-  useEffect(() => () => blobs.current.forEach(URL.revokeObjectURL), []);
+  useEffect(() => () => { readingRequest.current?.abort(); blobs.current.forEach(URL.revokeObjectURL); }, []);
   useEffect(() => {
     window.scrollTo(0, 0);
     if (previousStage.current !== `${step}:${kind}:${showOptions}`) {
@@ -164,6 +179,15 @@ export function OnboardingApp({
       previousStage.current = `${step}:${kind}:${showOptions}`;
     }
   }, [step, kind, showOptions]);
+  useEffect(() => {
+    if (revealedFacts.current) revealedFacts.current.scrollTop = reading?.done ? 0 : revealedFacts.current.scrollHeight;
+  }, [reading]);
+  useEffect(() => {
+    if (reading && reading.sourceUrl !== shownReading.current) {
+      shownReading.current = reading.sourceUrl;
+      if (window.innerWidth <= 600) readingPanel.current?.scrollIntoView({ block: "start", behavior: "auto" });
+    }
+  }, [reading]);
   const active = docs.filter((doc) => doc.kind === kind);
   const reviewed = active.length > 0 && active.every((doc) => doc.confirmed);
   const selected = active.find((doc) => doc.id === chosen);
@@ -175,6 +199,7 @@ export function OnboardingApp({
   }
   function changeKind(value: Kind) {
     setKind(value);
+    setReading(null);
     invalidate();
     setError("");
     setStep(0);
@@ -199,12 +224,16 @@ export function OnboardingApp({
       return;
     }
     setBusy(true);
+    setReading(null);
     setError("");
+    const controller = new AbortController();
+    readingRequest.current = controller;
     try {
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/api/intake`,
         {
           method: "POST",
+          signal: controller.signal,
           headers: { "Content-Type": "application/pdf" },
           body: file,
         },
@@ -220,6 +249,21 @@ export function OnboardingApp({
         throw new Error("This document is already in your review.");
       const sourceUrl = URL.createObjectURL(file);
       blobs.current.push(sourceUrl);
+      const extracted = Object.entries(result.fields as Fields)
+        .filter(([, fact]) => fact.value && Number.isInteger(fact.page) && fact.page! >= 1 && fact.page! <= result.pages)
+        .map(([key, fact]) => ({ key, value: fact.value, page: fact.page! }));
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setReading({ pages: result.pages, page: 1, facts: [], done: false, sourceUrl });
+      // Reveal the reader's actual page-backed results; no guessed facts or page count.
+      for (let page = 1; page <= result.pages; page++) {
+        setReading(previous => previous ? { ...previous, page } : null);
+        await revealPause(controller.signal, reducedMotion ? 0 : 220);
+        for (const fact of extracted.filter(fact => fact.page === page)) {
+          setReading(previous => previous ? { ...previous, facts: [...previous.facts, fact] } : null);
+          await revealPause(controller.signal, reducedMotion ? 0 : 260);
+        }
+      }
+      setReading(previous => previous ? { ...previous, done: true } : null);
       setDocs((previous) => [
         ...previous,
         {
@@ -237,9 +281,10 @@ export function OnboardingApp({
       ]);
       invalidate();
     } catch (e) {
-      setError(
-        e instanceof Error ? e.message : "The document could not be read.",
-      );
+      if (!controller.signal.aborted) {
+        setReading(null);
+        setError(e instanceof Error ? e.message : "The document could not be read.");
+      }
     } finally {
       setBusy(false);
     }
@@ -302,6 +347,7 @@ export function OnboardingApp({
     setStep(3);
   }
   function remove(id: string) {
+    setReading(null);
     const doc = docs.find((doc) => doc.id === id);
     if (doc?.sourceUrl) {
       URL.revokeObjectURL(doc.sourceUrl);
@@ -356,70 +402,19 @@ export function OnboardingApp({
     "Keep your shortlist. Resolve the missing evidence. Approve only the final contract.",
   ];
   return (
+    <FamilyShell active="documents">
     <div className={`onboard-shell ${isPersonal ? "onboard-personal" : ""}`}>
-      <a className="skip-link" href="#onboard-main">
-        Skip to content
-      </a>
-      <aside className="onboard-sidebar">
-        <Link className="brand" href="/">
-          coverage<span className="brand-dot">.</span>
-        </Link>
-        <span className="tiny-label">YOUR INSURANCE JOURNEY</span>
-        <nav aria-label="Onboarding steps">
-          {steps.map((label, index) => (
-            <button
-              key={label}
-              className={`onboard-nav ${!showOptions && step === index ? "current" : ""}`}
-              aria-current={!showOptions && step === index ? "step" : undefined}
-              disabled={
-                (index >= 2 && !active.length) || (index >= 3 && !reviewed)
-              }
-              onClick={() => navigate(index)}
-            >
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              {label}
-              <i>{index < step ? "✓" : ""}</i>
-            </button>
-          ))}
-          <button
-            className={`onboard-nav ${showOptions ? "current" : ""}`}
-            aria-label="Explore insurer options"
-            aria-current={showOptions ? "page" : undefined}
-            onClick={() => {
-              setShowOptions(true);
-              setError("");
-            }}
-          >
-            <span>↗</span> Explore insurer options
+      <nav className="family-document-steps" aria-label="Onboarding steps">
+        {steps.map((label, index) => (
+          <button key={label} className={`onboard-nav ${!showOptions && step === index ? "current" : ""}`} aria-current={!showOptions && step === index ? "step" : undefined} disabled={busy || (index >= 2 && !active.length) || (index >= 3 && !reviewed)} onClick={() => navigate(index)}>
+            <span>{String(index + 1).padStart(2, "0")}</span>{label}<i>{index < step ? "✓" : ""}</i>
           </button>
-        </nav>
-        <div className="onboard-sidebar-bottom">
-          <p>
-            Every fact has a source.
-            <br />
-            Every choice stays yours.
-          </p>
-          <Link href="/demo">Explore the sample health case ↗</Link>
-          {!hostedDemo && (
-            <Link href="/sandbox-checkout">Sandbox checkout practice ↗</Link>
-          )}
-        </div>
-      </aside>
+        ))}
+        <button className={`onboard-nav ${showOptions ? "current" : ""}`} aria-label="Explore insurer options" aria-current={showOptions ? "page" : undefined} disabled={busy} onClick={() => { setShowOptions(true); setError(""); }}>Explore insurer options ↗</button>
+      </nav>
       <div className="onboard-workspace">
-        <header className="onboard-topbar">
-          <span>
-            {isPersonal ? "Your cover" : "Household workspace"}{" "}
-            <span className="onboard-topbar-divider">/</span>{" "}
-            {showOptions ? "Insurer options" : steps[step]}
-          </span>
-          <button
-            className="onboard-view-toggle"
-            onClick={() => setIsPersonal(!isPersonal)}
-          >
-            {isPersonal ? "Dashboard" : "Policyholder view"} ↗
-          </button>
-        </header>
-        <main id="onboard-main" className="onboard-main">
+        <div className="family-documents-toolbar"><span>Documents · Your session only</span><button className="onboard-view-toggle" onClick={() => setIsPersonal(!isPersonal)}>{isPersonal ? "Dashboard" : "Policyholder view"} ↗</button></div>
+        <section id="onboard-main" className="onboard-main">
           <div className="onboard-heading">
             <div className="eyebrow">
               {showOptions
@@ -445,6 +440,7 @@ export function OnboardingApp({
               <button
                 key={value}
                 aria-pressed={kind === value}
+                disabled={busy}
                 onClick={() => changeKind(value)}
               >
                 {value === "life" ? "Life insurance" : "Health insurance"}
@@ -561,7 +557,7 @@ export function OnboardingApp({
             </div>
           )}
           {!showOptions && step === 1 && (
-            <div className="onboard-document-grid">
+            <div className={`onboard-document-grid ${reading ? "has-reading" : ""}`}>
               <section className="onboard-card">
                 <div className="onboard-upload-icon">↑</div>
                 <h2>Add a {kind} document.</h2>
@@ -591,7 +587,7 @@ export function OnboardingApp({
                   onClick={() => input.current?.click()}
                   disabled={!ack || busy}
                 >
-                  {busy ? "Reading document…" : "Choose PDF"}
+                  {busy ? "Reading your PDF…" : "Choose PDF"}
                 </button>
                 <div className="onboard-rule" />
                 <button
@@ -607,11 +603,19 @@ export function OnboardingApp({
                 </p>
               </section>
               <section className="onboard-card">
-                <div className="onboard-card-heading">
+                {busy && !reading && <div className="family-pdf-opening" role="status"><span className="family-pdf-icon" aria-hidden="true">▤</span><h3>Opening your PDF…</h3><p>Finding the pages and readable text.</p></div>}
+                {reading && <div className="family-pdf-reading" ref={readingPanel} aria-label="Extracted document facts">
+                  <div className="family-reading-head"><span className="family-pdf-icon" aria-hidden="true">▤</span><div><h3 role="status">{reading.done ? "Here’s what we found." : `Reading page ${reading.page} of ${reading.pages}…`}</h3><span>{reading.done ? "Check each fact before comparing." : "Facts appear as we go through the pages."}</span></div></div>
+                  <div className="family-reading-progress" aria-hidden="true"><span style={{ width: `${reading.done ? 100 : reading.page / reading.pages * 100}%` }}/></div>
+                  <div className="family-extracted-facts" ref={revealedFacts} tabIndex={0} aria-label="Page-backed facts" aria-live="polite" aria-relevant="additions">{reading.facts.map(fact => <div key={fact.key} className="family-extracted-fact"><div><span>{labels[fact.key] || fact.key}</span><strong>{["cover", "premium_first", "premium_later"].includes(fact.key) ? money(fact.value) : fact.value}</strong></div><a href={`${reading.sourceUrl}#page=${fact.page}`} target="_blank" rel="noreferrer" className="family-page-chip" aria-label={`Open page ${fact.page} for ${labels[fact.key] || fact.key}`}>Page {fact.page} ↗</a></div>)}</div>
+                  {reading.done && !reading.facts.length && <p className="family-reader-gap">No page-backed benefit facts were extracted. You can enter them from the PDF in the review step; unknowns stay blank.</p>}
+                  {reading.done && reading.facts.length > 0 && <p className="family-reader-gap">These are extracted facts, not verified cover. Missing terms need your review.</p>}
+                </div>}
+                {!busy && <><div className="onboard-card-heading">
                   <h3>Your documents</h3>
                   <span className="onboard-count">{active.length}</span>
                 </div>
-                {!active.length ? (
+                {!active.length && !busy ? (
                   <div className="onboard-empty">
                     <span>▤</span>
                     <h3>Your first document goes here.</h3>
@@ -649,6 +653,7 @@ export function OnboardingApp({
                     ))}
                   </div>
                 )}
+                </>}
                 <button
                   className="button primary"
                   disabled={!active.length || busy}
@@ -1046,14 +1051,10 @@ export function OnboardingApp({
               </aside>
             </div>
           )}
-          <footer className="onboard-footer">
-            <span>
-              Life and health stay separate. Your decision stays yours.
-            </span>
-            <span>Session only · refresh clears documents and choices</span>
-          </footer>
-        </main>
+
+        </section>
       </div>
     </div>
+    </FamilyShell>
   );
 }

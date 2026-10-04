@@ -31,7 +31,7 @@ function download(name: string, value: string, type: string) {
 }
 
 export function FamilyShell({ children, active = "home", consent = "idle", acknowledgements = [false, false, false], revisedTerms = false }: {
-  children: ReactNode; active?: "home" | "conversation" | "recommendation" | "stopped";
+  children: ReactNode; active?: "home" | "conversation" | "recommendation" | "stopped" | "documents";
   consent?: ConsentState; acknowledgements?: boolean[]; revisedTerms?: boolean;
 }) {
   const [evidence, setEvidence] = useState(false);
@@ -42,12 +42,12 @@ export function FamilyShell({ children, active = "home", consent = "idle", ackno
       <nav className="family-nav" aria-label="Family navigation">
         <Link href="/" aria-current={active === "home" ? "page" : undefined}>Our family</Link>
         <Link href="/conversation" aria-current={active === "conversation" ? "page" : undefined}>Conversation</Link>
-        <Link href="/documents">Documents</Link>
+        <Link href="/documents" aria-current={active === "documents" ? "page" : undefined}>Documents</Link>
       </nav>
       <div className="family-header-tools"><span className="family-demo">Demo</span><button className="family-evidence-button" onClick={() => setEvidence(true)}>Evidence <span aria-hidden="true">↗</span></button></div>
     </header>
     <main id="family-main" className="family-main">{children}</main>
-    <footer className="family-footer"><span>Looking after the people you love.</span><span>Illustrative family & insurers · No live quote or payment</span></footer>
+    <footer className="family-footer"><span>Looking after the people you love.</span><span>{active === "documents" ? "Session only · refresh clears documents and choices" : "Illustrative family & insurers · No live quote or payment"}</span></footer>
     {evidence && <FamilyEvidence onClose={() => setEvidence(false)} consent={consent} acknowledgements={acknowledgements} revisedTerms={revisedTerms}/>}
   </div>;
 }
@@ -62,7 +62,7 @@ function FamilyEvidence({ onClose, consent, acknowledgements, revisedTerms }: { 
   return <dialog ref={ref} className="family-evidence" aria-labelledby="family-evidence-title" onCancel={event => { event.preventDefault(); close(); }} onClick={event => { if (event.target === event.currentTarget) close(); }}>
     <div className="family-drawer-head"><span className="family-kicker">Behind this recommendation</span><button onClick={close} aria-label="Close evidence">×</button></div>
     <h2 id="family-evidence-title">Evidence</h2>
-    <p>This family and these insurers are fictional. Figures match the saved demo sources, not live insurer quotes.</p>
+    <p>The Sharma family and its insurers are fictional. Figures match the saved demo sources, not live insurer quotes.</p>
     <dl className="family-provenance"><div><dt>Source snapshot</dt><dd>3 October 2026</dd></div><div><dt>Demo clock</dt><dd>4 October 2026 · renewal in 42 days</dd></div><div><dt>Policy reference</dt><dd>SHF-2019-004821</dd></div><div><dt>Exact proposed terms</dt><dd><code>{snapshot.handoff.terms_hash}</code></dd></div></dl>
     {revisedTerms && <p className="family-small">Current screen: synthetic changed-terms variation, ₹44,500/year and ₹3,000/day room cap. The fingerprint above belongs to the original quote; it cannot approve the variation.</p>}
     <h3>Source documents</h3>

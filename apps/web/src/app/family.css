@@ -237,3 +237,75 @@
 .family-stop-hero .family-button { min-width: 252px; }
 .family-stop-footnote { font-size: 12px; margin-top: 19px !important; }
 @media (max-width: 600px) { .family-stop-hero { padding-top: 10px; } .family-stop-symbol { width: 76px; height: 76px; margin-bottom: 22px; } .family-stop-hero h1 { font-size: 38px; } .family-stop-explanation { font-size: 17px; margin: 20px 0 24px !important; } .family-stopped-changes { grid-template-columns: 1fr; padding: 24px; gap: 24px; } .family-stopped-changes > div > div { font-size: 24px; } .family-no-charge { margin: 22px 0; } .family-no-charge > strong { font-size: 38px; } .family-stop-hero .family-button { width: 100%; } }
+/* Documents use the same family language; progress replaces the enterprise rail. */
+.family-app .onboard-shell { display: block; min-height: auto; background: transparent; color: var(--family-ink); font-size: 17px; }
+.family-document-steps { display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding: 4px 0 14px; }
+.family-document-steps .onboard-nav { flex-shrink: 0; font-size: 14px; color: var(--family-muted); border: 0; background: #efefe3; border-radius: 10px; padding: 12px 15px; }
+.family-document-steps .onboard-nav > span { color: inherit; font-size: 12px; }
+.family-document-steps .onboard-nav.current { background: var(--family-green); color: #fffdf8; }
+.family-document-steps .onboard-nav:hover:not(:disabled) { background: #dfe7d5; color: var(--family-ink); }
+.family-documents-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0 20px; font-size: 12px; color: var(--family-muted); }
+.family-app .onboard-main, .family-app .onboard-personal .onboard-main { max-width: none; padding: 0; }
+.family-app .onboard-heading { max-width: 950px; }
+.family-app .onboard-heading h1 { font-size: 45px; }
+.family-app .onboard-heading p { font-size: 17px; line-height: 1.6; }
+.family-app .onboard-card { background: #fffdf8; border: 0; border-radius: 20px; box-shadow: 0 4px 24px #364c3810; padding: 30px; }
+.family-app .onboard-card > p, .family-app .onboard-explainer li span, .family-app .onboard-empty p { font-size: 17px; line-height: 1.6; }
+.family-app .onboard-card h2 { font-size: 29px; }
+.family-app .onboard-soft { background: #edf0e2; }
+.family-app .onboard-type-switch { background: #e9eddf; border-radius: 12px; margin-bottom: 28px; }
+.family-app .onboard-type-switch button { font-size: 15px; border-radius: 8px; }
+.family-app .onboard-type-switch button span { font-size: 11px; }
+.family-app .onboard-type-switch button[aria-pressed=true] { background: #fffdf8; }
+.family-app .onboard-checkbox { font-size: 15px; line-height: 1.6; }
+.family-app .onboard-card .onboard-small { font-size: 13px; }
+.family-app .onboard-upload-icon { background: #e8eddd; color: var(--family-green); border-radius: 15px; }
+.family-app .onboard-rule { background: #e9eddf; margin: 24px 0; }
+.family-app .button { border-radius: 12px; min-height: 48px; font-size: 16px; padding: 12px 20px; }
+.family-app .button.primary { background: var(--family-green); }
+.family-app .button.secondary { border: 0; background: #e9eddf; color: var(--family-ink); }
+.family-app .onboard-intro .button { margin-top: 18px; }
+.family-app .onboard-doc-list article { border: 0; border-radius: 12px; background: #f1f3e9; }
+.family-app .onboard-footer { border: 0; padding-bottom: 0; font-size: 12px; }
+.family-pdf-opening { text-align: center; padding: 28px 0 40px; }
+.family-pdf-opening h3 { margin-top: 14px; }
+.family-pdf-opening p { font-size: 15px; margin-top: 8px; }
+.family-pdf-icon { display: grid; place-items: center; width: 52px; height: 58px; border-radius: 12px; background: #e9eddf; color: var(--family-green); font-size: 29px; flex-shrink: 0; }
+.family-pdf-opening .family-pdf-icon { margin: 0 auto; }
+.family-pdf-reading { padding-bottom: 24px; }
+.family-reading-head { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.family-reading-head h3 { font-size: 23px; font-weight: 500; }
+.family-reading-head div > span { font-size: 13px; color: var(--family-muted); display: block; margin-top: 5px; }
+.family-reading-progress { height: 4px; border-radius: 5px; background: #ecf0e3; overflow: hidden; margin-bottom: 20px; }
+.family-reading-progress > span { display: block; height: 100%; background: #809977; border-radius: 5px; transition: width 250ms; }
+.family-extracted-facts { display: grid; gap: 12px; }
+.family-extracted-fact { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; background: #f0f3e8; border-radius: 14px; padding: 16px 18px; animation: family-fact-appear 260ms ease-out; }
+.family-extracted-fact > div { min-width: 0; }
+.family-extracted-fact div > span { display: block; font-size: 12px; color: var(--family-muted); margin-bottom: 4px; }
+.family-extracted-fact strong { font-size: 18px; font-weight: 500; overflow-wrap: anywhere; display: block; }
+.family-page-chip { flex-shrink: 0; background: #fffdf8; border-radius: 8px; color: var(--family-green); font-size: 11px; padding: 5px 8px; margin-top: 4px; }
+.family-reader-gap { font-size: 13px; margin-top: 18px !important; }
+@keyframes family-fact-appear { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 600px) {
+  .family-document-steps { margin-top: -6px; }
+  .family-document-steps .onboard-nav { font-size: 13px; padding: 10px 14px; }
+  .family-documents-toolbar { padding: 7px 0 17px; font-size: 11px; }
+  .family-app .onboard-heading h1 { font-size: 36px; }
+  .family-app .onboard-heading p { font-size: 17px; }
+  .family-app .onboard-card { padding: 25px; }
+  .family-app .onboard-card h2 { font-size: 28px; }
+  .family-app .onboard-type-switch { width: 100%; margin-bottom: 24px; }
+  .family-app .onboard-type-switch button { flex: 1; padding: 10px; }
+  .family-app .onboard-type-switch button span { font-size: 10px; }
+  .family-app .onboard-checkbox { font-size: 14px; }
+  .family-reading-head { gap: 12px; }
+  .family-reading-head h3 { font-size: 21px; }
+  .family-reading-head div > span { font-size: 12px; }
+  .family-extracted-fact { padding: 14px; gap: 10px; }
+  .family-extracted-fact strong { font-size: 17px; }
+  .family-page-chip { font-size: 10px; padding: 5px 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .family-extracted-fact { animation: none; } .family-reading-progress > span { transition: none; } }
+.family-extracted-facts { max-height: 320px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #c8d3bd transparent; }
+@media (max-width: 600px) { .family-extracted-facts { max-height: 390px; } }
+@media (max-width: 600px) { .onboard-document-grid.has-reading > section:last-child { order: -1; } .family-pdf-reading { scroll-margin-top: 18px; } }
