@@ -27,10 +27,20 @@ responses remain HITL at confidence 0.70. Direct Pine UAT authentication passes;
 No payment started. Evidence and staged handoff: `docs/round3/runs/2026-10-03-fallback.md`.
 
 4 Oct product research: the hosted dashboard now has five life and five health reference options with
-official sources, UIN/version checks, separate shortlists and quote checklists. Thirteen public PDFs
-captured; two ICICI captures and matching HDFC Life V03 wording remain incomplete. The uploaded Axis
+official sources, UIN/version checks, separate shortlists and quote checklists. Fourteen public PDFs
+captured, including matching HDFC Life V03 wording; two ICICI direct captures remain incomplete. The uploaded Axis
 V05 is on the insurer's withdrawn list; a fresh quote is required for a new purchase. No personalised
 quote or underwriting obtained. See `docs/research/2026-10-04-life-health-options.md`.
+
+4 Oct independent completion pass: reviewed-fact comparison is wired UI → same-origin BFF → transient
+core checker, with missing evidence, expiry, term/frequency differences and both-year price checks. It
+is not the complete S05/continuity/suitability planner and grants no payment permission. A searchable
+60-company council directory supports discovery with current-registration/availability flags false.
+Hosted deployment and synthetic UI walkthrough verified; 513 core tests (3 skipped), 29 contract,
+106 payment, 77 insurer and 83 mock-rail tests pass; web: 20 pass / 3 UAT-mode skips; lint/build/contracts-check pass.
+Submission package: `docs/round3/submission/README.md`. Corrective fallback v2 is a draft only; Claude
+is separately recording the portal and film in `r3/trailer`. Shared preview restored and signed in;
+personal Pine Test Connection still displays “Connection test failed” on 4 Oct. No new UAT consent/payment.
 
 The wave plan below records the original scope; unfinished WhatsApp tasks are deferred, not current blockers.
 

@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-10-04T09:34:19.205Z",
+  "url": "https://coverage.eclipsn.com/dashboard",
+  "fixture": "synthetic UI sample only",
+  "comparison_status": 200,
+  "outcome": "needs_evidence",
+  "payment_authorized": false,
+  "final_offer_verified": false,
+  "underwriting_verified": false,
+  "continuity_computed": false,
+  "public_checkout_info_status": 503,
+  "phone_width_ok": true,
+  "javascript_errors": [],
+  "limitation": "Own-app UI proof, not platform agent/voice/payment evaluation"
+}

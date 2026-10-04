@@ -1,0 +1,26 @@
+{
+  "as_of": "2026-10-04",
+  "complete_three_round_evaluations": false,
+  "prompts": [
+    {
+      "file": "docs/round3/prompts/recommendation-fallback-v1.md",
+      "sha256": "02f79e2ce38dfdd620ca6859651fb922e2527772f3798e79af66e82d74e4a6c7",
+      "status": "saved_platform_fallback_observed_2026_10_03"
+    },
+    {
+      "file": "docs/round3/prompts/recommendation-fallback-v2-draft.md",
+      "sha256": "8dc86c984fdfd1b0ac7e88972b02ed94d1b17ab61b548559129bf127630746db",
+      "status": "draft_not_deployed_or_evaluated"
+    },
+    {
+      "file": "docs/round3/prompts/v0.md",
+      "sha256": "3e497ea13d5ab59dec5e6acd5502560bb972cc23094c65f04bce9bd1ba3c6ec4",
+      "status": "original_design_prompt"
+    },
+    {
+      "file": "docs/round3/prompts/v1.md",
+      "sha256": "a8c2fcf61521730644301048e3e30adad085b026b42c80b78d47af15ce3c8986",
+      "status": "saved_original_platform_prompt_dispatch_blocked"
+    }
+  ]
+}
