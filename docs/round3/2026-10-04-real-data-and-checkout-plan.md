@@ -71,7 +71,7 @@ Open http://127.0.0.1:3100/sandbox-checkout. In fallback mode the user approves 
 ## Remaining work, in priority order
 
 - A life benefit illustration has now been inspected and its supported layout can be uploaded and reviewed. Still obtain an issued-policy schedule if existing cover is claimed, a health schedule, and the exact applicable wording. The original Sharma household remains synthetic.
-- Build the verified insurer directory and product inventory, separately for life and health. Ingest/review relevant CIS/wordings, with coverage and freshness indicators.
+- A [ten-product official reference library](../research/2026-10-04-life-health-options.md) now separates five life and five health options, with UINs, source-page links, capture hashes, evidence gaps and quote checklists. Remaining: complete insurer directory, broader inventory, matching HDFC Life V03 wording and the two rejected ICICI captures. This shortlist is not the entire market or a popularity ranking.
 - Obtain comparable real dated quotes, policy-specific hospital evidence for health, and underwriting/final terms. Public PDFs alone cannot supply these.
 - Connect the personalised case to backend extraction, continuity, deterministic comparison and audit evidence. The Sharma demo is a static recorded case; the main UI now organises uploaded facts with user review, but does not run an integrated recommendation engine.
 - Integrate actual policyholder identity and Gnani voice confirmation; do not substitute fixture confirmation for human consent.
@@ -79,4 +79,4 @@ Open http://127.0.0.1:3100/sandbox-checkout. In fallback mode the user approves 
 - Resolve the AgenticOrg connector failure or get an accepted platform fallback. A separate app's checkout does not by itself meet the Round 3 requirement that agent runs occur through platform connectors. The saved recommendation agent currently has zero tools/connectors.
 - Finish required real partner connector evidence, ten agent evaluations across rounds, prompt versions/failures, and two different human reruns. Browser/unit tests are not submission agent evaluations.
 - Record the end-to-end platform demo and prepare the concise story, ordered decision logs, connector list, requested capabilities and rail scores. Round 3 deadline from the supplied email: 4 October 2026, 23:59 IST; verify any organiser changes.
-- Review and merge the worktree changes; deploy only after deciding private policy storage/access controls and the intended hosting environment.
+- Review and merge the worktree changes. The session-only public demo is hosted at https://coverage.eclipsn.com/dashboard through the existing tunnel; persistent private policy history still needs accounts, access controls and storage design. Public rail execution remains disabled.

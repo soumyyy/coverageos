@@ -26,6 +26,12 @@ recommendation, unclear/wrong-speaker/refusal handling, read-back confirmation a
 responses remain HITL at confidence 0.70. Direct Pine UAT authentication passes; 28 existing checkout/gate tests pass.
 No payment started. Evidence and staged handoff: `docs/round3/runs/2026-10-03-fallback.md`.
 
+4 Oct product research: the hosted dashboard now has five life and five health reference options with
+official sources, UIN/version checks, separate shortlists and quote checklists. Thirteen public PDFs
+captured; two ICICI captures and matching HDFC Life V03 wording remain incomplete. The uploaded Axis
+V05 is on the insurer's withdrawn list; a fresh quote is required for a new purchase. No personalised
+quote or underwriting obtained. See `docs/research/2026-10-04-life-health-options.md`.
+
 The wave plan below records the original scope; unfinished WhatsApp tasks are deferred, not current blockers.
 
 ## Architecture

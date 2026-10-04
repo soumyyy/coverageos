@@ -1,0 +1,247 @@
+[
+  {
+    "id": "axis-term-plus",
+    "kind": "policy",
+    "url": "https://www.axismaxlife.com/static-page/assets/homepage/STPP-Policy-Document.pdf",
+    "checked_at": "2026-10-04T07:05:09.031876+00:00",
+    "use": "reference_only",
+    "quote_obtained": false,
+    "status": "captured",
+    "sha256": "af710ff4ab03dd444d7e2aea793abbcc0d9a426c61719473712efe233a890f38",
+    "bytes": 800345,
+    "pages": 46,
+    "detected_uins": [
+      "104N132V01"
+    ],
+    "file": "axis-term-plus.pdf"
+  },
+  {
+    "id": "axis-term-plus-cis",
+    "kind": "cis",
+    "url": "https://www.axismaxlife.com/static-page/assets/homepage/STPP-CIS.pdf",
+    "checked_at": "2026-10-04T07:05:10.851009+00:00",
+    "use": "reference_only",
+    "quote_obtained": false,
+    "status": "captured",
+    "sha256": "6cea5f104d36743a631ac3a29e3df5a2419c8c67a8deb8c4cda62ba66beaef2a",
+    "bytes": 160072,
+    "pages": 5,
+    "detected_uins": [
+      "104B027V05",
+      "104B029V06",
+      "104B033V03",
+      "104N132V01"
+    ],
+    "file": "axis-term-plus-cis.pdf"
+  },
+  {
+    "id": "axis-term-plus-archived",
+    "kind": "policy",
+    "url": "https://www.axismaxlife.com/static-page/assets/homepage/104N127V05_Smart%20Term%20Plan%20Plus_Policy%20Document_Withdrawn.pdf",
+    "checked_at": "2026-10-04T07:05:12.084308+00:00",
+    "use": "reference_only",
+    "quote_obtained": false,
+    "status": "captured",
+    "sha256": "9e5763ff45960f3680b6ec3c9cca3928f9c8988b33b483998807d170d31306f0",
+    "bytes": 1183221,
+    "pages": 41,
+    "detected_uins": [
+      "104N127V05"
+    ],
+    "file": "axis-term-plus-archived.pdf"
+  },
+  {
+    "id": "sbi-shield-plus",
+    "kind": "policy",
+    "url": "https://www.sbilife.co.in/documents/d/sbil/policy-document-15",
+    "checked_at": "2026-10-04T07:05:13.513331+00:00",
+    "use": "reference_only",
+    "quote_obtained": false,
+    "status": "captured",
+    "sha256": "d68dde058962d0ba31e67ef09b68d1d31a9a5fede77964038e3f1025609c649b",
+    "bytes": 701101,
+    "pages": 44,
+    "detected_uins": [
+      "111B041V01",
+      "111N150V01"
+    ],
+    "file": "sbi-shield-plus.pdf"
+  },
+  {
+    "id": "sbi-shield-plus-cis",
+    "kind": "cis",
+    "url": "https://www.sbilife.co.in/documents/d/sbil/customer-information-sheet-cis-13",
+    "checked_at": "2026-10-04T07:05:14.922289+00:00",
+    "use": "reference_only",
+    "quote_obtained": false,
+    "status": "captured",
+    "sha256": "fb10bbbdd141f3b95a6a61323ed66a975ca25874de52b49f890ff06f66900033",
+    "bytes": 224498,
+    "pages": 4,
+    "detected_uins": [
+      "111N150V01"
+    ],
+    "file": "sbi-shield-plus-cis.pdf"
+  },
+  {
+    "id": "icici-pru-smart-plus",
+    "kind": "policy",
+    "url": "https://www.iciciprulife.com/content/dam/icicipru/download-centre/specimenpolicy/2026/ICICI_Pru_iProtect_Smart_Plus_Valid_from_10092026_to_till_date_UIN_105N205V06.pdf",
+    "checked_at": "2026-10-04T07:05:16.076359+00:00",
+    "use": "reference_only",
+    "quote_obtained": false,
+    "status": "unavailable",
+    "error_type": "HTTPError"
+  },
+  {
+    "id": "hdfc-life-supreme-plus",
+    "kind": "brochure",
+    "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/HDFC-Life-click-2-protect-supreme-plus.pdf",
+    "checked_at": "2026-10-04T07:05:17.290154+00:00",
+    "use": "reference_only",
+    "quote_obtained": false,
+    "status": "captured",
+    "sha256": "bae4950f7666def2c1760594ed07c4359338fdf851ae70f17fcd3c3f16bc41b2",
+    "bytes": 707878,
+    "pages": 32,
+    "detected_uins": [
+      "101B031V02",
+      "101B033V01",
+      "101B041V01",
+      "101N189V03"
+    ],
+    "file": "hdfc-life-supreme-plus.pdf"
+  },
+  {
+    "id": "hdfc-life-supreme-plus-wording",
+    "kind": "policy",
+    "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/customer-services/policy-documents-pdf/protection-live/hdfc-life-click-2-protect-supreme-plus.pdf",
+    "checked_at": "2026-10-04T07:05:18.558497+00:00",
+    "use": "reference_only",
+    "quote_obtained": false,
+    "status": "unavailable",
+    "error_type": "HTTPError"
+  },
+  {
+    "id": "lic-tech-term",
+    "kind": "policy",
+    "url": "https://originlic.licindia.in/documents/20121/1243736/Policy%2Bdocument_LIC%27s_New%2BTech-Term_V02.pdf/0880e486-f66a-4d65-6c4b-9bc45253de0e?t=1732264536744",
+    "checked_at": "2026-10-04T07:05:19.733201+00:00",
+    "use": "reference_only",
+    "quote_obtained": false,
+    "status": "captured",
+    "sha256": "4213f51e7cac8d8bcb89dc7088ae82091264b96822bc2bd54d7f6b8c9afdf8e9",
+    "bytes": 766479,
+    "pages": 15,
+    "detected_uins": [
+      "512N351V02"
+    ],
+    "file": "lic-tech-term.pdf"
+  },
+  {
+    "id": "care-supreme",
+    "kind": "policy",
+    "url": "https://cms.careinsurance.com/cms/public/uploads/download_center/care-supreme---policy-terms-&-conditions-(effective-from-29-april-2026).pdf",
+    "checked_at": "2026-10-04T07:05:21.157311+00:00",
+    "use": "reference_only",
+    "quote_obtained": false,
+    "status": "captured",
+    "sha256": "1f7647762f6c9654de6b4e28fbcb9e5f612c19c9c8756883f809176e539e01b6",
+    "bytes": 2223313,
+    "pages": 83,
+    "detected_uins": [
+      "CHIHLIP27061V032627"
+    ],
+    "file": "care-supreme.pdf"
+  },
+  {
+    "id": "care-supreme-cis",
+    "kind": "cis",
+    "url": "https://cms.careinsurance.com/cms/public/uploads/download_center/care-supreme---customer-information-sheet.pdf",
+    "checked_at": "2026-10-04T07:05:22.679479+00:00",
+    "use": "reference_only",
+    "quote_obtained": false,
+    "status": "captured",
+    "sha256": "0ee0258712855b181e9cb2d5b8a8b570dca270ef4c17d8620d2189ef63656dd7",
+    "bytes": 1975697,
+    "pages": 17,
+    "detected_uins": [
+      "CHIHLIP27061V032627"
+    ],
+    "file": "care-supreme-cis.pdf"
+  },
+  {
+    "id": "niva-reassure-3",
+    "kind": "policy",
+    "url": "https://transactions.nivabupa.com/pages/doc/policy_wording/ReAssure30_Policy_Wordings.pdf?v=1.5",
+    "checked_at": "2026-10-04T07:05:24.002947+00:00",
+    "use": "reference_only",
+    "quote_obtained": false,
+    "status": "captured",
+    "sha256": "e33a168ae932ad5be6a2b376232f366947b9f942826b61e1a6efd22162a0e505",
+    "bytes": 322481,
+    "pages": 62,
+    "detected_uins": [
+      "NBHHLIP26047V012526"
+    ],
+    "file": "niva-reassure-3.pdf"
+  },
+  {
+    "id": "star-super-star",
+    "kind": "policy",
+    "url": "https://d28c6jni2fmamz.cloudfront.net/Policy_Super_Star_V_3_80e5dd8988.pdf",
+    "checked_at": "2026-10-04T07:05:25.728037+00:00",
+    "use": "reference_only",
+    "quote_obtained": false,
+    "status": "captured",
+    "sha256": "9b9e4ae76ad54ed77449011b4357eb5cbaa3081d9dc83f88e9c91d65b816e609",
+    "bytes": 2653647,
+    "pages": 67,
+    "detected_uins": [
+      "SHAHLIP27049V022627"
+    ],
+    "file": "star-super-star.pdf"
+  },
+  {
+    "id": "star-super-star-cis",
+    "kind": "cis",
+    "url": "https://d28c6jni2fmamz.cloudfront.net/CIS_Super_Star_V_2_89eb6ddab6.pdf",
+    "checked_at": "2026-10-04T07:05:27.283554+00:00",
+    "use": "reference_only",
+    "quote_obtained": false,
+    "status": "captured",
+    "sha256": "2e00f24e049bf6df7516786774d2b65ea0e9f4ebfd38124a43b4f972e4fc64bd",
+    "bytes": 2074030,
+    "pages": 18,
+    "detected_uins": [
+      "SHAHLIP27049V022627"
+    ],
+    "file": "star-super-star-cis.pdf"
+  },
+  {
+    "id": "icici-elevate",
+    "kind": "policy",
+    "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate.pdf",
+    "checked_at": "2026-10-04T07:05:28.616966+00:00",
+    "use": "reference_only",
+    "quote_obtained": false,
+    "status": "unavailable",
+    "error_type": "HTTPError"
+  },
+  {
+    "id": "hdfc-optima-secure",
+    "kind": "policy",
+    "url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+    "checked_at": "2026-10-04T07:05:29.768887+00:00",
+    "use": "reference_only",
+    "quote_obtained": false,
+    "status": "captured",
+    "sha256": "195eb0499db969c6789472e7f87ef1c72da110e2a8c7761ecb5add378fe964c1",
+    "bytes": 925936,
+    "pages": 69,
+    "detected_uins": [
+      "HDFHLIP26058V082526"
+    ],
+    "file": "hdfc-optima-secure.pdf"
+  }
+]

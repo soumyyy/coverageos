@@ -1,0 +1,608 @@
+[
+  {
+    "id": "axis-term-plus",
+    "kind": "life",
+    "provider": "Axis Max Life",
+    "product": "Smart Term Plan Plus",
+    "uin": "104N132V01",
+    "product_url": "https://www.axismaxlife.com/term-insurance-plans/smart-term-plan-plus",
+    "checked_on": "2026-10-04",
+    "scope": "Variants must be quoted separately.",
+    "evidence_status": "wording_captured",
+    "notes": [
+      "The insurer lists earlier version 104N127V05 under withdrawn plans. Obtain a fresh illustration for a new purchase; earlier pricing is historical."
+    ],
+    "facts": [
+      {
+        "label": "Cover options",
+        "value": "Regular, return-of-premium, whole-life and income-protection variants are among the contract options.",
+        "pages": [
+          4
+        ],
+        "source": 0
+      },
+      {
+        "label": "Payment options",
+        "value": "Annual, half-yearly, quarterly, monthly or single payment; terms depend on the schedule.",
+        "pages": [
+          1
+        ],
+        "source": 1
+      },
+      {
+        "label": "Survival benefit",
+        "value": "Maturity refund applies only to specified variants; it is not a benefit of every variant.",
+        "pages": [
+          22
+        ],
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "label": "Policy wording",
+        "url": "https://www.axismaxlife.com/static-page/assets/homepage/STPP-Policy-Document.pdf",
+        "capture_status": "captured",
+        "sha256": "af710ff4ab03dd444d7e2aea793abbcc0d9a426c61719473712efe233a890f38",
+        "pages": 46,
+        "uin_verified_in_capture": true
+      },
+      {
+        "label": "Customer information sheet",
+        "url": "https://www.axismaxlife.com/static-page/assets/homepage/STPP-CIS.pdf",
+        "capture_status": "captured",
+        "sha256": "6cea5f104d36743a631ac3a29e3df5a2419c8c67a8deb8c4cda62ba66beaef2a",
+        "pages": 5,
+        "uin_verified_in_capture": true
+      }
+    ],
+    "personalised_premium": null,
+    "quote_obtained": false,
+    "final_offer_verified": false,
+    "new_business_availability_verified": false
+  },
+  {
+    "id": "sbi-shield-plus",
+    "kind": "life",
+    "provider": "SBI Life",
+    "product": "Smart Shield Plus",
+    "uin": "111N150V01",
+    "product_url": "https://www.sbilife.co.in/en/term-insurance/smart-shield-plus",
+    "checked_on": "2026-10-04",
+    "scope": "Pure risk term cover; option and term need selection.",
+    "evidence_status": "wording_captured",
+    "notes": [],
+    "facts": [
+      {
+        "label": "Cover options",
+        "value": "Level cover, increasing cover, or level cover with future proofing.",
+        "pages": [
+          1,
+          2
+        ],
+        "source": 1
+      },
+      {
+        "label": "Payment options",
+        "value": "Single, yearly, half-yearly or monthly, as shown in the schedule.",
+        "pages": [
+          1
+        ],
+        "source": 1
+      },
+      {
+        "label": "Survival benefit",
+        "value": "No maturity benefit payable at expiry.",
+        "pages": [
+          1
+        ],
+        "source": 1
+      }
+    ],
+    "sources": [
+      {
+        "label": "Policy wording",
+        "url": "https://www.sbilife.co.in/documents/d/sbil/policy-document-15",
+        "capture_status": "captured",
+        "sha256": "d68dde058962d0ba31e67ef09b68d1d31a9a5fede77964038e3f1025609c649b",
+        "pages": 44,
+        "uin_verified_in_capture": true
+      },
+      {
+        "label": "Customer information sheet",
+        "url": "https://www.sbilife.co.in/documents/d/sbil/customer-information-sheet-cis-13",
+        "capture_status": "captured",
+        "sha256": "fb10bbbdd141f3b95a6a61323ed66a975ca25874de52b49f890ff06f66900033",
+        "pages": 4,
+        "uin_verified_in_capture": true
+      }
+    ],
+    "personalised_premium": null,
+    "quote_obtained": false,
+    "final_offer_verified": false,
+    "new_business_availability_verified": false
+  },
+  {
+    "id": "lic-tech-term",
+    "kind": "life",
+    "provider": "LIC",
+    "product": "New Tech-Term",
+    "uin": "512N351V02",
+    "product_url": "https://originlic.licindia.in/lic-s-new-tech-term-954-512n351v01",
+    "checked_on": "2026-10-04",
+    "scope": "Level and increasing cover must use comparable sums and terms.",
+    "evidence_status": "wording_captured",
+    "notes": [],
+    "facts": [
+      {
+        "label": "Cover options",
+        "value": "Level or increasing sum assured; the increasing option follows a specified yearly schedule.",
+        "pages": [
+          6
+        ],
+        "source": 0
+      },
+      {
+        "label": "Payment options",
+        "value": "Single, regular or limited premium payment; selected terms appear in the schedule.",
+        "pages": [
+          4
+        ],
+        "source": 0
+      },
+      {
+        "label": "Survival benefit",
+        "value": "No maturity benefit on survival to expiry.",
+        "pages": [
+          7
+        ],
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "label": "Policy wording",
+        "url": "https://originlic.licindia.in/documents/20121/1243736/Policy%2Bdocument_LIC%27s_New%2BTech-Term_V02.pdf/0880e486-f66a-4d65-6c4b-9bc45253de0e?t=1732264536744",
+        "capture_status": "captured",
+        "sha256": "4213f51e7cac8d8bcb89dc7088ae82091264b96822bc2bd54d7f6b8c9afdf8e9",
+        "pages": 15,
+        "uin_verified_in_capture": true
+      }
+    ],
+    "personalised_premium": null,
+    "quote_obtained": false,
+    "final_offer_verified": false,
+    "new_business_availability_verified": false
+  },
+  {
+    "id": "hdfc-life-supreme-plus",
+    "kind": "life",
+    "provider": "HDFC Life",
+    "product": "Click 2 Protect Supreme Plus",
+    "uin": "101N189V03",
+    "product_url": "https://www.hdfclife.com/term-insurance-plans/click-2-protect-supreme-plus",
+    "checked_on": "2026-10-04",
+    "scope": "Brochure evidence only; obtain the matching V03 contract.",
+    "evidence_status": "brochure_captured",
+    "notes": [
+      "V03 brochure captured. A matching V03 policy wording has not been captured; older V02 wording must not supply its terms."
+    ],
+    "facts": [
+      {
+        "label": "Cover options",
+        "value": "Life, Life Plus and Life Goal options have different benefit structures.",
+        "pages": [
+          2,
+          3
+        ],
+        "source": 0
+      },
+      {
+        "label": "Payment options",
+        "value": "Single, regular or limited pay; permitted terms depend on option and eligibility.",
+        "pages": [
+          3
+        ],
+        "source": 0
+      },
+      {
+        "label": "Survival benefit",
+        "value": "Return of premium is an elected option for eligible variants, not an automatic refund.",
+        "pages": [
+          2,
+          7
+        ],
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "label": "Product brochure",
+        "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/HDFC-Life-click-2-protect-supreme-plus.pdf",
+        "capture_status": "captured",
+        "sha256": "bae4950f7666def2c1760594ed07c4359338fdf851ae70f17fcd3c3f16bc41b2",
+        "pages": 32,
+        "uin_verified_in_capture": true
+      }
+    ],
+    "personalised_premium": null,
+    "quote_obtained": false,
+    "final_offer_verified": false,
+    "new_business_availability_verified": false
+  },
+  {
+    "id": "icici-pru-smart-plus",
+    "kind": "life",
+    "provider": "ICICI Prudential Life",
+    "product": "iProtect Smart Plus",
+    "uin": "105N205V07",
+    "product_url": "https://www.iciciprulife.com/term-insurance-plans/iprotect-smart-plus-term-plan.html",
+    "checked_on": "2026-10-04",
+    "scope": "Contract-version check remains open.",
+    "evidence_status": "verification_pending",
+    "notes": [
+      "Official download index lists V07 from 11 September 2026. Its link has a V06 filename and direct download was rejected. Do not infer the contract version from the filename."
+    ],
+    "facts": [
+      {
+        "label": "Contract version",
+        "value": "V07 is listed in the official index; UIN inside a captured matching PDF is not verified.",
+        "pages": [],
+        "source": 1
+      }
+    ],
+    "sources": [
+      {
+        "label": "Policy wording",
+        "url": "https://www.iciciprulife.com/content/dam/icicipru/download-centre/specimenpolicy/2026/ICICI_Pru_iProtect_Smart_Plus_Valid_from_10092026_to_till_date_UIN_105N205V06.pdf",
+        "capture_status": "unavailable",
+        "sha256": null,
+        "pages": null,
+        "uin_verified_in_capture": false
+      },
+      {
+        "label": "Official version index",
+        "url": "https://www.iciciprulife.com/services/download-centre.html",
+        "capture_status": "web_index_read",
+        "sha256": null,
+        "pages": null,
+        "uin_verified_in_capture": false
+      }
+    ],
+    "personalised_premium": null,
+    "quote_obtained": false,
+    "final_offer_verified": false,
+    "new_business_availability_verified": false
+  },
+  {
+    "id": "hdfc-optima-secure",
+    "kind": "health",
+    "provider": "HDFC ERGO",
+    "product": "my:Optima Secure",
+    "uin": "HDFHLIP26058V082526",
+    "product_url": "https://www.hdfcergo.com/health-insurance/optima-secure",
+    "checked_on": "2026-10-04",
+    "scope": "Secure reference; other variants and options change limits.",
+    "evidence_status": "wording_captured",
+    "notes": [
+      "Official wording index applies this version to policies starting from 2 April 2026. Confirm the selected plan and schedule."
+    ],
+    "facts": [
+      {
+        "label": "Room eligibility",
+        "value": "At actuals unless the schedule specifies otherwise; room-modification options may restrict it.",
+        "pages": [
+          11,
+          26
+        ],
+        "source": 0
+      },
+      {
+        "label": "Cost sharing",
+        "value": "An aggregate deductible applies when specified in the schedule. Hospital acceptance still needs checking.",
+        "pages": [
+          19
+        ],
+        "source": 0
+      },
+      {
+        "label": "Waiting periods",
+        "value": "Base PED wait is 36 months; optional reductions to 24 or 12 months require selection.",
+        "pages": [
+          26
+        ],
+        "source": 0
+      },
+      {
+        "label": "Restoration",
+        "value": "100% base sum added after qualifying exhaustion; once yearly unless the schedule specifies unlimited times.",
+        "pages": [
+          18,
+          19
+        ],
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "label": "Policy wording",
+        "url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+        "capture_status": "captured",
+        "sha256": "195eb0499db969c6789472e7f87ef1c72da110e2a8c7761ecb5add378fe964c1",
+        "pages": 69,
+        "uin_verified_in_capture": true
+      }
+    ],
+    "personalised_premium": null,
+    "quote_obtained": false,
+    "final_offer_verified": false,
+    "new_business_availability_verified": false
+  },
+  {
+    "id": "care-supreme",
+    "kind": "health",
+    "provider": "Care Health Insurance",
+    "product": "Care Supreme",
+    "uin": "CHIHLIP27061V032627",
+    "product_url": "https://www.careinsurance.com/product/care-supreme",
+    "checked_on": "2026-10-04",
+    "scope": "Standard reference; optional selections change cost sharing.",
+    "evidence_status": "wording_captured",
+    "notes": [
+      "Wording index identifies this version as effective from 29 April 2026. Select the precise variant and optional covers."
+    ],
+    "facts": [
+      {
+        "label": "Room eligibility",
+        "value": "No room/ICU limit in the CIS; optional modification restricts to twin-sharing or single private.",
+        "pages": [
+          11,
+          4
+        ],
+        "source": 1
+      },
+      {
+        "label": "Cost sharing",
+        "value": "Optional Smart Select adds 20% copay outside its listed hospitals. Other optional copays may apply.",
+        "pages": [
+          4
+        ],
+        "source": 1
+      },
+      {
+        "label": "Waiting periods",
+        "value": "30-day initial, 24-month named-ailment and 36-month PED waits; exceptions and optional reductions apply.",
+        "pages": [
+          11
+        ],
+        "source": 1
+      },
+      {
+        "label": "Restoration",
+        "value": "Unlimited automatic recharge of base sum insured for same or unrelated illness, subject to wording.",
+        "pages": [
+          3
+        ],
+        "source": 1
+      }
+    ],
+    "sources": [
+      {
+        "label": "Policy wording",
+        "url": "https://cms.careinsurance.com/cms/public/uploads/download_center/care-supreme---policy-terms-&-conditions-(effective-from-29-april-2026).pdf",
+        "capture_status": "captured",
+        "sha256": "1f7647762f6c9654de6b4e28fbcb9e5f612c19c9c8756883f809176e539e01b6",
+        "pages": 83,
+        "uin_verified_in_capture": true
+      },
+      {
+        "label": "Customer information sheet",
+        "url": "https://cms.careinsurance.com/cms/public/uploads/download_center/care-supreme---customer-information-sheet.pdf",
+        "capture_status": "captured",
+        "sha256": "0ee0258712855b181e9cb2d5b8a8b570dca270ef4c17d8620d2189ef63656dd7",
+        "pages": 17,
+        "uin_verified_in_capture": true
+      }
+    ],
+    "personalised_premium": null,
+    "quote_obtained": false,
+    "final_offer_verified": false,
+    "new_business_availability_verified": false
+  },
+  {
+    "id": "niva-reassure-3",
+    "kind": "health",
+    "provider": "Niva Bupa",
+    "product": "ReAssure 3.0",
+    "uin": "NBHHLIP26047V012526",
+    "product_url": "https://www.nivabupa.com/family-health-insurance-plans/reassurev3-insurance.html",
+    "checked_on": "2026-10-04",
+    "scope": "Classic, Select, Elite and Black need separate evaluation.",
+    "evidence_status": "wording_captured",
+    "notes": [],
+    "facts": [
+      {
+        "label": "Room eligibility",
+        "value": "Room category and the chosen variant determine claim cost sharing.",
+        "pages": [
+          6,
+          62
+        ],
+        "source": 0
+      },
+      {
+        "label": "Cost sharing",
+        "value": "Classic room-category copay ranges 0–50%; Select 0–40%; Elite 0–20%. Additional selected options may apply.",
+        "pages": [
+          62
+        ],
+        "source": 0
+      },
+      {
+        "label": "Waiting periods",
+        "value": "Base PED wait is 36 months; listed conditions have a 24-month wait, with specified exceptions.",
+        "pages": [
+          30
+        ],
+        "source": 0
+      },
+      {
+        "label": "Restoration",
+        "value": "First paid claim activates ReAssure Forever; a single claim under it is capped at base sum insured.",
+        "pages": [
+          7,
+          8
+        ],
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "label": "Policy wording",
+        "url": "https://transactions.nivabupa.com/pages/doc/policy_wording/ReAssure30_Policy_Wordings.pdf?v=1.5",
+        "capture_status": "captured",
+        "sha256": "e33a168ae932ad5be6a2b376232f366947b9f942826b61e1a6efd22162a0e505",
+        "pages": 62,
+        "uin_verified_in_capture": true
+      }
+    ],
+    "personalised_premium": null,
+    "quote_obtained": false,
+    "final_offer_verified": false,
+    "new_business_availability_verified": false
+  },
+  {
+    "id": "star-super-star",
+    "kind": "health",
+    "provider": "Star Health",
+    "product": "Super Star",
+    "uin": "SHAHLIP27049V022627",
+    "product_url": "https://www.starhealth.in/health-insurance/super-star/",
+    "checked_on": "2026-10-04",
+    "scope": "Reference includes the impact of optional network and room covers.",
+    "evidence_status": "wording_captured",
+    "notes": [],
+    "facts": [
+      {
+        "label": "Room eligibility",
+        "value": "Any room under base inpatient cover; optional room modifications can narrow eligibility.",
+        "pages": [
+          10,
+          31
+        ],
+        "source": 0
+      },
+      {
+        "label": "Cost sharing",
+        "value": "Optional Smart Network adds 15% copay outside its list, except accidents; voluntary copay may also apply.",
+        "pages": [
+          22,
+          23
+        ],
+        "source": 0
+      },
+      {
+        "label": "Waiting periods",
+        "value": "Base PED wait is 36 months of continuous coverage; eligibility for reductions must be checked.",
+        "pages": [
+          34
+        ],
+        "source": 0
+      },
+      {
+        "label": "Restoration",
+        "value": "Unlimited restorations up to 100% each time for subsequent hospitalisations, subject to conditions.",
+        "pages": [
+          13
+        ],
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "label": "Policy wording",
+        "url": "https://d28c6jni2fmamz.cloudfront.net/Policy_Super_Star_V_3_80e5dd8988.pdf",
+        "capture_status": "captured",
+        "sha256": "9b9e4ae76ad54ed77449011b4357eb5cbaa3081d9dc83f88e9c91d65b816e609",
+        "pages": 67,
+        "uin_verified_in_capture": true
+      },
+      {
+        "label": "Customer information sheet",
+        "url": "https://d28c6jni2fmamz.cloudfront.net/CIS_Super_Star_V_2_89eb6ddab6.pdf",
+        "capture_status": "captured",
+        "sha256": "2e00f24e049bf6df7516786774d2b65ea0e9f4ebfd38124a43b4f972e4fc64bd",
+        "pages": 18,
+        "uin_verified_in_capture": true
+      }
+    ],
+    "personalised_premium": null,
+    "quote_obtained": false,
+    "final_offer_verified": false,
+    "new_business_availability_verified": false
+  },
+  {
+    "id": "icici-elevate",
+    "kind": "health",
+    "provider": "ICICI Lombard",
+    "product": "Elevate",
+    "uin": "ICIHLIP27057V062627",
+    "product_url": "https://www.icicilombard.com/health-insurance/elevate-health-policy",
+    "checked_on": "2026-10-04",
+    "scope": "Public indexed wording; direct capture remains incomplete.",
+    "evidence_status": "verification_pending",
+    "notes": [
+      "Indexed official PDF shows V06, but direct capture was rejected. Reconfirm the document and selected options before relying on these reference facts."
+    ],
+    "facts": [
+      {
+        "label": "Room eligibility",
+        "value": "Base limit is single private AC room; higher room categories may cause proportionate deductions.",
+        "pages": [
+          11,
+          12
+        ],
+        "source": 0
+      },
+      {
+        "label": "Cost sharing",
+        "value": "Voluntary copay is an optional cover. The selected schedule must establish the applicable percentage.",
+        "pages": [
+          53
+        ],
+        "source": 0
+      },
+      {
+        "label": "Waiting periods",
+        "value": "Base PED wait is 36 months; listed-condition wait is 24 months, subject to exceptions.",
+        "pages": [
+          83,
+          84
+        ],
+        "source": 0
+      },
+      {
+        "label": "Restoration",
+        "value": "Reset does not trigger on the first claim and is unavailable with unlimited sum insured.",
+        "pages": [
+          16
+        ],
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "label": "Policy wording",
+        "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate.pdf",
+        "capture_status": "web_index_read_direct_capture_rejected",
+        "sha256": null,
+        "pages": null,
+        "uin_verified_in_capture": false
+      }
+    ],
+    "personalised_premium": null,
+    "quote_obtained": false,
+    "final_offer_verified": false,
+    "new_business_availability_verified": false
+  }
+]

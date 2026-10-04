@@ -2,6 +2,12 @@
 
 import Link from "next/link";
 import { ChangeEvent, useEffect, useRef, useState } from "react";
+import { PolicyOptions } from "./policy-options";
+import {
+  axisWithdrawalSource,
+  isWithdrawnAxisVersion,
+  policyOptions,
+} from "../lib/policy-options";
 
 type Kind = "life" | "health";
 type Fact = { value: string; page: number | null; status?: string };
@@ -121,8 +127,16 @@ function sampleDoc(kind: Kind): Document {
   };
 }
 
-export function OnboardingApp({ personal = false }: { personal?: boolean }) {
+export function OnboardingApp({
+  personal = false,
+  explore = false,
+}: {
+  personal?: boolean;
+  explore?: boolean;
+}) {
   const [isPersonal, setIsPersonal] = useState(personal);
+  const [showOptions, setShowOptions] = useState(explore);
+  const [shortlisted, setShortlisted] = useState<string[]>([]);
   const [step, setStep] = useState(0);
   const [kind, setKind] = useState<Kind>("life");
   const [docs, setDocs] = useState<Document[]>([]);
@@ -135,16 +149,16 @@ export function OnboardingApp({ personal = false }: { personal?: boolean }) {
   const [savedDecision, setSavedDecision] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const previousStage = useRef(`${step}:${kind}`);
+  const previousStage = useRef(`${step}:${kind}:${showOptions}`);
   const blobs = useRef<string[]>([]);
   useEffect(() => () => blobs.current.forEach(URL.revokeObjectURL), []);
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (previousStage.current !== `${step}:${kind}`) {
+    if (previousStage.current !== `${step}:${kind}:${showOptions}`) {
       heading.current?.focus({ preventScroll: true });
-      previousStage.current = `${step}:${kind}`;
+      previousStage.current = `${step}:${kind}:${showOptions}`;
     }
-  }, [step, kind]);
+  }, [step, kind, showOptions]);
   const active = docs.filter((doc) => doc.kind === kind);
   const reviewed = active.length > 0 && active.every((doc) => doc.confirmed);
   const selected = active.find((doc) => doc.id === chosen);
@@ -164,6 +178,7 @@ export function OnboardingApp({ personal = false }: { personal?: boolean }) {
     if (index >= 2 && !active.length) return;
     if (index >= 3 && !reviewed) return;
     setStep(index);
+    setShowOptions(false);
     setError("");
   }
   function addSample() {
@@ -286,6 +301,9 @@ export function OnboardingApp({ personal = false }: { personal?: boolean }) {
       payment_authorized: false,
       preferred_document: chosen || null,
       purpose: "Reviewed comparison, not a final offer or payment approval",
+      reference_shortlist: policyOptions.filter(
+        (option) => option.kind === kind && shortlisted.includes(option.id),
+      ),
       documents: active.map(
         ({ id, document_type, fields, confirmed, sample, sha256 }) => ({
           id,
@@ -336,8 +354,8 @@ export function OnboardingApp({ personal = false }: { personal?: boolean }) {
           {steps.map((label, index) => (
             <button
               key={label}
-              className={`onboard-nav ${step === index ? "current" : ""}`}
-              aria-current={step === index ? "step" : undefined}
+              className={`onboard-nav ${!showOptions && step === index ? "current" : ""}`}
+              aria-current={!showOptions && step === index ? "step" : undefined}
               disabled={
                 (index >= 2 && !active.length) || (index >= 3 && !reviewed)
               }
@@ -348,6 +366,17 @@ export function OnboardingApp({ personal = false }: { personal?: boolean }) {
               <i>{index < step ? "✓" : ""}</i>
             </button>
           ))}
+          <button
+            className={`onboard-nav ${showOptions ? "current" : ""}`}
+            aria-label="Explore insurer options"
+            aria-current={showOptions ? "page" : undefined}
+            onClick={() => {
+              setShowOptions(true);
+              setError("");
+            }}
+          >
+            <span>↗</span> Explore insurer options
+          </button>
         </nav>
         <div className="onboard-sidebar-bottom">
           <p>
@@ -365,7 +394,8 @@ export function OnboardingApp({ personal = false }: { personal?: boolean }) {
         <header className="onboard-topbar">
           <span>
             {isPersonal ? "Your cover" : "Household workspace"}{" "}
-            <span className="onboard-topbar-divider">/</span> {steps[step]}
+            <span className="onboard-topbar-divider">/</span>{" "}
+            {showOptions ? "Insurer options" : steps[step]}
           </span>
           <button
             className="onboard-view-toggle"
@@ -377,12 +407,19 @@ export function OnboardingApp({ personal = false }: { personal?: boolean }) {
         <main id="onboard-main" className="onboard-main">
           <div className="onboard-heading">
             <div className="eyebrow">
-              STEP {step + 1} OF 5 · {kind.toUpperCase()} INSURANCE
+              {showOptions
+                ? "OFFICIAL PRODUCT REFERENCES"
+                : `STEP ${step + 1} OF 5`}{" "}
+              · {kind.toUpperCase()} INSURANCE
             </div>
             <h1 ref={heading} tabIndex={-1}>
-              {titles[step]}
+              {showOptions ? "Find options worth asking about." : titles[step]}
             </h1>
-            <p>{descriptions[step]}</p>
+            <p>
+              {showOptions
+                ? "Explore product terms, check the evidence, and shortlist for comparable quotes."
+                : descriptions[step]}
+            </p>
           </div>
           <div
             className="onboard-type-switch"
@@ -408,7 +445,35 @@ export function OnboardingApp({ personal = false }: { personal?: boolean }) {
               {error}
             </div>
           )}
-          {step === 0 && (
+          {showOptions && (
+            <PolicyOptions
+              kind={kind}
+              shortlisted={shortlisted}
+              onShortlist={setShortlisted}
+              onBack={() => setShowOptions(false)}
+            />
+          )}
+          {!showOptions &&
+            active.some((doc) =>
+              isWithdrawnAxisVersion(doc.fields.uin?.value),
+            ) &&
+            (step === 2 || step === 3 || step === 4) && (
+              <div
+                className="onboard-notice policy-version-warning"
+                role="note"
+              >
+                <strong>This document uses a withdrawn product version.</strong>{" "}
+                Axis Max Life lists 104N127V05 under withdrawn plans. Its
+                current Smart Term Plan Plus contract uses 104N132V01. Retain
+                this document as historical evidence and obtain a fresh quote
+                for a new purchase. This finding does not establish the status
+                of an existing issued policy.{" "}
+                <a href={axisWithdrawalSource} target="_blank" rel="noreferrer">
+                  Check the insurer’s version list ↗
+                </a>
+              </div>
+            )}
+          {!showOptions && step === 0 && (
             <div className="onboard-intro-grid">
               <section className="onboard-card onboard-intro">
                 <span className="eyebrow">
@@ -480,7 +545,7 @@ export function OnboardingApp({ personal = false }: { personal?: boolean }) {
               </aside>
             </div>
           )}
-          {step === 1 && (
+          {!showOptions && step === 1 && (
             <div className="onboard-document-grid">
               <section className="onboard-card">
                 <div className="onboard-upload-icon">↑</div>
@@ -579,7 +644,7 @@ export function OnboardingApp({ personal = false }: { personal?: boolean }) {
               </section>
             </div>
           )}
-          {step === 2 && (
+          {!showOptions && step === 2 && (
             <>
               <div className="onboard-notice">
                 Extracted fields are a starting point. Blank fields mean
@@ -670,8 +735,20 @@ export function OnboardingApp({ personal = false }: { personal?: boolean }) {
               </section>
             </>
           )}
-          {step === 3 && (
+          {!showOptions && step === 3 && (
             <>
+              <div className="policy-explore-invite">
+                <p>
+                  Need an alternative? Explore official {kind} product
+                  references, then request a quote on the same basis.
+                </p>
+                <button
+                  className="button secondary"
+                  onClick={() => setShowOptions(true)}
+                >
+                  Explore insurer options →
+                </button>
+              </div>
               <div className="onboard-comparison-heading">
                 <h2>
                   {kind === "life"
@@ -800,7 +877,7 @@ export function OnboardingApp({ personal = false }: { personal?: boolean }) {
               </div>
             </>
           )}
-          {step === 4 && (
+          {!showOptions && step === 4 && (
             <div className="onboard-next-grid">
               <section className="onboard-card">
                 <span className="eyebrow">YOUR FOLLOW-UP OPTION</span>
@@ -812,7 +889,8 @@ export function OnboardingApp({ personal = false }: { personal?: boolean }) {
                 </p>
                 <div className="onboard-final-summary">
                   <span>
-                    Cover<strong>{money(selected?.fields.cover?.value)}</strong>
+                    Cover
+                    <strong>{money(selected?.fields.cover?.value)}</strong>
                   </span>
                   <span>
                     First year
