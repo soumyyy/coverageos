@@ -1,0 +1,10 @@
+# raw recordings, renders and tool caches stay local
+footage/
+renders/
+snapshots/
+capture/
+audio/scratch/
+.hyperframes/frame-packets/
+node_modules/
+.media/audio/
+.media/images/
