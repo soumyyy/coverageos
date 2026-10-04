@@ -5,6 +5,7 @@ Product demo: https://coverage.eclipsn.com/dashboard · [policyholder view](http
 This package is ready for review, not a claim that the competition requirements are complete. The external dashboard is hosted; the platform connector path and required human evaluations are still blocked or unrun. No submission has been sent.
 
 - [100-word story](story.md): describes implemented functionality and explicitly limits the technical payment rehearsal.
+- [Submission answers draft](answers-draft.md): a named-person story, decision-ledger worksheet, connector inventory, two eligible partner-capability proposals, provisional rail scores, ten eval summaries and the actual prompt/testing history. Pending recording details are explicit; Claude owns platform recording.
 - [Evidence and status](evidence-and-status.md): what can be shown, what cannot be claimed, connector inventory and capability requests.
 - Own-app recording (local, synthetic): `data/demos/coverage-ui-walkthrough.mp4` (28 seconds); verification report `data/demos/ui-verification.json`.
 - [Recording and handoff](recording-and-handoff.md): exact sequence for the UI recording, platform recording and human UAT checkout.
