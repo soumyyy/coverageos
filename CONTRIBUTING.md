@@ -5,10 +5,10 @@ Two people, each with AI agents. These rules keep `master` green and stop us col
 ## Branches and worktrees
 
 - `master` is always green (`make test` passes). **Nobody commits to it directly.** Everything lands through a pull request.
-- One section = one branch = one worktree. Branch name `sec/S04-continuity`; worktree **outside** the repo folder:
+- One section = one branch = one worktree. Branch name `sec/S04-continuity`; worktrees inside the main `CoverageOS/.worktrees/` folder (gitignored):
   ```
   git fetch origin
-  git worktree add ../cos-S04 -b sec/S04-continuity origin/master
+  git worktree add .worktrees/S04 -b sec/S04-continuity origin/master
   ```
 - Claim the section in `tasks/todo.md` (your name, status) and push that one-line change to `master` through a tiny PR first, so the other person sees it.
 - A section edits only the paths it owns (master spec §9). A shared contract change is its own small PR (`contracts/<change>`): edit `services/core/app/contracts`, run `make contracts`, commit the regenerated `packages/contracts` files, and tell the other person.
@@ -25,7 +25,7 @@ Two people, each with AI agents. These rules keep `master` green and stop us col
 ## Merging
 
 - The other person (or the review agent, for solo hours) reviews the PR. **Squash-merge or fast-forward**, so `master` history stays linear and readable.
-- After merge: delete the remote branch, then `git worktree remove ../cos-S04` and `git branch -d sec/S04-continuity`.
+- After merge: delete the remote branch, then `git worktree remove .worktrees/S04` and `git branch -d sec/S04-continuity`.
 - Rebase your branch on `origin/master` before opening the PR. Never force-push `master`.
 
 ## Commits

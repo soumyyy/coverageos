@@ -29,6 +29,12 @@ the returned page count. Unrecognised layouts do not acquire sample benefits.
 
 ## Run the connected local workspace
 
+The UI branch lives at `CoverageOS/.worktrees/r3-ui`; the main CoverageOS
+checkout stays on `master` until the PR is reviewed. Run the commands below from
+that UI worktree. Claude’s trailer worktree lives beside it inside `.worktrees/`. The completed
+handoff checkout was removed; its commits and branch remain in Git. A temporary `cos-r3-trailer` symlink supports Claude's active
+recording; its source and captured files are preserved.
+
 ```sh
 pnpm install --frozen-lockfile
 python3 scripts/dev-rails.py --mode fallback_checkout
