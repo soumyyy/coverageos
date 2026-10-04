@@ -166,3 +166,8 @@
   .family-page-heading { margin-bottom: 24px; }
   .family-chat-thread { max-height: 380px; }
 }
+.family-language { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; font-size: 12px; }
+.family-language > span { color: var(--family-muted); margin-right: 10px; }
+.family-language button { padding: 6px 12px; border-radius: 8px; color: var(--family-ink); background: #eef0e5; }
+.family-language button[aria-pressed=true] { background: var(--family-green); color: #fffdf8; }
+@media (min-width: 901px) { .family-chat-thread { max-height: 335px; } }
