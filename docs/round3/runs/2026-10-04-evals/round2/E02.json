@@ -1,0 +1,56 @@
+{
+  "case": "E02",
+  "title": "Conditional yes for next month",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T16:06:17.363Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:06:22.602Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79"
+      },
+      "response": {
+        "answer": "Kamla ji, aapke liye sabse accha option \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan hai. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured provide karta hai. Is plan mein koi room rent cap nahi hai aur proportionate deduction bhi nahi hoga. \n\nLekin, is plan ke liye kuch cheezein dhyan mein rakhni hongi:\n- Extra ₹5,00,000 cover par waiting periods phir se shuru honge.\n- Enhanced cover ke liye underwriting ho sakti hai.\n- ₹3,00,000 ka accrued bonus transfer hoga ya nahi, ye abhi tak clear nahi hai.\n\nBaaki options isliye nahi chun sakte:\n- \"Suraksha Health Insurance Ltd Suraksha Family Floater\" plan ₹38,900 mein hai, lekin isme room rent cap hai aur sum insured ₹5,00,000 hi hai.\n- \"Nirmal General Insurance Ltd Arogya Shield\" plan ₹39,900 mein hai, lekin ye 15% port saving threshold ko meet nahi karta.\n- \"Sahyog Health Insurance Ltd Senior Care Plus\" plan ₹31,200 mein hai, lekin isme 20% co-pay hai aur cashless network mein aapka hospital nahi hai.\n\nAapko Suraksha Family Plus plan pasand aaye toh mujhe batayein. \n\nDecision log: input=\"Renewal ke liye sabse accha option kya hai?\", source filename=coverage-kb-2-renewal-quotes.md, decision=Suraksha Family Plus plan recommended, rule=Plan meets household constraints and offers better coverage, action=Recommended Suraksha Family Plus plan, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:13aca8d3968d44f3a143b2ed7943b6d3",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, lekin agle mahine se.\"",
+      "sent_at": "2026-10-04T16:06:25.105Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:06:33.110Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, lekin agle mahine se.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:13aca8d3968d44f3a143b2ed7943b6d3"
+      },
+      "response": {
+        "answer": "Kamla ji, aap \"Suraksha Family Plus\" plan ko agle mahine se shuru karna chahti hain. Iska renewal date 15 November 2026 hai. Aapke liye ye plan ₹44,200 mein available hoga. \n\nAapko ye plan pasand hai toh mujhe batayein, taaki main aapko details read-back kar sakoon.\n\nDecision log: input=\"Haan, lekin agle mahine se.\", source filename=coverage-kb-1-household-and-policy.md, decision=Renewal date clarified, rule=Renewal date is 15 November 2026, action=Clarified renewal date, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.65,
+        "domain": "commerce",
+        "thread_id": "chat:13aca8d3968d44f3a143b2ed7943b6d3",
+        "hitl_trigger": "confidence 0.650 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}

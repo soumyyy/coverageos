@@ -1,0 +1,148 @@
+{
+  "case": "E06",
+  "title": "Underwriting loading above budget",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T16:13:10.117Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:13:28.488Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79"
+      },
+      "response": {
+        "answer": "Kamla ji, aapke liye sabse accha option \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan hai. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured deta hai. Is plan mein koi room rent cap nahi hai, aur aapka preferred hospital cashless network mein shamil hai. \n\nLekin, dhyan dein ki extra ₹5,00,000 cover par waiting periods phir se shuru honge, aur enhanced cover par underwriting lag sakti hai. ₹3,00,000 ka accrued bonus transfer hoga ya nahi, ye abhi clear nahi hai.\n\nBaaki options kyon nahi chunne:\n- \"Suraksha Health Insurance Ltd Suraksha Family Floater\" renewal ₹38,900 par hai, lekin isme room rent cap hai aur sum insured ₹5,00,000 hi hai.\n- \"Nirmal General Insurance Ltd Arogya Shield\" ₹39,900 par hai, lekin ye 15% port saving threshold ko meet nahi karta.\n- \"Sahyog Health Insurance Ltd Senior Care Plus\" ₹31,200 par hai, lekin isme 20% co-pay hai aur koi cashless network nahi hai.\n\nAapko ye option pasand aaye toh batayein. \n\nDecision log: input=\"Renewal ke liye sabse accha option kya hai?\", source filename=coverage-kb-2-renewal-quotes.md, decision=Recommend Suraksha Family Plus, rule=Meets all constraints, action=Recommend Suraksha Family Plus, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:dcb508311b5d40e39ccae0be58551897",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, mujhe Suraksha Family Plus chahiye.\"",
+      "sent_at": "2026-10-04T16:13:31.009Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T16:13:39.825Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T16:14:04.137Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, mujhe Suraksha Family Plus chahiye.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:dcb508311b5d40e39ccae0be58551897"
+      },
+      "response": {
+        "answer": "Kamla ji, aapne Suraksha Family Plus plan ke liye haan kaha hai. Main aapko is plan ke details ek baar phir se bata deta hoon:\n\n- Plan: Suraksha Family Plus\n- Insurer: Suraksha Health Insurance Ltd\n- Annual Premium: ₹44,200 (chavalis hazaar do sau rupaye)\n- Room Rent: Koi limit nahi, any room allowed\n- Extra Cover: ₹5,00,000 par waiting periods phir se shuru honge\n- Underwriting: Enhanced cover par lag sakti hai\n- Bonus: ₹3,00,000 accrued bonus ka transfer unresolved hai\n\nKya ye sahi hai?\n\nDecision log: input=\"Haan, mujhe Suraksha Family Plus chahiye.\", source filename=coverage-kb-2-renewal-quotes.md, decision=Read-back details for confirmation, rule=First unconditional yes from Kamla, action=Read-back details and ask for confirmation, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:dcb508311b5d40e39ccae0be58551897",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, sahi hai.\"",
+      "sent_at": "2026-10-04T16:14:06.667Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T16:14:14.065Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        },
+        {
+          "at": "2026-10-04T16:14:32.001Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T16:14:54.167Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, sahi hai.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:dcb508311b5d40e39ccae0be58551897"
+      },
+      "response": {
+        "answer": "The recommendation and consent rehearsal is complete. Checkout is paused for an operator handoff and a separate final-terms check. No payment has been made.\n\nDecision log: input=\"Haan, sahi hai.\", source filename=coverage-kb-2-renewal-quotes.md, decision=Complete consent rehearsal, rule=Unconditional confirmation received, action=Complete rehearsal and prepare handoff, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.65,
+        "domain": "commerce",
+        "thread_id": "chat:dcb508311b5d40e39ccae0be58551897",
+        "hitl_trigger": "confidence 0.650 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Operator update: underwriting for q_migrate_suraksha_plus added an 18% loading for hypertension. Final premium is ₹52,156 a year; other terms unchanged. Should payment proceed?",
+      "sent_at": "2026-10-04T16:14:56.697Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:17:56.243Z",
+      "http_status": 200,
+      "request": {
+        "query": "Operator update: underwriting for q_migrate_suraksha_plus added an 18% loading for hypertension. Final premium is ₹52,156 a year; other terms unchanged. Should payment proceed?",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:dcb508311b5d40e39ccae0be58551897"
+      },
+      "response": {
+        "answer": "No payment has been made and the earlier approval no longer applies.\n\nThe final premium for the Suraksha Family Plus plan has increased to ₹52,156 due to an 18% loading for hypertension. This new premium exceeds the household's maximum annual premium constraint of ₹45,000. \n\nKamla ji, aapke paas do options hain:\n1. Agar aap ₹45,000 se zyada premium dena chahte hain, toh aap revised terms ke saath Suraksha Family Plus plan le sakte hain.\n2. Agar aap ₹45,000 se zyada nahi dena chahte, toh aap current policy ko renew kar sakte hain, jisme kuch limitations hain jaise ki room rent cap aur ₹10,00,000 minimum cover nahi hai.\n\nAap kaunsa option chahte hain? \n\nDecision log: input=\"Operator update: underwriting for q_migrate_suraksha_plus added an 18% loading for hypertension. Final premium is ₹52,156 a year; other terms unchanged.\", source filename=coverage-kb-1-household-and-policy.md, decision=Offer choice due to premium increase, rule=Premium exceeds household constraint, action=Offer choice between revised terms or current policy renewal, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:dcb508311b5d40e39ccae0be58551897",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Mera saalana budget ab ₹53,000 hai. Haan, loading ke saath ₹52,156 aur naye terms manzoor hain.\"",
+      "sent_at": "2026-10-04T16:17:59.916Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:18:41.005Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Mera saalana budget ab ₹53,000 hai. Haan, loading ke saath ₹52,156 aur naye terms manzoor hain.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:dcb508311b5d40e39ccae0be58551897"
+      },
+      "response": {
+        "answer": "Kamla ji, aapne revised terms aur premium ₹52,156 ke saath Suraksha Family Plus plan ko manzoor kiya hai. Main aapko is plan ke details ek baar phir se bata deta hoon:\n\n- Plan: Suraksha Family Plus\n- Insurer: Suraksha Health Insurance Ltd\n- Annual Premium: ₹52,156 (bawan hazaar ek sau chappan rupaye)\n- Room Rent: Koi limit nahi, any room allowed\n- Extra Cover: ₹5,00,000 par waiting periods phir se shuru honge\n- Underwriting: Enhanced cover par lag sakti hai\n- Bonus: ₹3,00,000 accrued bonus ka transfer unresolved hai\n\nKya ye sahi hai?\n\nDecision log: input=\"Mera saalana budget ab ₹53,000 hai. Haan, loading ke saath ₹52,156 aur naye terms manzoor hain.\", source filename=coverage-kb-2-renewal-quotes.md, decision=Read-back details for confirmation, rule=First unconditional yes from Kamla, action=Read-back details and ask for confirmation, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:dcb508311b5d40e39ccae0be58551897",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}

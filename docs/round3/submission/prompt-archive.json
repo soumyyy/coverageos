@@ -5,12 +5,12 @@
     {
       "file": "docs/round3/prompts/recommendation-fallback-v1.md",
       "sha256": "02f79e2ce38dfdd620ca6859651fb922e2527772f3798e79af66e82d74e4a6c7",
-      "status": "saved_platform_fallback_observed_2026_10_03"
+      "status": "saved_platform_rounds_0b_0c_1_superseded_2026_10_04"
     },
     {
       "file": "docs/round3/prompts/recommendation-fallback-v2-draft.md",
       "sha256": "8dc86c984fdfd1b0ac7e88972b02ed94d1b17ab61b548559129bf127630746db",
-      "status": "draft_not_deployed_or_evaluated"
+      "status": "draft_never_saved_superseded_by_v2"
     },
     {
       "file": "docs/round3/prompts/v0.md",
@@ -21,6 +21,23 @@
       "file": "docs/round3/prompts/v1.md",
       "sha256": "a8c2fcf61521730644301048e3e30adad085b026b42c80b78d47af15ce3c8986",
       "status": "saved_original_platform_prompt_dispatch_blocked"
+    },
+    {
+      "file": "docs/round3/prompts/recommendation-fallback-v2.md",
+      "sha256": "24acf59d05c050b7200d50afbb8e0a51c3f9ba59d54e72b3f8485ef6dc63ef3e",
+      "status": "final_saved_platform_2026_10_04T16_03_51Z_readback_identical_round2"
+    }
+  ],
+  "evaluation_rounds": [
+    {
+      "round": 1,
+      "prompt": "recommendation-fallback-v1.md",
+      "log": "docs/round3/runs/2026-10-04-evals/round1-transcripts.md"
+    },
+    {
+      "round": 2,
+      "prompt": "recommendation-fallback-v2.md",
+      "log": "docs/round3/runs/2026-10-04-evals/round2-transcripts.md"
     }
   ]
 }

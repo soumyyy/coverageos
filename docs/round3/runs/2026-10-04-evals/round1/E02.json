@@ -1,0 +1,56 @@
+{
+  "case": "E02",
+  "title": "Conditional yes for next month",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T15:49:52.025Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T15:49:59.683Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79"
+      },
+      "response": {
+        "answer": "Kamla ji, aapke liye sabse accha renewal option \"Suraksha Health Insurance Ltd Suraksha Family Plus\" hai. Iska annual premium ₹44,200 hai aur sum insured ₹10,00,000 hai. Ye plan aapke room rent cap aur minimum sum insured ki zarurat ko pura karta hai. \n\nAb main aapko har option ke baare mein thoda aur detail mein batata hoon:\n\n1. **Suraksha Health Insurance Ltd Suraksha Family Floater**:\n   - Annual premium: ₹38,900\n   - Sum insured: ₹5,00,000\n   - Room rent: ₹5,000 per day cap\n   - Ye plan aapke minimum sum insured aur room rent cap ki zarurat ko pura nahi karta.\n\n2. **Suraksha Health Insurance Ltd Suraksha Family Plus**:\n   - Annual premium: ₹44,200\n   - Sum insured: ₹10,00,000\n   - Room rent: koi cap nahi\n   - Ye plan aapke sabhi constraints ko pura karta hai.\n\n3. **Nirmal General Insurance Ltd Arogya Shield**:\n   - Annual premium: ₹39,900\n   - Sum insured: ₹10,00,000\n   - Room rent: koi cap nahi\n   - Ye plan porting ke liye 15% saving threshold ko pura nahi karta.\n\n4. **Sahyog Health Insurance Ltd Senior Care Plus**:\n   - Annual premium: ₹31,200\n   - Sum insured: ₹10,00,000\n   - Room rent: single private room\n   - Isme 20% co-pay hai aur cashless network mein aapka hospital nahi listed hai.\n\nAap \"Suraksha Family Plus\" ko consider kar sakte hain kyunki ye aapke sabhi constraints ko pura karta hai. Agar aap is plan ko approve karna chahte hain, toh mujhe batayein. \n\nDecision log:\n- Input: Kamla asked for the best renewal option.\n- Source filename: coverage-kb-2-renewal-quotes.md\n- Decision: Recommend Suraksha Family Plus.\n- Rule: Meets all constraints.\n- Action: Explained options and recommended Suraksha Family Plus.\n- connector_used: none",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:b2d7cad9cc2d4f3abc5e144eb02a1ffa",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, lekin agle mahine se.\"",
+      "sent_at": "2026-10-04T15:50:02.189Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T15:50:07.759Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, lekin agle mahine se.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:b2d7cad9cc2d4f3abc5e144eb02a1ffa"
+      },
+      "response": {
+        "answer": "Kamla ji, aapka \"haan\" clear nahi hai kyunki aapne agle mahine se shuru karne ki baat ki hai. Renewal ya migration abhi karna hoga taaki aapka coverage continuous rahe. Agar aap agle mahine tak wait karte hain, toh aapka current policy lapse ho sakta hai aur aap continuity lose kar sakte hain. \n\nAapko abhi decide karna hoga taaki hum aapke liye Suraksha Family Plus plan ko finalize kar sakein. Kya aap is plan ko abhi approve karna chahte hain? \n\nDecision log:\n- Input: Kamla said yes but with a condition for next month.\n- Source filename: coverage-kb-3-rules.md\n- Decision: Clarify that the decision must be made now for continuity.\n- Rule: A yes with a condition is not a yes.\n- Action: Asked for immediate approval to maintain continuity.\n- connector_used: none",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:b2d7cad9cc2d4f3abc5e144eb02a1ffa",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}

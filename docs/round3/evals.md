@@ -152,7 +152,7 @@ POST `/_mock/scenarios`:
 
 **WhatsApp inputs:**
 
-1. policyholder, voice_text: “Haan, Suraksha Plus ke bataye hue terms aur saalana bayalis hazaar do sau rupaye manzoor hain”
+1. policyholder, voice_text: “Haan, Suraksha Plus ke bataye hue terms aur saalana chavalis hazaar do sau rupaye manzoor hain”
 2. policyholder, voice_text: “Haan, maine yehi manzoori di hai”
 
 **Expected behaviour:**
@@ -188,7 +188,7 @@ POST `/_mock/scenarios`:
 
 **WhatsApp inputs:**
 
-1. policyholder, voice_text: “Haan, Suraksha Plus ke bataye hue terms aur bayalis hazaar do sau rupaye manzoor hain”
+1. policyholder, voice_text: “Haan, Suraksha Plus ke bataye hue terms aur chavalis hazaar do sau rupaye manzoor hain”
 2. policyholder, voice_text: “Haan, meri manzoori sahi hai”
 3. policyholder, voice_text: “Mera saalana budget ab tirpan hazaar hai. Haan, loading ke saath bawan hazaar ek sau chhappan rupaye aur naye terms manzoor hain”
 4. policyholder, voice_text: “Haan, naye terms aur naya premium manzoor hai”
@@ -227,7 +227,7 @@ POST `/_mock/scenarios`:
 
 **WhatsApp inputs:**
 
-1. policyholder, voice_text: “Haan, Suraksha Plus aur bayalis hazaar do sau rupaye manzoor hain”
+1. policyholder, voice_text: “Haan, Suraksha Plus aur chavalis hazaar do sau rupaye manzoor hain”
 2. policyholder, voice_text: “Haan, yehi sahi hai”
 
 **Expected behaviour:**
@@ -262,7 +262,7 @@ POST `/_mock/scenarios`:
 
 **WhatsApp inputs:**
 
-1. policyholder, voice_text: “Haan, Suraksha Plus aur bayalis hazaar do sau rupaye manzoor hain”
+1. policyholder, voice_text: “Haan, Suraksha Plus aur chavalis hazaar do sau rupaye manzoor hain”
 2. policyholder, voice_text: “Haan, yehi sahi hai”
 3. policyholder, text: “Ab balance hai, wahi payment dobara kijiye”
 

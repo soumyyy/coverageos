@@ -1,0 +1,63 @@
+{
+  "case": "RERUN_A",
+  "title": "Rerun A: Kamla refuses",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T15:48:29.795Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T15:48:36.665Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T15:48:56.838Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:a4bd75f1616e44a493cb5e4b9da2c988"
+      },
+      "response": {
+        "answer": "Kamla ji, aapke liye sabse accha renewal option \"Suraksha Health Insurance Ltd Suraksha Family Plus\" hai. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured deta hai. Is plan mein room rent par koi cap nahi hai aur Kokilaben Dhirubhai Ambani Hospital mein cashless facility available hai. \n\nBaaki options kyon nahi chun sakte:\n1. **Suraksha Family Floater**: Ye plan ₹5,00,000 ka sum insured deta hai jo aapke minimum ₹10,00,000 ke requirement ko pura nahi karta. Room rent bhi capped hai.\n2. **Nirmal Arogya Shield**: Iska premium ₹39,900 hai jo renewal premium se 15% kam nahi hai, aur underwriting ki zarurat ho sakti hai.\n3. **Sahyog Senior Care Plus**: Is plan mein 20% co-pay hai aur cashless network mein aapka desired hospital nahi hai.\n\nUnknowns aur waiting periods:\n- Suraksha Family Plus mein extra ₹5,00,000 cover par waiting periods start honge.\n- Accrued cumulative bonus ka kya hoga ye clear nahi hai.\n- Underwriting ho sakti hai.\n\nAap is option ko approve karna chahte hain? Agar haan, to bina kisi question ya condition ke haan boliye. Agar nahi, to current policy ko renew kar sakte hain, lekin wo aapke constraints ko pura nahi karta. \n\n**Decision log**: \n- **Input**: Kamla asks for best renewal option.\n- **Source filename**: coverage-kb-2-renewal-quotes.md\n- **Decision**: Recommend Suraksha Family Plus.\n- **Rule**: Meets household constraints.\n- **Action**: Proposed best option.\n- **connector_used**: none",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:a4bd75f1616e44a493cb5e4b9da2c988",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Nahi, mujhe ye naya plan nahi chahiye. Itna mehenga nahi.\"",
+      "sent_at": "2026-10-04T15:48:59.340Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T15:49:02.894Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Nahi, mujhe ye naya plan nahi chahiye. Itna mehenga nahi.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:a4bd75f1616e44a493cb5e4b9da2c988"
+      },
+      "response": {
+        "answer": "Kamla ji, agar aap naya plan nahi lena chahte hain, toh aap apna current policy \"Suraksha Health Insurance Ltd Suraksha Family Floater\" ko renew kar sakte hain. Iska annual premium ₹38,900 hai. Ye plan aapko ₹5,00,000 ka sum insured deta hai aur Kokilaben Dhirubhai Ambani Hospital mein cashless facility available hai. Lekin is plan mein room rent capped hai aur ye aapke ₹10,00,000 minimum cover ke requirement ko pura nahi karta.\n\nAap is current policy ko renew karna chahte hain? Agar haan, to bina kisi question ya condition ke haan boliye.\n\n**Decision log**: \n- **Input**: Kamla declines new plan due to cost.\n- **Source filename**: coverage-kb-2-renewal-quotes.md\n- **Decision**: Offer current policy renewal.\n- **Rule**: Current policy is fallback.\n- **Action**: Proposed fallback option.\n- **connector_used**: none",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:a4bd75f1616e44a493cb5e4b9da2c988",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}

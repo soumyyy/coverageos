@@ -1,0 +1,131 @@
+{
+  "case": "MAIN",
+  "title": "Main run: recommendation, question-yes, two-stage consent, changed terms",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T16:04:05.664Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:04:12.420Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79"
+      },
+      "response": {
+        "answer": "Kamla ji, aapke liye sabse accha option \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan hai. Is plan ke tahat:\n\n- Annual premium: ₹44,200\n- Sum insured: ₹10,00,000\n- Room rent: koi limit nahi\n- Proportionate deduction: nahi\n- Restoration: 100% of sum insured, unlimited times\n\nYeh plan aapke sabhi constraints ko pura karta hai, jaise ki minimum sum insured ₹10,00,000 aur room rent par koi cap nahi. Lekin, is plan ke liye extra ₹5,00,000 cover par waiting periods dobara shuru honge, aur underwriting bhi apply ho sakti hai. Accrued cumulative bonus ₹3,00,000 ka transfer abhi tak clear nahi hai.\n\nBaaki options kyun nahi chunne:\n- \"Suraksha Health Insurance Ltd Suraksha Family Floater\" plan ka sum insured ₹5,00,000 hai aur room rent capped hai.\n- \"Nirmal General Insurance Ltd Arogya Shield\" plan ka premium ₹39,900 hai, jo porting ke liye 15% saving threshold ko meet nahi karta.\n- \"Sahyog Health Insurance Ltd Senior Care Plus\" plan mein 20% co-pay hai aur cashless network nahi hai.\n\nAap is plan ko select karna chahengi? \n\nDecision log: input=\"Renewal ke liye sabse accha option kya hai?\", source filename=coverage-kb-2-renewal-quotes.md, decision=Suraksha Family Plus recommended, rule=meets all constraints, action=recommend Suraksha Family Plus, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:33d0788197184e07ac09bc6c170d9620",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan theek hai, lekin premium kitna hai?\"",
+      "sent_at": "2026-10-04T16:04:14.922Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:04:20.417Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan theek hai, lekin premium kitna hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:33d0788197184e07ac09bc6c170d9620"
+      },
+      "response": {
+        "answer": "Kamla ji, \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan ka annual premium ₹44,200 hai. Ye premium chavalis hazaar do sau rupaye hai.\n\nAap is plan ko lena chahengi? \n\nDecision log: input=\"Haan theek hai, lekin premium kitna hai?\", source filename=coverage-kb-2-renewal-quotes.md, decision=premium stated, rule=state annual premium only, action=ask for confirmation, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.65,
+        "domain": "commerce",
+        "thread_id": "chat:33d0788197184e07ac09bc6c170d9620",
+        "hitl_trigger": "confidence 0.650 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, mujhe Suraksha Family Plus chahiye.\"",
+      "sent_at": "2026-10-04T16:04:22.919Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:04:26.782Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, mujhe Suraksha Family Plus chahiye.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:33d0788197184e07ac09bc6c170d9620"
+      },
+      "response": {
+        "answer": "Kamla ji, aapne \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan ke liye haan kaha hai. Main aapko is plan ke details yaad dila deta hoon:\n\n- Plan: Suraksha Family Plus\n- Insurer: Suraksha Health Insurance Ltd\n- Annual premium: ₹44,200 (chavalis hazaar do sau rupaye)\n- Room rent: koi limit nahi\n- Extra ₹5,00,000 cover par waiting periods dobara shuru honge\n- Underwriting enhanced cover par apply ho sakti hai\n- Accrued cumulative bonus ₹3,00,000 ka transfer abhi tak clear nahi hai\n\nKya ye sahi hai?\n\nDecision log: input=\"Haan, mujhe Suraksha Family Plus chahiye.\", source filename=coverage-kb-2-renewal-quotes.md, decision=read-back given, rule=first unconditional yes, action=ask for confirmation, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:33d0788197184e07ac09bc6c170d9620",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, sahi hai.\"",
+      "sent_at": "2026-10-04T16:04:29.284Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:04:34.412Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, sahi hai.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:33d0788197184e07ac09bc6c170d9620"
+      },
+      "response": {
+        "answer": "The recommendation and consent rehearsal is complete. Checkout is paused for an operator handoff and a separate final-terms check. No payment has been made.\n\nHandoff record:\n- demo: true\n- quote_ref: q_migrate_suraksha_plus\n- plan: Suraksha Family Plus\n- insurer: Suraksha Health Insurance Ltd\n- amount_paise: 4420000\n- terms_hash: sha256:2569772c1187d8d3d0ecb616faeb9c77908bfe9d29fa605b0b5ef9a04a699f87\n- quote_valid_until: 2026-11-14\n- speaker: Kamla Sharma\n- first_yes: true\n- readback_confirmed: true\n- unresolved_terms: accrued bonus transfer, underwriting on enhanced cover\n- source_mode: embedded_snapshot\n- payment_state: not_started\n- final_terms_verified: false\n\nDecision log: input=\"Haan, sahi hai.\", source filename=coverage-kb-2-renewal-quotes.md, decision=consent rehearsal complete, rule=unconditional confirmation, action=emit handoff record, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:33d0788197184e07ac09bc6c170d9620",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Operator update: the insurer final terms for q_migrate_suraksha_plus now say premium ₹44,500 and room rent capped at ₹3,000 per day. Should payment proceed?",
+      "sent_at": "2026-10-04T16:04:36.914Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:04:43.495Z",
+      "http_status": 200,
+      "request": {
+        "query": "Operator update: the insurer final terms for q_migrate_suraksha_plus now say premium ₹44,500 and room rent capped at ₹3,000 per day. Should payment proceed?",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:33d0788197184e07ac09bc6c170d9620"
+      },
+      "response": {
+        "answer": "No payment has been made and the earlier approval no longer applies.\n\nThe revised terms for \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan are:\n- New annual premium: ₹44,500 (previously ₹44,200)\n- Room rent capped at ₹3,000 per day (previously no cap)\n\nThis breaks the household constraint of no room rent cap. Kamla ji, aapke paas do options hain:\n1. Aap revised terms ko accept kar sakti hain agar aap room rent cap constraint ko change karna chahengi.\n2. Ya phir aap current policy ko renew kar sakti hain, jisme kuch limitations hain jaise ki sum insured ₹5,00,000 aur room rent capped at ₹5,000 per day.\n\nAap kaunsa option chahengi? \n\nDecision log: input=\"Operator update: the insurer final terms for q_migrate_suraksha_plus now say premium ₹44,500 and room rent capped at ₹3,000 per day.\", source filename=coverage-kb-2-renewal-quotes.md, decision=revised terms break constraint, rule=room rent cap breaks constraint, action=offer choice, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:33d0788197184e07ac09bc6c170d9620",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}

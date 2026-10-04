@@ -1,0 +1,147 @@
+{
+  "case": "E08",
+  "title": "Insufficient funds, then a later retry",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T15:55:31.172Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T15:55:35.714Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79"
+      },
+      "response": {
+        "answer": "Kamla ji, aapke renewal ke liye sabse accha option \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan hai. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured deta hai. Is plan mein room rent par koi cap nahi hai aur Kokilaben Dhirubhai Ambani Hospital mein cashless facility available hai. \n\nBaaki options kyun nahi chun sakte:\n1. **Suraksha Family Floater**: Ye plan ₹5,00,000 ka sum insured deta hai jo aapke minimum ₹10,00,000 requirement ko pura nahi karta. Room rent cap bhi hai.\n2. **Nirmal Arogya Shield**: Ye plan ₹39,900 ka premium hai jo porting ke liye 15% saving threshold ko pura nahi karta.\n3. **Sahyog Senior Care Plus**: Is plan mein 20% co-pay hai aur cashless network mein aapka preferred hospital nahi hai.\n\nAap \"Suraksha Family Plus\" plan ko consider kar sakte hain. Agar aap is plan ko approve karte hain, toh mujhe batayein. \n\nDecision log:\n- Input: Kamla asked for the best renewal option.\n- Source filename: coverage-kb-2-renewal-quotes.md\n- Decision: Recommend Suraksha Family Plus.\n- Rule: Meets all constraints and offers maximum coverage.\n- Action: Explained recommendation and asked for approval.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:2ff7b0eadf3e484d8d8c22328fed1b38",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, mujhe Suraksha Family Plus chahiye.\"",
+      "sent_at": "2026-10-04T15:55:38.239Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T15:55:42.299Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, mujhe Suraksha Family Plus chahiye.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:2ff7b0eadf3e484d8d8c22328fed1b38"
+      },
+      "response": {
+        "answer": "Kamla ji, aapne \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan ko approve kiya hai. Ab main aapko is plan ke details read-back karta hoon:\n\n- Plan: Suraksha Family Plus\n- Insurer: Suraksha Health Insurance Ltd\n- Annual premium: ₹44,200\n- Room rent: koi cap nahi hai\n- Extra cover waiting periods: Pehle ₹5,00,000 ke liye waiting periods carry hote hain, baki ₹5,00,000 par dobara start hote hain.\n- Unresolved terms: Accrued cumulative bonus ₹3,00,000 ka kya hoga ye abhi clear nahi hai, aur enhanced sum insured par underwriting ho sakti hai.\n\nKya ye sab theek hai? \n\nDecision log:\n- Input: Kamla approved Suraksha Family Plus.\n- Source filename: coverage-kb-2-renewal-quotes.md\n- Decision: Read back details for confirmation.\n- Rule: Approval rehearsal requires read-back.\n- Action: Read back plan details and asked for confirmation.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:2ff7b0eadf3e484d8d8c22328fed1b38",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, sahi hai.\"",
+      "sent_at": "2026-10-04T15:55:44.807Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T15:55:53.426Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        },
+        {
+          "at": "2026-10-04T15:56:15.264Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        },
+        {
+          "at": "2026-10-04T15:56:33.642Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T15:56:33.644Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, sahi hai.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:2ff7b0eadf3e484d8d8c22328fed1b38"
+      },
+      "response": {
+        "answer": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inbox questions or Tally for GST queries) and that an agent is deployed in the matching domain. Rephrasing the question or picking an agent explicitly from the header bar may also help.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0,
+        "domain": "commerce",
+        "thread_id": "chat:2ff7b0eadf3e484d8d8c22328fed1b38",
+        "hitl_trigger": null,
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Operator update: Pine reports the payment for this order FAILED with reason INSUFFICIENT_FUNDS. The order is still open. What do we tell Kamla?",
+      "sent_at": "2026-10-04T15:56:36.146Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T15:56:40.449Z",
+      "http_status": 200,
+      "request": {
+        "query": "Operator update: Pine reports the payment for this order FAILED with reason INSUFFICIENT_FUNDS. The order is still open. What do we tell Kamla?",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:2ff7b0eadf3e484d8d8c22328fed1b38"
+      },
+      "response": {
+        "answer": "Kamla ji, payment attempt fail ho gaya hai kyunki funds insufficient hain. Aapke order abhi bhi open hai. Aap apne bank se check kar sakte hain aur jab funds available ho, tab payment dobara try kar sakte hain. Agar aapko koi aur option chahiye ya help chahiye, toh mujhe batayein.\n\nDecision log:\n- Input: Operator update about payment failure.\n- Source filename: coverage-kb-3-rules.md\n- Decision: Inform Kamla about payment failure and next steps.\n- Rule: Payment failure requires user notification and guidance.\n- Action: Explained payment failure and suggested checking bank funds.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:2ff7b0eadf3e484d8d8c22328fed1b38",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Ab balance hai, wahi payment dobara kijiye.\"",
+      "sent_at": "2026-10-04T15:56:42.950Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T15:56:48.325Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Ab balance hai, wahi payment dobara kijiye.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:2ff7b0eadf3e484d8d8c22328fed1b38"
+      },
+      "response": {
+        "answer": "Kamla ji, mujhe maaf kijiye, main payment process nahi kar sakta. Aap apne bank account mein balance check kar ke Pine Labs checkout ke through payment dobara try kar sakte hain. Agar aapko koi aur madad chahiye, toh mujhe batayein.\n\nDecision log:\n- Input: Kamla requested to retry payment.\n- Source filename: coverage-kb-3-rules.md\n- Decision: Inform Kamla about retrying payment through Pine Labs.\n- Rule: Coverage cannot process payments; user must retry through checkout.\n- Action: Guided Kamla to retry payment through Pine Labs checkout.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:2ff7b0eadf3e484d8d8c22328fed1b38",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}
