@@ -23,112 +23,77 @@ test("source snapshot matches all three KB documents and the recorded handoff", 
 });
 
 for (const route of ["/demo", "/demo/policyholder"]) {
-  test(`${route}: consent is two-stage, never authorizes payment and changed terms invalidate it`, async ({
-    page,
-  }) => {
+  test(`${route}: consent is two-stage, never authorizes payment and changed terms invalidate it`, async ({ page }) => {
     const errors: string[] = [];
-    page.on("pageerror", (e) => errors.push(e.message));
     const externalRequests: string[] = [];
-    page.on("request", (request) => {
-      if (/pinepg|agenticorg|\/api\/.*(order|payment)/.test(request.url()))
-        externalRequests.push(request.url());
-    });
+    page.on("pageerror", e => errors.push(e.message));
+    page.on("request", request => { if (/pinepg|agenticorg|\/api\/.*(order|payment)/.test(request.url())) externalRequests.push(request.url()); });
     await page.goto(route);
-    await page
-      .getByRole("button", {
-        name: route === "/demo" ? "Consent & payment" : "Your decision",
-        exact: true,
-      })
-      .click();
+    await page.getByRole("link", { name: "Conversation", exact: true }).click();
     const firstYes = page.getByRole("button", { name: "Yes, read it back" });
     await expect(firstYes).toBeDisabled();
-    for (const box of await page.getByRole("checkbox").all()) await box.check();
+    await page.getByRole("button", { name: /Bonus transfer is still unresolved/ }).click();
+    await page.getByRole("button", { name: /Final premium is not verified/ }).click();
+    await page.getByRole("button", { name: "Kamla", exact: true }).click();
     await firstYes.click();
-    await expect(page.getByText("STEP 2 OF 2 · READ-BACK")).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: "Checkout unavailable" }),
-    ).toBeDisabled();
-    const confirm = page.getByRole("button", {
-      name: "Yes, I understood these terms",
-    });
-    await page.getByRole("checkbox").first().uncheck();
+    await expect(page.getByText("Step 2 of 2 · Read-back", { exact: true })).toBeVisible();
+    const confirm = page.getByRole("button", { name: "Yes, these terms are right" });
+    await page.getByRole("button", { name: /Bonus transfer is still unresolved/ }).click();
     await expect(confirm).toBeDisabled();
-    await page.getByRole("checkbox").first().check();
+    await page.getByRole("button", { name: /Bonus transfer is still unresolved/ }).click();
     await confirm.click();
-    await expect(
-      page.getByText("Rehearsal confirmed", { exact: true }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: "Checkout unavailable" }),
-    ).toBeDisabled();
-    await page.getByRole("button", { name: "Simulate changed terms" }).click();
-    await expect(
-      page.getByText("Approval invalidated", { exact: true }),
-    ).toBeVisible();
+    await expect(page.getByRole("status")).toContainText("Demo read-back confirmed");
+    await expect(page.getByRole("button", { name: "Checkout unavailable" })).toBeDisabled();
+    await page.getByRole("button", { name: "Try changed terms" }).click();
+    await expect(page.getByText(/Approval invalidated/)).toBeVisible();
     await expect(page.getByText(/₹44,200 → ₹44,500/)).toBeVisible();
-    await expect(page.getByText(/no cap → ₹3,000\/day/)).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: "Yes, I understood these terms" }),
-    ).toHaveCount(0);
+    await expect(page.getByText(/No cap → ₹3,000\/day/)).toBeVisible();
+    await expect(confirm).toHaveCount(0);
     await page.getByRole("button", { name: "Reset local rehearsal" }).click();
     await expect(firstYes).toBeDisabled();
-    await page.getByRole("button", { name: "I don’t want to proceed" }).click();
-    await expect(
-      page.getByText("Proposal declined in roleplay", { exact: true }),
-    ).toBeVisible();
-    await expect(
-      page.getByText(/Current renewal at ₹38,900 remains the fallback/),
-    ).toBeVisible();
+    await page.getByRole("button", { name: "No, I don’t want to proceed", exact: true }).click();
+    await expect(page.getByText(/Proposal declined in roleplay/)).toBeVisible();
+    await expect(page.getByText(/Current renewal at ₹38,900 remains the fallback/)).toBeVisible();
     expect(externalRequests).toEqual([]);
     expect(errors).toEqual([]);
   });
 }
 
-test("all source documents open in a keyboard-dismissible evidence dialog", async ({
-  page,
-}) => {
+test("all source documents open in a keyboard-dismissible evidence dialog", async ({ page }) => {
   await page.goto("/demo");
-  await page
-    .getByRole("button", { name: "Evidence & activity", exact: true })
-    .click();
-  for (const name of [
-    "Household & current policy",
-    "Renewal quotes & trade-offs",
-    "Continuity & approval rules",
-  ]) {
-    await page
-      .getByRole("button", { name: new RegExp(name) })
-      .click();
+  for (const name of ["Household & current policy", "Renewal quotes & trade-offs", "Continuity & approval rules"]) {
+    await page.getByRole("button", { name: "Evidence", exact: false }).click();
     const dialog = page.getByRole("dialog");
-    await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole("heading").first()).toBeVisible();
+    await dialog.getByRole("button", { name, exact: false }).click();
+    await expect(dialog.getByRole("heading", { name, exact: true })).toBeVisible();
     await expect(dialog.locator(".source-text")).not.toBeEmpty();
     await page.keyboard.press("Escape");
     await expect(dialog).toHaveCount(0);
   }
 });
 
-test("comparison exposes each option's continuity and limits", async ({
-  page,
-}) => {
-  await page.goto("/demo");
-  await page.getByRole("button", { name: "Compare all options" }).click();
-  await expect(page.locator(".quote-card")).toHaveCount(4);
-  await page.getByRole("button", { name: "View trade-offs" }).nth(2).click();
-  await expect(page.getByText("Arogya Shield: the full picture")).toBeVisible();
-  await expect(
-    page.getByText(/Credit on prior cover plus bonus \(₹8 lakh\)/),
-  ).toBeVisible();
-  await page.getByRole("button", { name: "View trade-offs" }).nth(3).click();
-  await expect(
-    page.getByText(/20% co-pay applies to both members/),
-  ).toBeVisible();
+test("comparison exposes all four options and their continuity and limits, with alternatives collapsed first", async ({ page }) => {
+  await page.goto("/recommendation");
+  await expect(page.getByText("₹5,300 more than renewing", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Arogya Shield", exact: true })).not.toBeVisible();
+  await page.getByText("Why not the others", { exact: true }).click();
+  await expect(page.locator(".family-option")).toHaveCount(3);
+  const nirmal = page.locator(".family-option").filter({ has: page.getByRole("heading", { name: "Arogya Shield", exact: true }) });
+  await nirmal.getByText("View trade-offs", { exact: true }).click();
+  await expect(nirmal.getByText(/Credit on prior cover plus bonus \(₹8 lakh\)/)).toBeVisible();
+  const sahyog = page.locator(".family-option").filter({ has: page.getByRole("heading", { name: "Senior Care Plus", exact: true }) });
+  await sahyog.getByText("View trade-offs", { exact: true }).click();
+  await expect(sahyog.getByText(/20% co-pay applies to both members/)).toBeVisible();
+  const renew = page.locator(".family-option").filter({ has: page.getByRole("heading", { name: "Family Floater", exact: true }) });
+  await renew.getByText("View trade-offs", { exact: true }).click();
+  await expect(renew.getByText(/All served waiting periods and accrued bonus carry forward/)).toBeVisible();
+  await page.getByText("Waiting periods & open questions", { exact: false }).click();
+  await expect(page.getByText(/Served waits carry on the first ₹5 lakh/)).toBeVisible();
 });
 
-test("case export preserves the paused handoff and contains no payment permission", async ({
-  page,
-}) => {
+test("case export preserves the paused handoff and contains no payment permission", async ({ page }) => {
   await page.goto("/demo");
+  await page.getByRole("button", { name: "Evidence", exact: false }).click();
   const pending = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export case", exact: true }).click();
   const file = await pending;
@@ -142,23 +107,10 @@ test("case export preserves the paused handoff and contains no payment permissio
   expect(data.ui_mode).toBe("synthetic_local_rehearsal");
 });
 
-test("both views fit a phone viewport through comparison and consent", async ({
-  page,
-}) => {
+test("both health entry points and the recommendation and consent fit a phone viewport", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const route of ["/demo", "/demo/policyholder"]) {
+  for (const route of ["/demo", "/demo/policyholder", "/recommendation", "/conversation"]) {
     await page.goto(route);
-    for (const name of [
-      route === "/demo" ? "Case overview" : "Your cover",
-      route === "/demo" ? "Policy comparison" : "Your options",
-      route === "/demo" ? "Consent & payment" : "Your decision",
-    ]) {
-      await page.getByRole("button", { name, exact: true }).click();
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= window.innerWidth,
-        ),
-      ).toBe(true);
-    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   }
 });

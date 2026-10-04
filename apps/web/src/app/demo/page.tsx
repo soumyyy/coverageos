@@ -1,4 +1,5 @@
-import { CoverageApp } from "@/components/coverage-app";
+import { FamilyHome } from "@/components/family-home";
+
 export default function Demo() {
-  return <CoverageApp view="dashboard" />;
+  return <FamilyHome />;
 }
