@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Geist"; src: url("assets/fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; }
+      @font-face { font-family: "Geist Mono"; src: url("assets/fonts/geist-mono-latin.woff2") format("woff2"); font-weight: 100 900; }
+      @font-face { font-family: "Georgia"; src: local("Georgia"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #f6f1e7; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #f6f1e7; font-family: "Geist", sans-serif; color: #1e2b25; }
+
+      .shot { position: absolute; inset: 0; overflow: hidden; perspective: 1800px; }
+      .bg-cream { background: radial-gradient(120% 90% at 50% 40%, #fbf7ef 0%, #f3ecdf 70%, #ece3d2 100%); }
+      .bg-green { background: radial-gradient(110% 90% at 50% 45%, #2a6249 0%, #1f4d3a 55%, #163a2c 100%); }
+      .bg-night { background: #0d1411; }
+      .serif { font-family: "Georgia", serif; font-weight: 400; letter-spacing: -0.02em; }
+      .mono { font-family: "Geist Mono", monospace; font-weight: 500; text-transform: uppercase; letter-spacing: 0.16em; }
+      .big { font-size: 118px; line-height: 1.02; }
+      .mid { font-size: 76px; line-height: 1.05; }
+      em { font-style: italic; color: #b8532e; }
+      .center { position: absolute; left: 0; right: 0; text-align: center; }
+
+      /* real UI layers: a region of a 2x screenshot inside a rounded frame */
+      .layer { position: absolute; overflow: hidden; border-radius: 20px; background: #fbf8f1;
+        box-shadow: 0 40px 90px rgba(30, 43, 37, 0.22), 0 6px 16px rgba(30, 43, 37, 0.08); }
+      .layer.flat { box-shadow: none; border-radius: 0; background: transparent; }
+      .bg-app { background: #faf7ef; }
+      .layer .ph { position: absolute; inset: 0; }
+      .layer img { position: absolute; display: block; }
+      .sheen { position: absolute; top: -20%; bottom: -20%; width: 34%; left: 0;
+        background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); }
+      .ring { position: absolute; border: 4px solid #e0913d; border-radius: 14px; box-shadow: 0 0 0 6px rgba(224, 145, 61, 0.18); }
+
+      .chip { position: absolute; display: flex; align-items: center; gap: 14px; padding: 16px 26px; border-radius: 999px;
+        background: #1f4d3a; color: #f6f1e7; font-size: 22px; white-space: nowrap; box-shadow: 0 14px 30px rgba(30, 43, 37, 0.2); }
+      .chip.warm { background: #b8532e; }
+      .chip.light { background: #fffdf8; color: #1e2b25; }
+      .chip i { display: block; width: 12px; height: 12px; border-radius: 50%; background: #e0913d; }
+      .head { position: absolute; left: 120px; top: 96px; width: 760px; }
+      .head .mono { font-size: 22px; color: #b8532e; margin-bottom: 22px; }
+
+      .wordmark { display: flex; align-items: center; gap: 30px; font-family: "Geist", sans-serif; font-weight: 600; letter-spacing: -0.045em; }
+      .wordmark .d { color: #e0913d; }
+      .wordmark svg { display: block; }
+      .letter { display: inline-block; }
+
+      /* F1 */
+      #f1-hi { top: 250px; font-size: 40px; color: #7a7f73; }
+      #f1-mark { position: absolute; left: 0; right: 0; top: 330px; display: flex; justify-content: center; color: #1f4d3a; }
+      #f1-mark .wordmark { font-size: 196px; }
+      #f1-mark svg { width: 165px; height: 165px; }
+      #f1-sub { top: 660px; font-size: 74px; }
+      #f1-line { position: absolute; left: 760px; top: 625px; width: 400px; height: 3px; background: #e0913d; transform-origin: 50% 50%; }
+
+      /* F2 hassle pile */
+      .pile { position: absolute; background: #fffdf8; border-radius: 18px; padding: 30px 36px;
+        box-shadow: 0 24px 50px rgba(30, 43, 37, 0.16), 0 3px 8px rgba(30, 43, 37, 0.06); }
+      .pile .mono { font-size: 18px; color: #7a7f73; }
+      .pile .serif { font-size: 56px; margin-top: 8px; line-height: 1.05; }
+      .ln { height: 12px; border-radius: 6px; background: #e7e2d6; margin-bottom: 14px; }
+      #f2-dim { position: absolute; inset: 0; background: #d9cfba; opacity: 0; }
+      #f2-cam { position: absolute; inset: 0; }
+
+      /* F3 policies */
+      .pol { position: absolute; width: 470px; height: 300px; border-radius: 22px; padding: 34px 38px; color: #f6f1e7;
+        box-shadow: 0 30px 70px rgba(30, 43, 37, 0.28); backface-visibility: hidden; }
+      .pol .mono { font-size: 18px; opacity: 0.8; }
+      .pol .serif { font-size: 62px; margin-top: 14px; line-height: 1; }
+      .pol .meta { position: absolute; left: 38px; bottom: 30px; font-size: 22px; opacity: 0.88; }
+
+      /* F4 call */
+      #call { position: absolute; left: 735px; top: 70px; width: 450px; height: 940px; border-radius: 64px; background: #101814; padding: 22px;
+        box-shadow: 0 50px 100px rgba(16, 24, 20, 0.35); }
+      #call-in { width: 100%; height: 100%; border-radius: 44px; background: linear-gradient(#2a3a33, #101814); color: #f6f1e7;
+        display: flex; flex-direction: column; align-items: center; padding-top: 120px; gap: 14px; text-align: center; }
+      #call-in .mono { font-size: 16px; color: #b9c7bd; }
+      #call-in .num { font-size: 40px; }
+      .pulse { position: absolute; left: 900px; top: 380px; width: 120px; height: 120px; border-radius: 50%; border: 3px solid #e0913d; }
+      #call-btns { position: absolute; left: 735px; top: 840px; width: 450px; display: flex; justify-content: space-around; }
+      #call-btns span { width: 96px; height: 96px; border-radius: 50%; display: block; }
+      .bubble { position: absolute; max-width: 560px; padding: 26px 34px; border-radius: 28px; font-size: 34px; line-height: 1.3;
+        background: #fffdf8; color: #1e2b25; box-shadow: 0 16px 34px rgba(30, 43, 37, 0.12); border-bottom-left-radius: 8px; }
+      .bubble .who { display: block; font-size: 16px; margin-bottom: 8px; opacity: 0.7; }
+      #scam { left: 1260px; top: 360px; }
+      #scam-note { position: absolute; left: 1260px; top: 620px; width: 560px; font-size: 20px; line-height: 1.6; color: #7a7f73; }
+      #glitch { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(184, 83, 46, 0.12) 0 3px, transparent 3px 9px); opacity: 0; }
+
+      /* F5 */
+      #burst { position: absolute; left: 960px; top: 540px; width: 10px; height: 10px; border-radius: 50%; background: rgba(240, 180, 110, 0.35); }
+
+      /* progress strip */
+      #strip { position: absolute; left: 0; right: 0; top: 0; height: 92px; display: flex; align-items: center; justify-content: center; gap: 0;
+        background: rgba(251, 248, 241, 0.92); border-bottom: 1px solid #e3dccb; }
+      .st { display: flex; align-items: center; gap: 12px; font-size: 18px; color: #a8a292; }
+      .st b { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #c9c1ae; display: block; background: #fbf8f1; }
+      .st.on { color: #1e2b25; }
+      .st.on b { background: #1f4d3a; border-color: #1f4d3a; }
+      .sep { width: 90px; height: 2px; background: #e3dccb; margin: 0 22px; position: relative; overflow: hidden; }
+      .sep i { position: absolute; inset: 0; background: #1f4d3a; transform-origin: 0 50%; transform: scaleX(0); display: block; }
+
+      /* phone */
+      .phone { position: absolute; width: 450px; height: 920px; border-radius: 64px; background: #101814; padding: 22px;
+        box-shadow: 0 50px 100px rgba(30, 43, 37, 0.3); }
+      .phone .screen { position: relative; width: 406px; height: 876px; border-radius: 44px; overflow: hidden; background: #e8efe9; }
+      .phone .screen > img { position: absolute; left: 0; top: 0; width: 406px; height: auto; display: block; }
+      .redact-g { position: absolute; background: #0b3527; border-radius: 4px; }
+      .tg-head { height: 92px; background: #1f4d3a; color: #f6f1e7; display: flex; align-items: center; gap: 16px; padding: 0 24px; }
+      .tg-head .av { width: 52px; height: 52px; border-radius: 50%; background: #f6f1e7; color: #1f4d3a; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 24px; }
+      .tg-body { position: absolute; left: 0; right: 0; top: 92px; bottom: 0; background: #dfe8de; padding: 30px 20px; }
+      .vn { background: #fffdf8; border-radius: 22px 22px 22px 6px; padding: 20px 22px; width: 366px; box-shadow: 0 6px 14px rgba(30, 43, 37, 0.1); }
+      .vn .row { display: flex; align-items: center; gap: 14px; }
+      .vn .play { width: 48px; height: 48px; border-radius: 50%; background: #1f4d3a; flex: none; }
+      .vn .wave { position: relative; width: 240px; height: 40px; overflow: hidden; }
+      .vn .wave img { width: 240px; height: 40px; display: block; opacity: 0.3; }
+      .vn .wave .on { position: absolute; left: 0; top: 0; height: 40px; width: 240px; overflow: hidden; transform-origin: 0 50%; }
+      .vn .wave .on img { opacity: 1; }
+      .vn .tx { margin-top: 16px; font-size: 25px; line-height: 1.35; }
+      .vn .en { margin-top: 10px; font-size: 18px; color: #7a7f73; }
+      .vn .lbl { margin-top: 12px; font-size: 13px; color: #9a9f93; }
+
+      /* counters */
+      .counter { position: absolute; font-family: "Georgia", serif; letter-spacing: -0.03em; }
+
+      /* fixes */
+      .fix-q { position: absolute; left: 120px; top: 150px; }
+      .fix-q .serif { position: relative; display: inline-block; font-size: 96px; line-height: 1.02; white-space: nowrap; }
+      .fix-q .strike { position: absolute; left: -6px; top: 50%; height: 9px; width: 0; background: #b8532e; }
+      .fix-a { position: absolute; left: 120px; top: 330px; font-size: 66px; color: #1f4d3a; }
+      .quote { position: absolute; left: 120px; top: 520px; width: 1100px; background: #1f4d3a; color: #f6f1e7; border-radius: 22px; padding: 48px 52px;
+        font-size: 42px; line-height: 1.25; box-shadow: 0 30px 70px rgba(30, 43, 37, 0.25); }
+      .quote .mono { font-size: 18px; color: #c9d6cc; margin-bottom: 20px; }
+
+      /* diff */
+      .diff { position: absolute; left: 160px; width: 1600px; display: flex; align-items: baseline; gap: 48px; padding-top: 30px; border-top: 2px solid #ddd6c7; }
+      .diff .k { width: 330px; flex: none; font-size: 24px; color: #7a7f73; }
+      .diff .old { position: relative; font-family: "Georgia", serif; font-size: 120px; white-space: nowrap; }
+      .diff .strike { position: absolute; left: -6px; right: -6px; top: 52%; height: 10px; background: #b8532e; transform-origin: 0 50%; }
+      .diff .arrow { font-size: 80px; color: #7a7f73; }
+      .diff .new { font-family: "Georgia", serif; font-size: 120px; color: #b8532e; white-space: nowrap; }
+      #f12-dim { position: absolute; inset: 0; background: #0d1411; opacity: 0; }
+
+      /* close */
+      #f15-mark { position: absolute; left: 0; right: 0; top: 250px; display: flex; justify-content: center; color: #ffffff; }
+      #f15-mark .wordmark { font-size: 200px; }
+      #f15-mark svg { width: 165px; height: 165px; }
+      #f15-tag { top: 600px; font-size: 84px; color: #f6f1e7; }
+      #f15-tag em { color: #f0b46e; }
+      #f15-sub { top: 730px; font-size: 40px; color: #c9d6cc; }
+      #f15-partners { bottom: 120px; font-size: 22px; color: #a9bdb0; }
+      #f15-foot { position: absolute; left: 96px; right: 96px; bottom: 60px; display: flex; justify-content: space-between; font-size: 18px; color: #8fa596; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="67.7" data-width="1920" data-height="1080">
+
+      <!-- F1 introducing -->
+      <div id="f1" class="clip shot bg-cream" data-start="0" data-duration="4.6" data-track-index="1">
+        <div id="f1-hi" class="center mono">Introducing</div>
+        <div id="f1-mark"><div class="wordmark">
+          <svg id="f1-shield" viewBox="0 0 24 24" fill="none" stroke="#1f4d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.6v6.1c0 4.6 3.1 8.1 7.5 9.5 4.4-1.4 7.5-4.9 7.5-9.5V5.6L12 2.8z"/><path d="m8.6 12.1 2.4 2.4 4.6-4.8"/></svg>
+          <span id="f1-word"><span class="letter">c</span><span class="letter">o</span><span class="letter">v</span><span class="letter">e</span><span class="letter">r</span><span class="letter">a</span><span class="letter">g</span><span class="letter">e</span><span class="letter d">.</span></span></div></div>
+        <div id="f1-line"></div>
+        <div id="f1-sub" class="center serif">The agent that takes care of <em>your insurance.</em></div>
+      </div>
+
+      <!-- F2 the hassle pile -->
+      <div id="f2" class="clip shot bg-cream" data-start="4.6" data-duration="5.9" data-track-index="1">
+        <div id="f2-dim"></div>
+        <div id="f2-cam">
+          <div id="pa" class="pile" style="left: 140px; top: 140px; width: 580px"><div class="mono">37 tabs open</div><div class="serif">Finding the right plan</div></div>
+          <div id="pb" class="pile" style="left: 790px; top: 110px; width: 520px"><div class="mono">↻ every year</div><div class="serif">Renewing it</div></div>
+          <div id="pc" class="pile" style="left: 1360px; top: 250px; width: 420px"><div class="mono">+ ₹2,400</div><div class="serif">Add-ons</div></div>
+          <div id="pd" class="pile" style="left: 300px; top: 470px; width: 420px"><div class="mono">optional?</div><div class="serif">Riders</div></div>
+          <div id="pe" class="pile" style="left: 850px; top: 430px; width: 660px; height: 440px"><div class="mono">Policy wording · 48 pages</div><div class="serif">Fine print</div>
+            <div class="ln" style="width: 96%; margin-top: 24px"></div><div class="ln" style="width: 88%"></div><div class="ln" style="width: 92%"></div><div class="ln" style="width: 70%"></div><div class="ln" style="width: 84%"></div></div>
+        </div>
+      </div>
+
+      <!-- F3 many policies -->
+      <div id="f3" class="clip shot bg-cream" data-start="10.5" data-duration="2.3" data-track-index="1">
+        <div id="po1" class="pol" style="left: 230px; top: 390px; background: #1f4d3a"><div class="mono">Health</div><div class="serif">Mummy &amp; Papa</div><div class="meta">Renews 15 Nov</div></div>
+        <div id="po2" class="pol" style="left: 725px; top: 390px; background: #b8532e"><div class="mono">Life</div><div class="serif">You</div><div class="meta">Premium due 17 Apr</div></div>
+        <div id="po3" class="pol" style="left: 1220px; top: 390px; background: #415838"><div class="mono">Motor</div><div class="serif">The car</div><div class="meta">Renews 2 Feb</div></div>
+      </div>
+
+      <!-- F4 the calls -->
+      <div id="f4" class="clip shot bg-cream" data-start="12.8" data-duration="3.5" data-track-index="1">
+        <div id="p1" class="pulse"></div><div id="p2" class="pulse"></div>
+        <div id="call"><div id="call-in"><div class="mono">Incoming call</div><div class="num">+91 98XXX XX021</div><div class="mono">“Policy Bonus Department”</div></div></div>
+        <div id="call-btns"><span style="background: #b8532e"></span><span style="background: #3f8a5a"></span></div>
+        <div id="scam" class="bubble"><span class="who mono">Caller</span>Sir, your policy bonus is pending. Just share the OTP…</div>
+        <div id="scam-note" class="mono">IRDAI does not sell policies or announce bonuses</div>
+        <div id="glitch"></div>
+      </div>
+
+      <!-- F5 let it be / let Coverage do it -->
+      <div id="f5a" class="clip shot bg-cream" data-start="16.3" data-duration="1.1" data-track-index="1">
+        <div id="f5a-t" class="center serif big" style="top: 440px">Let it be.</div>
+      </div>
+      <div id="f5b" class="clip shot bg-green" data-start="17.4" data-duration="1.6" data-track-index="1">
+        <div id="burst"></div>
+        <div id="f5b-t" class="center serif big" style="top: 440px; color: #f6f1e7">Let <em style="color: #f0b46e">Coverage</em> do it.</div>
+      </div>
+
+      <!-- F6 upload: the app's own reading animation as a flipbook -->
+      <div id="f6" class="clip shot bg-cream" data-start="19" data-duration="2" data-track-index="1">
+        <div class="head"><div class="mono">Step 1</div><div class="serif mid">Upload your policy once.</div></div>
+        <div id="L6a" class="layer" data-src="assets/img/ui/docs-add.png" data-region="348,473,721,490" style="left: 120px; top: 420px; width: 700px; height: 476px"></div>
+        <div id="L6b" class="layer" data-src="assets/img/ui/docs-read-1.png" data-region="1091,473,481,600" style="left: 960px; top: 150px; width: 700px; height: 873px">
+          <img class="flip" data-f="1" src="assets/img/ui/docs-read-2.png" alt="" /><img class="flip" data-f="2" src="assets/img/ui/docs-read-3.png" alt="" />
+          <img class="flip" data-f="3" src="assets/img/ui/docs-read-4.png" alt="" /><img class="flip" data-f="4" src="assets/img/ui/docs-read-5.png" alt="" />
+        </div>
+      </div>
+
+      <!-- F7 reads: here's what we found -->
+      <div id="f7" class="clip shot bg-cream" data-start="21" data-duration="3" data-track-index="1">
+        <div class="head"><div class="mono">Step 2</div><div class="serif mid">Reads every page. Cites every fact.</div></div>
+        <div id="L7" class="layer" data-src="assets/img/ui/docs-added.png" data-region="1091,473,481,600" style="left: 1000px; top: 120px; width: 660px; height: 823px"><div class="sheen"></div></div>
+        <div id="k71" class="chip light" style="left: 120px; top: 520px"><i></i>Policy date · page 1</div>
+        <div id="k72" class="chip light" style="left: 120px; top: 610px"><i></i>Product UIN · page 1</div>
+        <div id="k73" class="chip light" style="left: 120px; top: 700px"><i></i>Insurer · page 1</div>
+        <div id="k74" class="chip warm" style="left: 120px; top: 790px"><i></i>Caught: this plan version was withdrawn</div>
+      </div>
+
+      <!-- F8 tracks and compares: the family home assembles, then the recommendation -->
+      <div id="f8a" class="clip shot bg-app" data-start="24" data-duration="2.3" data-track-index="1">
+        <div id="L8h" class="layer flat" data-src="assets/img/ui/home.png" data-region="348,130,1224,140" style="left: 240px; top: 140px; width: 1440px; height: 165px"></div>
+        <div id="L8k" class="layer" data-src="assets/img/ui/home.png" data-region="348,350,600,251" style="left: 240px; top: 330px; width: 700px; height: 293px"></div>
+        <div id="L8s" class="layer" data-src="assets/img/ui/home.png" data-region="972,350,600,251" style="left: 980px; top: 330px; width: 700px; height: 293px"></div>
+        <div id="L8g" class="layer" data-src="assets/img/ui/home.png" data-region="348,625,1224,314" style="left: 240px; top: 650px; width: 1440px; height: 369px"><div class="sheen"></div></div>
+        <div id="r8k" class="ring" style="left: 262px; top: 520px; width: 420px; height: 70px"></div>
+      </div>
+      <div id="f8b" class="clip shot bg-cream" data-start="26.3" data-duration="2.6" data-track-index="1">
+        <div id="L8r" class="layer" data-src="assets/img/ui/rec.png" data-region="348,264,1224,491" style="left: 210px; top: 190px; width: 1500px; height: 602px"><div class="sheen"></div>
+          <div id="r81" class="ring" style="left: 36px; top: 140px; width: 420px; height: 150px"></div>
+          <div id="r82" class="ring" style="left: 486px; top: 140px; width: 420px; height: 150px"></div>
+          <div id="r83" class="ring" style="left: 936px; top: 140px; width: 520px; height: 150px"></div>
+        </div>
+        <div id="k8" class="chip" style="left: 210px; top: 850px"><i></i>Within her ₹45,000 budget · her hospital in network</div>
+      </div>
+
+      <!-- F9a in her language (the app's Hindi opt-in) -->
+      <div id="f9a" class="clip shot bg-app" data-start="28.9" data-duration="2.7" data-track-index="1">
+        <div id="L9h" class="layer flat" data-src="assets/img/ui/conv-hindi.png" data-region="348,140,1224,70" style="left: 160px; top: 150px; width: 1600px; height: 92px"></div>
+        <div id="L9v" class="layer" data-src="assets/img/ui/conv-hindi.png" data-region="921,424,275,122" style="left: 1060px; top: 330px; width: 560px; height: 248px"></div>
+        <div id="L9r" class="layer" data-src="assets/img/ui/conv-hindi.png" data-region="376,580,746,84" style="left: 160px; top: 640px; width: 1300px; height: 146px"></div>
+      </div>
+      <!-- F9b real Telegram: Gnani voice note out, Kamla's Hindi voice reply, Coverage's answer -->
+      <div id="f9b" class="clip shot bg-cream" data-start="31.6" data-duration="7.4" data-track-index="1">
+        <div class="head"><div class="mono">Real Telegram · Gnani voice</div><div class="serif mid">Her phone. Her language.</div></div>
+        <div id="tg-card" style="position: absolute; left: 1030px; top: 140px; width: 780px; height: 835px; border-radius: 30px; background: #000; box-shadow: 0 50px 100px rgba(16, 24, 20, 0.35)"></div>
+        <div id="tc1" class="bubble" style="left: 120px; top: 470px; max-width: 760px; font-size: 30px"><span class="who mono">Coverage → Kamla</span>“Namaste Kamla ji, main Coverage hoon…”</div>
+        <div id="tc2" class="bubble" style="left: 220px; top: 620px; max-width: 700px; font-size: 30px; background: #1f4d3a; color: #f6f1e7; border-radius: 28px 28px 8px 28px"><span class="who mono">Kamla, by voice</span>“Haan, lekin premium kitna hai?”</div>
+        <div id="tc3" class="bubble" style="left: 120px; top: 780px; max-width: 800px; font-size: 30px"><span class="who mono">Coverage, by voice</span>“Aapka sawaal haan nahi maana gaya.” <em style="font-size: 24px">Your question isn't a yes.</em></div>
+      </div>
+      <!-- F9c a real yes -->
+      <div id="f9c" class="clip shot bg-cream" data-start="39.0" data-duration="2.8" data-track-index="1">
+        <div id="L9cv" class="layer" data-src="assets/img/ui/conv.png" data-region="884,424,312,122" style="left: 1100px; top: 170px; width: 620px; height: 242px"></div>
+        <div id="L9cr" class="layer" data-src="assets/img/ui/conv.png" data-region="376,580,746,112" style="left: 200px; top: 470px; width: 1300px; height: 195px"></div>
+        <div id="k9" class="chip warm" style="left: 200px; top: 720px"><i></i>A question is not a yes</div>
+      </div>
+
+      <!-- F10 her yes, then pay through Pine Labs -->
+      <div id="f10" class="clip shot bg-cream" data-start="41.8" data-duration="3.4" data-track-index="1">
+        <div id="L10y" class="layer" data-src="assets/img/ui/conv-readback.png" data-region="376,476,746,230" style="left: 120px; top: 170px; width: 900px; height: 277px"></div>
+        <div id="L10b" class="layer flat" data-src="assets/img/ui/conv-readback.png" data-region="370,824,300,64" style="left: 120px; top: 490px; width: 450px; height: 96px"></div>
+        <div id="ph-pine" class="phone" style="left: 1180px; top: 80px"><div class="screen"><img src="assets/img/pine-checkout-mobile.png" alt="" /><div class="redact-g" style="left: 16px; top: 80px; width: 160px; height: 26px"></div></div></div>
+        <div id="k10" class="chip" style="left: 120px; top: 700px"><i></i>Pine Labs checkout · exactly ₹44,200</div>
+      </div>
+
+      <!-- F11 the usual problems -->
+      <div id="fx1" class="clip shot bg-cream" data-start="45.2" data-duration="3" data-track-index="1">
+        <div class="fix-q"><div class="mono" style="font-size: 22px; color: #b8532e; margin-bottom: 20px">The usual problem</div><div class="serif">Hidden room caps?<span id="fx1-s" class="strike"></span></div></div>
+        <div id="fx1-a" class="fix-a serif">Flagged before you renew.</div>
+        <div id="Lfx1" class="layer" data-src="assets/img/ui/rec.png" data-region="736,380,380,110" style="left: 1100px; top: 470px; width: 700px; height: 203px"><div class="sheen"></div></div>
+      </div>
+      <div id="fx2" class="clip shot bg-cream" data-start="48.2" data-duration="3" data-track-index="1">
+        <div class="fix-q"><div class="mono" style="font-size: 22px; color: #b8532e; margin-bottom: 20px">The usual problem</div><div class="serif">Someone else saying yes?<span id="fx2-s" class="strike"></span></div></div>
+        <div id="fx2-a" class="fix-a serif">Only she can.</div>
+        <div id="Lfx2" class="layer" data-src="assets/img/ui/conv-anjali.png" data-region="376,649,672,57" style="left: 120px; top: 560px; width: 1400px; height: 119px"></div>
+      </div>
+      <div id="fx3" class="clip shot bg-cream" data-start="51.2" data-duration="3" data-track-index="1">
+        <div class="fix-q"><div class="mono" style="font-size: 22px; color: #b8532e; margin-bottom: 20px">The usual problem</div><div class="serif">OTP calls?<span id="fx3-s" class="strike"></span></div></div>
+        <div id="fx3-a" class="fix-a serif">Coverage never asks.</div>
+        <div id="q3" class="quote"><div class="mono">Coverage's rule · system prompt</div>Never ask for, accept, repeat or store an OTP, card number, bank details or UPI PIN.</div>
+      </div>
+
+      <!-- F12 the terms change -->
+      <div id="f12" class="clip shot bg-cream" data-start="54.2" data-duration="2.6" data-track-index="1">
+        <div id="f12-label" class="mono" style="position: absolute; left: 160px; top: 150px; font-size: 24px; color: #7a7f73">Insurer · final terms · after she agreed</div>
+        <div id="d1" class="diff" style="top: 280px"><span class="k mono">Premium</span><span class="old">₹44,200<span id="x1" class="strike"></span></span><span class="arrow">→</span><span id="n1" class="new">₹44,500</span></div>
+        <div id="d2" class="diff" style="top: 560px"><span class="k mono">Room rent</span><span class="old">Any room<span id="x2" class="strike"></span></span><span class="arrow">→</span><span id="n2" class="new">₹3,000/day</span></div>
+        <div id="f12-dim"></div>
+      </div>
+
+      <!-- F13 silence -->
+      <div id="f13" class="clip shot bg-night" data-start="56.8" data-duration="0.8" data-track-index="1"></div>
+
+      <!-- F14 Coverage stops: count down to zero, then the real screen assembles -->
+      <div id="f14" class="clip shot bg-app" data-start="57.6" data-duration="3" data-track-index="1">
+        <div id="cnt" class="counter center" style="top: 330px; font-size: 300px; color: #b8532e">₹44,200</div>
+        <div id="L14i" class="layer flat" data-src="assets/img/ui/stopped.png" data-region="900,120,120,110" style="left: 870px; top: 70px; width: 180px; height: 165px"></div>
+        <div id="L14h" class="layer flat" data-src="assets/img/ui/stopped.png" data-region="540,236,840,180" style="left: 330px; top: 230px; width: 1260px; height: 270px"></div>
+        <div id="L14d" class="layer" data-src="assets/img/ui/stopped.png" data-region="570,510,780,120" style="left: 450px; top: 540px; width: 1020px; height: 157px"></div>
+        <div id="L14z" class="layer flat" data-src="assets/img/ui/stopped.png" data-region="760,668,400,162" style="left: 660px; top: 757px; width: 600px; height: 243px"></div>
+      </div>
+
+      <!-- F15 close -->
+      <div id="f15" class="clip shot bg-green" data-start="60.6" data-duration="7.1" data-track-index="1">
+        <div id="f15-mark"><div class="wordmark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.6v6.1c0 4.6 3.1 8.1 7.5 9.5 4.4-1.4 7.5-4.9 7.5-9.5V5.6L12 2.8z"/><path d="m8.6 12.1 2.4 2.4 4.6-4.8"/></svg>
+          <span>coverage<span class="d">.</span></span></div></div>
+        <div id="f15-tag" class="center serif">Your insurance, <em>handled.</em> Every year.</div>
+        <div id="f15-sub" class="center serif">Health today. Life and motor next.</div>
+        <div id="f15-partners" class="center mono">Built on Pine Labs · Gnani.ai · AgenticOrg</div>
+        <div id="f15-foot" class="mono"><span>Demo household · Pine UAT sandbox</span><span>Ken × Pine Labs · 2026</span></div>
+      </div>
+
+      <!-- real Telegram footage (cropped, cut) over the F9b card -->
+      <div id="tgwrap" style="position: absolute; left: 1030px; top: 140px; width: 780px; height: 835px; border-radius: 30px; overflow: hidden; opacity: 0">
+        <video id="tgv" class="clip" src="assets/video/telegram-cut.mp4" data-start="31.6" data-duration="7.4" data-track-index="3" data-has-audio="true" data-volume="1" playsinline style="position: absolute; left: 0; top: 0; width: 780px; height: 835px; object-fit: cover"></video>
+      </div>
+
+      <!-- renewal progress strip over the autopilot section -->
+      <div id="strip-clip" class="clip" data-start="24" data-duration="21.2" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1920px; height: 92px">
+        <div id="strip">
+          <div id="st1" class="st on mono"><b></b>Today · read</div><div class="sep"><i id="sp1"></i></div>
+          <div id="st2" class="st mono"><b></b>60 days · compare</div><div class="sep"><i id="sp2"></i></div>
+          <div id="st3" class="st mono"><b></b>Ask Kamla</div><div class="sep"><i id="sp3"></i></div>
+          <div id="st4" class="st mono"><b></b>Clear yes · pay</div><div class="sep"><i id="sp4"></i></div>
+          <div id="st5" class="st mono"><b></b>15 Nov · renewed</div>
+        </div>
+      </div>
+
+      <!-- score: dhol build, hard stop, epic Indian theme, suck into the silence, theme returns on the hit -->
+      <audio id="music-a" src="audio/music/bgm_009.mp3" data-start="0" data-duration="16.1" data-track-index="10" data-volume="0.5" data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.5},{"t":0.18,"v":0.5},{"t":0.3,"v":0.31},{"t":4.26,"v":0.31},{"t":4.51,"v":0.5},{"t":4.63,"v":0.5},{"t":4.75,"v":0.31},{"t":10.33,"v":0.31},{"t":10.48,"v":0.424},{"t":10.58,"v":0.3417},{"t":10.6,"v":0.31},{"t":12.78,"v":0.31},{"t":12.8,"v":0.31},{"t":12.9,"v":0.31},{"t":13.05,"v":0.31},{"t":15.5,"v":0.31},{"t":16.1,"v":0.0}]}]}'></audio>
+      <audio id="music-b" src="audio/music/bgm_011.mp3" data-start="17.4" data-duration="39.2" data-track-index="11" data-volume="0.4" data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.4},{"t":0.23,"v":0.4},{"t":0.35,"v":0.248},{"t":1.33,"v":0.248},{"t":1.58,"v":0.4},{"t":1.7,"v":0.248},{"t":3.07,"v":0.248},{"t":3.32,"v":0.4},{"t":3.58,"v":0.4},{"t":3.7,"v":0.248},{"t":5.68,"v":0.248},{"t":5.93,"v":0.4},{"t":6.58,"v":0.4},{"t":6.7,"v":0.248},{"t":10.47,"v":0.248},{"t":10.72,"v":0.4},{"t":11.48,"v":0.4},{"t":11.6,"v":0.248},{"t":13.98,"v":0.248},{"t":14.0,"v":0.2602},{"t":14.23,"v":0.216},{"t":14.35,"v":0.12},{"t":21.5,"v":0.12},{"t":21.58,"v":0.176},{"t":21.7,"v":0.1612},{"t":21.9,"v":0.248},{"t":23.02,"v":0.248},{"t":23.27,"v":0.4},{"t":24.38,"v":0.4},{"t":24.5,"v":0.248},{"t":27.5,"v":0.248},{"t":27.75,"v":0.4},{"t":27.78,"v":0.4},{"t":27.9,"v":0.248},{"t":30.46,"v":0.248},{"t":30.71,"v":0.4},{"t":30.78,"v":0.4},{"t":30.9,"v":0.248},{"t":33.15,"v":0.248},{"t":33.4,"v":0.4},{"t":33.68,"v":0.4},{"t":33.8,"v":0.248},{"t":35.92,"v":0.248},{"t":36.17,"v":0.4},{"t":36.78,"v":0.4},{"t":36.9,"v":0.248},{"t":38.4,"v":0.248},{"t":39.05,"v":0.0465},{"t":39.2,"v":0.0}]}]}'></audio>
+      <audio id="music-c" src="audio/music/bgm_011.mp3" data-start="57.6" data-media-start="44" data-duration="10.1" data-track-index="12" data-volume="0.5" data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.5},{"t":0.03,"v":0.5},{"t":0.15,"v":0.31},{"t":2.35,"v":0.31},{"t":2.6,"v":0.5},{"t":3.18,"v":0.5},{"t":3.3,"v":0.31},{"t":8.15,"v":0.31},{"t":8.4,"v":0.5},{"t":10.1,"v":0.0}]}]}'></audio>
+      <audio id="riser" src="assets/sfx/riser.mp3" data-start="52.8" data-media-start="6" data-duration="3.4" data-track-index="13" data-volume="0.45"></audio>
+      <!-- trailer sound design -->
+      <audio id="fx01" src="assets/sfx/trailer/boom.wav" data-start="0.35" data-duration="3.14" data-track-index="20" data-volume="0.55"></audio>
+      <audio id="fx02" src="assets/sfx/trailer/swish.wav" data-start="2.0" data-duration="0.45" data-track-index="21" data-volume="0.4"></audio>
+      <audio id="fx03" src="assets/sfx/trailer/swish.wav" data-start="4.75" data-duration="0.45" data-track-index="20" data-volume="0.5"></audio>
+      <audio id="fx04" src="assets/sfx/trailer/swish.wav" data-start="6.2" data-duration="0.45" data-track-index="20" data-volume="0.5"></audio>
+      <audio id="fx05" src="assets/sfx/trailer/swish.wav" data-start="7.95" data-duration="0.45" data-track-index="20" data-volume="0.5"></audio>
+      <audio id="fx06" src="assets/sfx/trailer/swish.wav" data-start="8.7" data-duration="0.45" data-track-index="20" data-volume="0.5"></audio>
+      <audio id="fx07" src="assets/sfx/trailer/boom.wav" data-start="9.35" data-duration="3.14" data-track-index="20" data-volume="0.4"></audio>
+      <audio id="fx08" src="assets/sfx/trailer/slam.wav" data-start="9.35" data-duration="1.49" data-track-index="21" data-volume="0.6"></audio>
+      <audio id="fx09" src="assets/sfx/trailer/slam.wav" data-start="10.55" data-duration="1.49" data-track-index="22" data-volume="0.35"></audio>
+      <audio id="fx10" src="assets/sfx/trailer/slam.wav" data-start="10.95" data-duration="1.49" data-track-index="21" data-volume="0.35"></audio>
+      <audio id="fx11" src="assets/sfx/trailer/slam.wav" data-start="11.35" data-duration="1.49" data-track-index="23" data-volume="0.35"></audio>
+      <audio id="fx12" src="assets/sfx/notification.mp3" data-start="12.85" data-duration="2.455" data-track-index="20" data-volume="0.45"></audio>
+      <audio id="fx13" src="assets/sfx/glitch-1.mp3" data-start="14.6" data-duration="2.638" data-track-index="21" data-volume="0.3"></audio>
+      <audio id="fx14" src="assets/sfx/trailer/suck.wav" data-start="15.1" data-duration="1.2" data-track-index="22" data-volume="0.55"></audio>
+      <audio id="fx15" src="assets/sfx/trailer/heartbeat.wav" data-start="16.35" data-duration="0.9" data-track-index="20" data-volume="0.4"></audio>
+      <audio id="fx16" src="assets/sfx/trailer/ring.wav" data-start="16.4" data-duration="1.2" data-track-index="22" data-volume="0.3"></audio>
+      <audio id="fx17" src="assets/sfx/trailer/boom.wav" data-start="17.4" data-duration="3.14" data-track-index="20" data-volume="0.6"></audio>
+      <audio id="fx18" src="assets/sfx/trailer/braam.wav" data-start="17.4" data-duration="3.68" data-track-index="21" data-volume="0.6"></audio>
+      <audio id="fx19" src="assets/sfx/trailer/swish.wav" data-start="19.0" data-duration="0.45" data-track-index="22" data-volume="0.45"></audio>
+      <audio id="fx20" src="assets/sfx/trailer/swish.wav" data-start="21.0" data-duration="0.45" data-track-index="20" data-volume="0.45"></audio>
+      <audio id="fx21" src="assets/sfx/pop.mp3" data-start="21.9" data-duration="0.72" data-track-index="20" data-volume="0.25"></audio>
+      <audio id="fx22" src="assets/sfx/pop.mp3" data-start="22.3" data-duration="0.72" data-track-index="21" data-volume="0.25"></audio>
+      <audio id="fx23" src="assets/sfx/pop.mp3" data-start="22.7" data-duration="0.72" data-track-index="20" data-volume="0.25"></audio>
+      <audio id="fx24" src="assets/sfx/trailer/slam.wav" data-start="23.2" data-duration="1.49" data-track-index="21" data-volume="0.3"></audio>
+      <audio id="fx25" src="assets/sfx/trailer/swish.wav" data-start="24.0" data-duration="0.45" data-track-index="20" data-volume="0.45"></audio>
+      <audio id="fx26" src="assets/sfx/trailer/slam.wav" data-start="24.6" data-duration="1.49" data-track-index="20" data-volume="0.3"></audio>
+      <audio id="fx27" src="assets/sfx/trailer/swish.wav" data-start="26.3" data-duration="0.45" data-track-index="20" data-volume="0.45"></audio>
+      <audio id="fx28" src="assets/sfx/click.mp3" data-start="27.0" data-duration="0.366" data-track-index="20" data-volume="0.4"></audio>
+      <audio id="fx29" src="assets/sfx/click.mp3" data-start="27.55" data-duration="0.366" data-track-index="20" data-volume="0.4"></audio>
+      <audio id="fx30" src="assets/sfx/click.mp3" data-start="28.1" data-duration="0.366" data-track-index="20" data-volume="0.4"></audio>
+      <audio id="fx31" src="assets/sfx/trailer/swish.wav" data-start="28.9" data-duration="0.45" data-track-index="20" data-volume="0.45"></audio>
+      <audio id="fx32" src="assets/sfx/trailer/swish.wav" data-start="31.6" data-duration="0.45" data-track-index="20" data-volume="0.45"></audio>
+      <audio id="fx33" src="assets/sfx/trailer/swish.wav" data-start="39.0" data-duration="0.45" data-track-index="20" data-volume="0.45"></audio>
+      <audio id="fx34" src="assets/sfx/trailer/swish.wav" data-start="41.8" data-duration="0.45" data-track-index="20" data-volume="0.45"></audio>
+      <audio id="fx35" src="assets/sfx/trailer/slam.wav" data-start="42.9" data-duration="1.49" data-track-index="20" data-volume="0.35"></audio>
+      <audio id="fx36" src="assets/sfx/chime.mp3" data-start="44.6" data-duration="2.5" data-track-index="20" data-volume="0.25"></audio>
+      <audio id="fx37" src="assets/sfx/trailer/swish.wav" data-start="45.2" data-duration="0.45" data-track-index="21" data-volume="0.45"></audio>
+      <audio id="fx38" src="assets/sfx/trailer/boom.wav" data-start="46.55" data-duration="3.14" data-track-index="21" data-volume="0.3"></audio>
+      <audio id="fx39" src="assets/sfx/trailer/slam.wav" data-start="46.55" data-duration="1.49" data-track-index="22" data-volume="0.6"></audio>
+      <audio id="fx40" src="assets/sfx/trailer/swish.wav" data-start="48.2" data-duration="0.45" data-track-index="20" data-volume="0.45"></audio>
+      <audio id="fx41" src="assets/sfx/trailer/boom.wav" data-start="49.35" data-duration="3.14" data-track-index="20" data-volume="0.3"></audio>
+      <audio id="fx42" src="assets/sfx/trailer/slam.wav" data-start="49.35" data-duration="1.49" data-track-index="22" data-volume="0.6"></audio>
+      <audio id="fx43" src="assets/sfx/trailer/swish.wav" data-start="51.2" data-duration="0.45" data-track-index="21" data-volume="0.45"></audio>
+      <audio id="fx44" src="assets/sfx/trailer/boom.wav" data-start="52.25" data-duration="3.14" data-track-index="21" data-volume="0.3"></audio>
+      <audio id="fx45" src="assets/sfx/trailer/slam.wav" data-start="52.25" data-duration="1.49" data-track-index="22" data-volume="0.6"></audio>
+      <audio id="fx46" src="assets/sfx/trailer/swish.wav" data-start="54.2" data-duration="0.45" data-track-index="20" data-volume="0.45"></audio>
+      <audio id="fx47" src="assets/sfx/trailer/slam.wav" data-start="55.2" data-duration="1.49" data-track-index="20" data-volume="0.5"></audio>
+      <audio id="fx48" src="assets/sfx/trailer/suck.wav" data-start="55.6" data-duration="1.2" data-track-index="21" data-volume="0.6"></audio>
+      <audio id="fx49" src="assets/sfx/trailer/slam.wav" data-start="55.7" data-duration="1.49" data-track-index="22" data-volume="0.5"></audio>
+      <audio id="fx50" src="assets/sfx/trailer/heartbeat.wav" data-start="56.85" data-duration="0.9" data-track-index="20" data-volume="0.75"></audio>
+      <audio id="fx51" src="assets/sfx/trailer/ring.wav" data-start="56.9" data-duration="1.2" data-track-index="21" data-volume="0.3"></audio>
+      <audio id="fx52" src="assets/sfx/trailer/boom.wav" data-start="57.6" data-duration="3.14" data-track-index="22" data-volume="0.9"></audio>
+      <audio id="fx53" src="assets/sfx/trailer/braam.wav" data-start="57.6" data-duration="3.68" data-track-index="23" data-volume="1.0"></audio>
+      <audio id="fx54" src="assets/sfx/trailer/slam.wav" data-start="58.8" data-duration="1.49" data-track-index="20" data-volume="0.4"></audio>
+      <audio id="fx55" src="assets/sfx/trailer/boom.wav" data-start="60.6" data-duration="3.14" data-track-index="20" data-volume="0.7"></audio>
+      <audio id="fx56" src="assets/sfx/trailer/braam.wav" data-start="60.65" data-duration="3.68" data-track-index="21" data-volume="0.6"></audio>
+
+      <!-- scratch voiceover (replace with the user's recording) -->
+      <audio id="vo01" src="audio/vo/vo01.wav" data-start="0.3" data-duration="3.96" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo03" src="audio/vo/vo03.wav" data-start="4.75" data-duration="5.58" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo04" src="audio/vo/vo04.wav" data-start="10.6" data-duration="2.20" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo05" src="audio/vo/vo05.wav" data-start="12.9" data-duration="3.50" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo06a" src="audio/vo/vo06a.wav" data-start="16.45" data-duration="0.69" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo06b" src="audio/vo/vo06b.wav" data-start="17.75" data-duration="0.98" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo07" src="audio/vo/vo07.wav" data-start="19.1" data-duration="1.37" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo08" src="audio/vo/vo08.wav" data-start="21.1" data-duration="1.98" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo09" src="audio/vo/vo09.wav" data-start="24.1" data-duration="3.77" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo10" src="audio/vo/vo10.wav" data-start="29.0" data-duration="2.38" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo11" src="audio/vo/vo11.wav" data-start="39.1" data-duration="1.32" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo12" src="audio/vo/vo12.wav" data-start="41.9" data-duration="3.00" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo13" src="audio/vo/vo13.wav" data-start="45.3" data-duration="2.56" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo14" src="audio/vo/vo14.wav" data-start="48.3" data-duration="2.25" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo15" src="audio/vo/vo15.wav" data-start="51.2" data-duration="2.12" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo16" src="audio/vo/vo16.wav" data-start="54.3" data-duration="2.15" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo17" src="audio/vo/vo17.wav" data-start="57.75" data-duration="2.20" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo18" src="audio/vo/vo18.wav" data-start="60.9" data-duration="4.85" data-track-index="5" data-volume="1"></audio>
+    </div>
+
+    <script>
+      // place a region (1920x1080 plate space) of a 2x screenshot inside each .layer
+      document.querySelectorAll(".layer[data-region]").forEach((el) => {
+        const [x, y, w, h] = el.dataset.region.split(",").map(Number);
+        const W = parseFloat(el.style.width), H = parseFloat(el.style.height);
+        const s = Math.max(W / w, H / h);
+        const ph = document.createElement("div");
+        ph.className = "ph";
+        const imgs = [el.dataset.src, ...[...el.querySelectorAll("img.flip")].map((i) => i.getAttribute("src"))];
+        el.querySelectorAll("img.flip").forEach((i) => i.remove());
+        imgs.forEach((src, i) => {
+          const img = document.createElement("img");
+          img.src = src;
+          img.className = i ? "flipf" : "base";
+          img.dataset.f = String(i);
+          img.style.width = 1920 * s + "px";
+          img.style.height = 1080 * s + "px";
+          img.style.left = -x * s + (W - w * s) / 2 + "px";
+          img.style.top = -y * s + (H - h * s) / 2 + "px";
+          if (i) img.style.opacity = "0";
+          ph.appendChild(img);
+        });
+        el.insertBefore(ph, el.firstChild);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const rise = (sel, t, d = 0.45) => tl.fromTo(sel, { opacity: 0, y: 43.2 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+      const pop = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)" }, t);
+      // a UI layer flies in from depth and settles flat
+      const fly = (sel, t, from = {}) => tl.fromTo(sel,
+        { opacity: 0, z: -600, rotationX: 22, rotationY: -14, y: 120, transformPerspective: 1600, ...from },
+        { opacity: 1, z: 0, rotationX: 0, rotationY: 0, x: 0, y: 0, duration: 0.85, ease: "expo.out", transformPerspective: 1600 }, t);
+      const sheen = (sel, t) => tl.fromTo(sel, { xPercent: -130 }, { xPercent: 330, duration: 0.9, ease: "power2.inOut" }, t);
+      const ring = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, t);
+      const drift = (sel, t, d, a = 1, b = 1.04) => tl.fromTo(sel, { scale: a }, { scale: b, duration: d, ease: "none" }, t);
+      const strike = (sel, t) => tl.fromTo(sel, { width: 0 }, { width: "102%", duration: 0.25, ease: "power2.out" }, t);
+
+      tl.set(".sheen", { xPercent: -130 }, 0);
+
+      // F1 introducing: letters cascade, shield draws in, accent line
+      rise("#f1-hi", 0.15, 0.4);
+      tl.fromTo("#f1-shield", { opacity: 0, rotation: -25, scale: 0.6 }, { opacity: 1, rotation: 0, scale: 1, duration: 0.7, ease: "back.out(1.8)" }, 0.35);
+      tl.fromTo("#f1-word .letter", { opacity: 0, y: 70, rotationX: -90, transformPerspective: 800 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.55, ease: "power4.out", stagger: 0.045 }, 0.45);
+      tl.fromTo("#f1-line", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 1.5);
+      rise("#f1-sub", 2.05, 0.55);
+      tl.to("#f1-mark", { scale: 1.05, duration: 3.6, ease: "none" }, 1.0);
+
+      // F2 the pile builds, the camera shakes, the room darkens
+      [["#pa", 4.75, -3, -400], ["#pb", 6.2, 2, 400], ["#pc", 7.95, -4, 500], ["#pd", 8.7, 3, -500], ["#pe", 9.35, -2, 0]].forEach(([s, t, r, x]) =>
+        tl.fromTo(s, { opacity: 0, x, y: -160, scale: 1.25, rotation: r * 4, filter: "blur(12px)" },
+          { opacity: 1, x: 0, y: 0, scale: 1, rotation: r, filter: "blur(0px)", duration: 0.38, ease: "power3.out" }, t));
+      tl.to("#f2-dim", { opacity: 0.55, duration: 5.6, ease: "none" }, 4.8);
+      tl.fromTo("#f2-cam", { scale: 1 }, { scale: 1.08, duration: 5.9, ease: "none" }, 4.6);
+      tl.to("#f2-cam", { x: 8, duration: 0.05, repeat: 7, yoyo: true, ease: "none" }, 9.35);
+
+      // F3 three policies dealt like cards
+      [["#po1", 10.55, -6], ["#po2", 10.95, 0], ["#po3", 11.35, 6]].forEach(([s, t, r]) =>
+        tl.fromTo(s, { opacity: 0, y: 260, rotationY: 90, rotation: 0, transformPerspective: 1400 },
+          { opacity: 1, y: 0, rotationY: 0, rotation: r, duration: 0.5, ease: "back.out(1.3)", transformPerspective: 1400 }, t));
+      tl.to(["#po1", "#po2", "#po3"], { y: -14, duration: 0.6, ease: "sine.inOut", stagger: 0.08 }, 12.0);
+
+      // F4 the call: phone buzzes, rings pulse, the OTP line glitches
+      tl.fromTo("#call", { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 12.85);
+      tl.to("#call", { rotation: 1.8, duration: 0.05, repeat: 13, yoyo: true, ease: "none" }, 13.35);
+      tl.fromTo("#p1", { scale: 0.6, opacity: 0.9 }, { scale: 3.2, opacity: 0, duration: 1.2, repeat: 2, ease: "power1.out" }, 13.0);
+      tl.fromTo("#p2", { scale: 0.6, opacity: 0.9 }, { scale: 3.2, opacity: 0, duration: 1.2, repeat: 1, ease: "power1.out" }, 13.6);
+      tl.fromTo("#call-btns", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 13.0);
+      pop("#scam", 13.95);
+      tl.fromTo("#glitch", { opacity: 0 }, { opacity: 1, duration: 0.06, repeat: 5, yoyo: true }, 14.6);
+      tl.fromTo("#scam", { x: 0 }, { x: -10, duration: 0.04, repeat: 7, yoyo: true }, 14.6);
+      rise("#scam-note", 15.1, 0.35);
+
+      // F5 let it be, then the burst
+      tl.fromTo("#f5a-t", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power2.out" }, 16.4);
+      tl.fromTo("#burst", { scale: 0, opacity: 1 }, { scale: 260, opacity: 0, duration: 1.2, ease: "expo.out" }, 17.4);
+      tl.fromTo("#f5b-t", { opacity: 0, scale: 1.35, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 17.42);
+      tl.to("#f5b-t", { scale: 1.06, duration: 1.1, ease: "none" }, 17.9);
+
+      // F6 upload: cards fly in, the reading card flips through the app's own frames
+      rise("#f6 .head", 19.02, 0.35);
+      fly("#L6a", 19.05, { x: -200 });
+      fly("#L6b", 19.25, { x: 240, rotationY: 18 });
+      [1, 2, 3, 4].forEach((f) => tl.set(`#L6b .flipf[data-f="${f}"]`, { opacity: 1 }, 19.55 + f * 0.3));
+
+      // F7 what we found
+      rise("#f7 .head", 21.02, 0.35);
+      fly("#L7", 21.05, { x: 260, rotationY: 20 });
+      sheen("#L7 .sheen", 21.7);
+      pop("#k71", 21.9); pop("#k72", 22.3); pop("#k73", 22.7); pop("#k74", 23.2);
+      drift("#L7", 21.9, 2.1, 1, 1.03);
+
+      // progress strip
+      tl.fromTo("#strip", { y: -100 }, { y: 0, duration: 0.5, ease: "power3.out" }, 24.0);
+      const step = (n, t) => {
+        tl.to(`#sp${n - 1}`, { scaleX: 1, duration: 0.45, ease: "power2.inOut" }, t - 0.3);
+        tl.set(`#st${n}`, { className: "st on mono" }, t);
+        tl.fromTo(`#st${n} b`, { scale: 1.8 }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, t);
+      };
+      step(2, 25.2); step(3, 29.0); step(4, 41.9); step(5, 44.6);
+
+      // F8a the family home assembles in depth
+      fly("#L8h", 24.05, { y: -80, rotationX: -18 });
+      fly("#L8k", 24.25, { x: -260 });
+      fly("#L8s", 24.4, { x: 260, rotationY: 18 });
+      fly("#L8g", 24.6, { y: 220, rotationX: 30 });
+      sheen("#L8g .sheen", 25.3);
+      ring("#r8k", 25.4);
+      // F8b recommendation, values ringed as they are spoken
+      fly("#L8r", 26.3, { z: -900, rotationX: 28, y: 200 });
+      sheen("#L8r .sheen", 26.9);
+      ring("#r81", 27.0); ring("#r82", 27.55); ring("#r83", 28.1);
+      pop("#k8", 28.2);
+      drift("#L8r", 27.0, 1.9, 1, 1.025);
+
+      // F9a Hindi
+      tl.fromTo("#L9h", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 28.92);
+      fly("#L9v", 29.3, { x: 260, rotationY: 20 });
+      fly("#L9r", 30.0, { x: -200, rotationY: -14 });
+      // F9b real Telegram exchange
+      rise("#f9b .head", 31.62, 0.4);
+      tl.fromTo("#tg-card", { opacity: 0, y: 200, rotationX: 20, transformPerspective: 1600 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.6, ease: "expo.out" }, 31.6);
+      tl.fromTo("#tgwrap", { opacity: 0, y: 200 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 31.6);
+      tl.to("#tgwrap", { opacity: 0, duration: 0.05 }, 38.95);
+      pop("#tc1", 32.3); pop("#tc2", 34.3); pop("#tc3", 37.25);
+      // F9c a question is not a yes
+      fly("#L9cv", 39.02, { x: 260, rotationY: 18 });
+      fly("#L9cr", 39.3, { x: -200, rotationY: -14 });
+      pop("#k9", 40.4);
+
+      // F10 her yes, then Pine
+      fly("#L10y", 41.82, { x: -220, rotationY: -16 });
+      tl.fromTo("#L10b", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 42.4);
+      tl.to("#L10b", { scale: 0.94, duration: 0.12, yoyo: true, repeat: 1 }, 42.95);
+      tl.fromTo("#ph-pine", { opacity: 0, y: 260, rotationX: 26, transformPerspective: 1600 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.75, ease: "expo.out" }, 42.8);
+      pop("#k10", 43.7);
+
+      // F11 the usual problems, struck through, answered with real proof
+      [["#fx1", 45.2, 46.75, "#Lfx1"], ["#fx2", 48.2, 49.55, "#Lfx2"], ["#fx3", 51.2, 52.45, "#q3"]].forEach(([id, t, ans, proof]) => {
+        tl.fromTo(id + " .fix-q", { opacity: 0, x: -80, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, t + 0.02);
+        strike(id + "-s", ans - 0.2);
+        tl.fromTo(id + "-a", { opacity: 0, y: 43.2 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, ans);
+        fly(proof, t + 0.35, { x: 240, rotationY: 18 });
+      });
+      sheen("#Lfx1 .sheen", 46.8);
+
+      // F12 the change, then the lights go down
+      rise("#f12-label", 54.23, 0.3);
+      rise("#d1", 54.28, 0.3);
+      rise("#d2", 54.42, 0.3);
+      tl.set(["#n1", "#n2"], { opacity: 0 }, 54.2);
+      tl.fromTo("#x1", { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power2.out" }, 55.2);
+      tl.fromTo("#n1", { opacity: 0, x: -40, scale: 1.2 }, { opacity: 1, x: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 55.25);
+      tl.fromTo("#x2", { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power2.out" }, 55.7);
+      tl.fromTo("#n2", { opacity: 0, x: -40, scale: 1.2 }, { opacity: 1, x: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 55.75);
+      tl.to("#f12-dim", { opacity: 0.7, duration: 0.7, ease: "power1.in" }, 56.1);
+
+      // F14 ₹47.2,200 counts down to ₹0, then the real "stopped" screen assembles
+      const money = { v: 44200 };
+      const cnt = document.getElementById("cnt");
+      tl.fromTo(money, { v: 44200 }, { v: 0, duration: 1.0, ease: "power3.in",
+        onUpdate: () => { cnt.textContent = "₹" + Math.round(money.v).toLocaleString("en-IN"); } }, 57.65);
+      tl.fromTo("#cnt", { scale: 1 }, { scale: 1.12, duration: 1.0, ease: "power2.in" }, 57.65);
+      tl.to("#cnt", { opacity: 0, scale: 0.6, duration: 0.25, ease: "power2.in" }, 58.7);
+      tl.set(["#L14i", "#L14h", "#L14d", "#L14z"], { opacity: 0 }, 57.6);
+      tl.fromTo("#L14i", { opacity: 0, scale: 0.4, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, 58.8);
+      tl.fromTo("#L14h", { opacity: 0, scale: 1.3, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 58.9);
+      fly("#L14d", 59.2, { y: 160, rotationX: 30 });
+      tl.fromTo("#L14z", { opacity: 0, y: 43.2, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 59.5);
+
+      // F15 close
+      tl.fromTo("#f15-mark .wordmark", { opacity: 0, scale: 0.85, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 60.65);
+      tl.to("#f15-mark .wordmark", { scale: 1.04, duration: 6.3, ease: "none" }, 61.3);
+      rise("#f15-tag", 61.6, 0.6);
+      rise("#f15-sub", 63.2, 0.5);
+      tl.fromTo(["#f15-partners", "#f15-foot"], { opacity: 0 }, { opacity: 1, duration: 0.6 }, 64.0);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
