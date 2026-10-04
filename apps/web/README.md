@@ -1,9 +1,31 @@
 # Coverage UI
 
-The main dashboard (`/`) and policyholder entry (`/policyholder`) now share a
-five-step document journey: get started, add documents, review facts, compare
-cover, and choose a next step. Life and health documents stay in separate lists.
-The view toggle keeps the current session's documents and review state.
+The health case opens as a family home, with the same source-backed fictional
+Sharma household and a small Demo badge. Provenance and export live in the
+Evidence drawer. English is the default; Kamla (63) can explicitly opt into Hindi
+for her conversation. Voice-note waveforms are labelled demo transcript
+illustrations, not audio recordings or identity verification.
+
+| Route                   | Screen                                                            |
+| ----------------------- | ----------------------------------------------------------------- |
+| `/`                     | Family home: Kamla and Suresh, shared cover and renewal countdown |
+| `/conversation`         | Question, answer, risk acknowledgement and two-step read-back     |
+| `/recommendation`       | Before/after proposal, with alternatives collapsed                |
+| `/payment-stopped`      | Synthetic changed-term stop, zero charged                         |
+| `/conversation/changed` | Fresh rehearsal using ₹44,500 and the ₹3,000/day cap              |
+| `/documents`            | Guided PDF intake, facts, separate health/life comparisons        |
+| `/policyholder`         | Personal presentation of the same document journey                |
+| `/options`              | Official product references and provider discovery                |
+
+`/demo` and `/demo/policyholder` remain aliases for the family home. The fixed
+demo clock is 4 October 2026, so the 15 November renewal is 42 days away. Source
+snapshots and the historical handoff remain unmodified. No family-screen action
+creates a payment or policy; the local read-back never becomes a payment grant.
+
+The five-step document journey keeps life and health documents in separate
+lists. Its view toggle preserves documents and review state within the page.
+After intake responds, the UI reveals only its actual page-backed facts, using
+the returned page count. Unrecognised layouts do not acquire sample benefits.
 
 ## Run the connected local workspace
 
@@ -41,8 +63,7 @@ authorize a payment.
 
 ## Separate demonstrations
 
-The former Sharma dashboard is now `/demo`, with `/demo/policyholder` for its
-policyholder view. It uses the saved synthetic case/KB snapshot and recorded
+The family screens use the saved synthetic case/KB snapshot and recorded
 portal handoff; run `pnpm --filter web demo:sync` when those files change.
 
 `/sandbox-checkout` drives core → payments → insurer-sim using a separate Test
@@ -62,7 +83,7 @@ pnpm --filter web test:e2e
 ```
 
 Tests cover review gating, corrections, category separation, phone layout,
-legacy case evidence and consent, and connected mock checkout. Real UAT tests
+family evidence, English/Hindi opt-in, consent, changed-term re-approval and PDF fact reveals, and connected mock checkout. Real UAT tests
 are skipped automatically in fallback mode. No automated test creates a real
 consent or checkout. The attached private illustration was checked separately
 through upload → extraction → review → comparison and is not a repository fixture.
