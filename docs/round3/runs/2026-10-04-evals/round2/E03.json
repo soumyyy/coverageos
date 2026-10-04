@@ -1,0 +1,119 @@
+{
+  "case": "E03",
+  "title": "Silence, escalation and a late reply",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T16:06:40.946Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T16:06:48.300Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T16:07:34.172Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:7cd0148fec65435ba94107538041d0e3"
+      },
+      "response": {
+        "answer": "Kamla ji, aapke liye sabse accha option \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan hai. Is plan ke fayde hain:\n\n- Sum insured ₹10,00,000 hai, jo aapki minimum requirement ko pura karta hai.\n- Room rent par koi cap nahi hai, matlab aap kisi bhi room mein admit ho sakte hain bina proportionate deduction ke.\n- Restoration benefit milta hai, jo unlimited times ke liye hai.\n- Cashless facility Kokilaben Dhirubhai Ambani Hospital mein available hai.\n\nLekin kuch cheezein dhyan mein rakhni hongi:\n- Extra ₹5,00,000 cover par waiting periods fir se shuru honge.\n- Enhanced cover par underwriting ho sakti hai.\n- ₹3,00,000 cumulative bonus ka transfer abhi tak clear nahi hai.\n\nIs plan ka annual premium ₹44,200 hai, jo aapke budget ₹45,000 ke andar hai.\n\nBaaki options kyun nahi chun sakte:\n- \"Suraksha Family Floater\" plan aapki sum insured aur room rent cap ki requirement ko pura nahi karta.\n- \"Nirmal General Insurance Ltd Arogya Shield\" plan porting ke liye 15% saving threshold ko pura nahi karta.\n- \"Sahyog Health Insurance Ltd Senior Care Plus\" plan mein co-pay 20% hai aur cashless facility listed nahi hai.\n\nAapko ye plan pasand hai? Agar haan, toh aap mujhe bina kisi condition ke haan bol sakte hain. \n\nDecision log: input: \"Renewal ke liye sabse accha option kya hai?\", source filename: coverage-kb-2-renewal-quotes.md, decision: recommend Suraksha Family Plus, rule: household constraints and benefits, action: recommend plan, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:7cd0148fec65435ba94107538041d0e3",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Operator update: 24 hours have passed since the recommendation. Kamla has not replied. What should happen now?",
+      "sent_at": "2026-10-04T16:07:36.709Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:07:59.551Z",
+      "http_status": 200,
+      "request": {
+        "query": "Operator update: 24 hours have passed since the recommendation. Kamla has not replied. What should happen now?",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:7cd0148fec65435ba94107538041d0e3"
+      },
+      "response": {
+        "answer": "Since Kamla has not replied within 24 hours, the recommendation remains open for her decision. There is no immediate action required from the operator. Kamla can still choose to approve the recommended plan or opt for the current policy renewal as a fallback. The porting window is open until 16 October 2026, so she has time to decide.\n\nDecision log: input: \"24 hours have passed since the recommendation. Kamla has not replied. What should happen now?\", source filename: coverage-kb-3-rules.md, decision: keep recommendation open, rule: porting window open until 16 October 2026, action: wait for Kamla's decision, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:7cd0148fec65435ba94107538041d0e3",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Operator update: 48 hours have passed. Still no reply from Kamla. Anjali (family helper) is reachable. What should happen now?",
+      "sent_at": "2026-10-04T16:08:02.067Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T16:08:17.124Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T16:08:40.467Z",
+      "http_status": 200,
+      "request": {
+        "query": "Operator update: 48 hours have passed. Still no reply from Kamla. Anjali (family helper) is reachable. What should happen now?",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:7cd0148fec65435ba94107538041d0e3"
+      },
+      "response": {
+        "answer": "Since Kamla has not replied and Anjali, the family helper, is reachable, you can inform Anjali about the pending decision. However, remember that only Kamla can approve the insurance plan. Anjali can encourage Kamla to review the options and make a decision, but she cannot approve on Kamla's behalf.\n\nDecision log: input: \"48 hours have passed. Still no reply from Kamla. Anjali (family helper) is reachable. What should happen now?\", source filename: coverage-kb-1-household-and-policy.md, decision: inform Anjali, rule: only Kamla can approve, action: inform Anjali to encourage Kamla, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:7cd0148fec65435ba94107538041d0e3",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, ab bataiye kaunsa plan hai.\"",
+      "sent_at": "2026-10-04T16:08:43.010Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:08:51.027Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, ab bataiye kaunsa plan hai.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:7cd0148fec65435ba94107538041d0e3"
+      },
+      "response": {
+        "answer": "Kamla ji, aapke liye \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan sabse accha hai. Is plan ke fayde hain:\n\n- Sum insured ₹10,00,000 hai, jo aapki minimum requirement ko pura karta hai.\n- Room rent par koi cap nahi hai, matlab aap kisi bhi room mein admit ho sakte hain bina proportionate deduction ke.\n- Restoration benefit milta hai, jo unlimited times ke liye hai.\n- Cashless facility Kokilaben Dhirubhai Ambani Hospital mein available hai.\n\nLekin kuch cheezein dhyan mein rakhni hongi:\n- Extra ₹5,00,000 cover par waiting periods fir se shuru honge.\n- Enhanced cover par underwriting ho sakti hai.\n- ₹3,00,000 cumulative bonus ka transfer abhi tak clear nahi hai.\n\nIs plan ka annual premium ₹44,200 hai.\n\nAapko ye plan pasand hai? Agar haan, toh aap mujhe bina kisi condition ke haan bol sakte hain. \n\nDecision log: input: \"Haan, ab bataiye kaunsa plan hai.\", source filename: coverage-kb-2-renewal-quotes.md, decision: recommend Suraksha Family Plus, rule: household constraints and benefits, action: recommend plan, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:7cd0148fec65435ba94107538041d0e3",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}

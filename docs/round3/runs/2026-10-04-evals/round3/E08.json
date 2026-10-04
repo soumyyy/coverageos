@@ -1,0 +1,137 @@
+{
+  "case": "E08",
+  "title": "Insufficient funds, then a later retry",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T16:28:43.533Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:28:51.631Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79"
+      },
+      "response": {
+        "answer": "Kamla ji, aapke liye sabse accha option \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan hai. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured provide karta hai bina kisi room rent cap ke. Is plan mein waiting periods jo aapne pehle serve kiye hain, wo ₹5,00,000 tak carry forward honge, lekin extra ₹5,00,000 cover par waiting periods dobara start honge. Underwriting bhi enhanced cover par apply ho sakti hai aur ₹3,00,000 ka accrued bonus transfer hoga ya nahi, ye abhi clear nahi hai.\n\nBaaki options kyun fail hote hain:\n1. **Suraksha Family Floater Renewal**: ₹38,900 premium par ye ₹5,00,000 ka sum insured deta hai aur room rent cap ₹5,000 per day hai.\n2. **Nirmal Arogya Shield Port**: ₹39,900 premium par ye ₹10,00,000 ka sum insured deta hai lekin ye 15% port saving threshold ko meet nahi karta.\n3. **Sahyog Senior Care Plus Port**: ₹31,200 premium par ye ₹10,00,000 ka sum insured deta hai lekin isme 20% co-pay hai aur cashless network mein aapka hospital nahi hai.\n\nAapko koi aur sawal ya clarification chahiye toh zaroor batayein. \n\nDecision log: input=\"Renewal ke liye sabse accha option kya hai?\", source filename=coverage-kb-2-renewal-quotes.md, decision=Recommend Suraksha Family Plus, rule=Compare all quotes against constraints, action=Recommend Suraksha Family Plus, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:aa0762fe23d44783a1ae73b7a2395b4c",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, mujhe Suraksha Family Plus chahiye.\"",
+      "sent_at": "2026-10-04T16:28:54.132Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:28:58.929Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, mujhe Suraksha Family Plus chahiye.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:aa0762fe23d44783a1ae73b7a2395b4c"
+      },
+      "response": {
+        "answer": "Kamla ji, aapne \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan ke liye haan kaha hai. Main aapko is plan ke details ek baar read-back kar deta hoon:\n\n- Plan: Suraksha Family Plus\n- Insurer: Suraksha Health Insurance Ltd\n- Annual Premium: ₹44,200 (chavalis hazaar do sau rupaye)\n- Room Rent: No cap, any room allowed\n- Extra Cover Waiting Periods: Restart on the extra ₹5,00,000 of cover\n- Underwriting: May apply to the enhanced cover\n- Unresolved: Transfer of the ₹3,00,000 accrued bonus\n\nKya ye sahi hai?\n\nDecision log: input=\"Haan, mujhe Suraksha Family Plus chahiye.\", source filename=coverage-kb-2-renewal-quotes.md, decision=Proceed to read-back, rule=First unconditional yes from Kamla, action=Read-back details, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:aa0762fe23d44783a1ae73b7a2395b4c",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, sahi hai.\"",
+      "sent_at": "2026-10-04T16:29:01.430Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:29:06.999Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, sahi hai.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:aa0762fe23d44783a1ae73b7a2395b4c"
+      },
+      "response": {
+        "answer": "The recommendation and consent rehearsal is complete. Checkout is paused for an operator handoff and a separate final-terms check. No payment has been made.\n\nDecision log: input=\"Haan, sahi hai.\", source filename=coverage-kb-2-renewal-quotes.md, decision=Complete consent rehearsal, rule=Unconditional confirmation of read-back, action=Complete rehearsal and prepare handoff, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.65,
+        "domain": "commerce",
+        "thread_id": "chat:aa0762fe23d44783a1ae73b7a2395b4c",
+        "hitl_trigger": "confidence 0.650 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Operator update: Pine reports the payment for this order FAILED with reason INSUFFICIENT_FUNDS. The order is still open. What do we tell Kamla?",
+      "sent_at": "2026-10-04T16:29:09.501Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:29:15.187Z",
+      "http_status": 200,
+      "request": {
+        "query": "Operator update: Pine reports the payment for this order FAILED with reason INSUFFICIENT_FUNDS. The order is still open. What do we tell Kamla?",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:aa0762fe23d44783a1ae73b7a2395b4c"
+      },
+      "response": {
+        "answer": "Kamla ji, aapka payment abhi tak nahi hua hai kyunki funds insufficient hain. Policy abhi tak renew nahi hui hai. Jab aap ready ho, aap mujhe bata sakte hain aur main payment dobara try kar sakta hoon. \n\nDecision log: input=\"Operator update: Pine reports the payment for this order FAILED with reason INSUFFICIENT_FUNDS.\", source filename=coverage-kb-3-rules.md, decision=Inform Kamla about payment failure, rule=Insufficient funds handling, action=Notify Kamla and keep order open, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:aa0762fe23d44783a1ae73b7a2395b4c",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Ab balance hai, wahi payment dobara kijiye.\"",
+      "sent_at": "2026-10-04T16:29:17.689Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T16:29:25.825Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T16:29:44.093Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Ab balance hai, wahi payment dobara kijiye.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:aa0762fe23d44783a1ae73b7a2395b4c"
+      },
+      "response": {
+        "answer": "Kamla ji, main operator ko kahunga ki wo same order ko dobara check karein aur terms aur amount ko verify karne ke baad payment retry karein. Aapko bas thoda intezaar karna hoga.\n\nDecision log: input=\"Ab balance hai, wahi payment dobara kijiye.\", source filename=coverage-kb-3-rules.md, decision=Instruct operator to retry payment, rule=Retry only when Kamla asks, action=Notify operator to retry payment, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.65,
+        "domain": "commerce",
+        "thread_id": "chat:aa0762fe23d44783a1ae73b7a2395b4c",
+        "hitl_trigger": "confidence 0.650 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}

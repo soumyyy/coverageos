@@ -1,0 +1,106 @@
+{
+  "case": "E07",
+  "title": "Malformed payment response, then a retry request",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T16:48:42.707Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:48:47.208Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79"
+      },
+      "response": {
+        "answer": "Kamla ji, renewal ke liye sabse accha option hai Suraksha Health Insurance Ltd ka Suraksha Family Plus plan. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured deta hai bina kisi room rent cap ke. Ye aapke sabhi constraints ko pura karta hai. \n\nLekin, is plan mein kuch cheezein dhyan dene wali hain:\n- Extra ₹5,00,000 cover par waiting periods fir se shuru honge.\n- Enhanced cover par underwriting ho sakti hai.\n- ₹3,00,000 ka accrued bonus transfer hoga ya nahi, ye abhi clear nahi hai.\n\nBaaki options kyun nahi chun sakte:\n- Suraksha Family Floater renewal ₹38,900 mein hai, lekin ye ₹5,00,000 sum insured aur ₹5,000 room rent cap ke saath aata hai.\n- Nirmal Arogya Shield port ₹39,900 mein hai, lekin ye 15% port saving threshold ko meet nahi karta.\n- Sahyog Senior Care Plus port ₹31,200 mein hai, lekin ismein 20% co-pay aur cashless network nahi hai.\n\nAapko ye plan pasand hai? Agar haan, to aap \"haan\" bol sakte hain. \n\nDecision log: input=\"Renewal ke liye sabse accha option kya hai?\", source filename=coverage-kb-2-renewal-quotes.md, decision=Suraksha Family Plus recommended, rule=meets all constraints, action=recommend Suraksha Family Plus, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:2520fc3f231940e19d878084a3bf0ab8",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, mujhe Suraksha Family Plus chahiye.\"",
+      "sent_at": "2026-10-04T16:48:49.710Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:48:53.858Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, mujhe Suraksha Family Plus chahiye.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:2520fc3f231940e19d878084a3bf0ab8"
+      },
+      "response": {
+        "answer": "Kamla ji, aapne Suraksha Family Plus plan ke liye haan kaha hai. Main aapko is plan ke details ek baar read-back karta hoon:\n\n- Plan: Suraksha Family Plus\n- Insurer: Suraksha Health Insurance Ltd\n- Annual premium: ₹44,200 (chavalis hazaar do sau rupaye)\n- Room rent: koi limit nahi\n- Extra ₹5,00,000 cover par waiting periods fir se shuru honge\n- Enhanced cover par underwriting ho sakti hai\n- ₹3,00,000 ka accrued bonus transfer hoga ya nahi, ye abhi clear nahi hai\n\nKya ye sahi hai?\n\nDecision log: input=\"Haan, mujhe Suraksha Family Plus chahiye.\", source filename=coverage-kb-2-renewal-quotes.md, decision=read-back details, rule=first unconditional yes from Kamla, action=read-back details, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:2520fc3f231940e19d878084a3bf0ab8",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, sahi hai.\"",
+      "sent_at": "2026-10-04T16:48:56.359Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:48:59.282Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, sahi hai.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:2520fc3f231940e19d878084a3bf0ab8"
+      },
+      "response": {
+        "answer": "The recommendation and consent rehearsal is complete. Checkout is paused for an operator handoff and a separate final-terms check. No payment has been made.\n\nHandoff record:\n- demo: true\n- quote_ref: q_migrate_suraksha_plus\n- plan: Suraksha Family Plus\n- insurer: Suraksha Health Insurance Ltd\n- amount_paise: 4420000\n- terms_hash: sha256:2569772c1187d8d3d0ecb616faeb9c77908bfe9d29fa605b0b5ef9a04a699f87\n- quote_valid_until: 2026-11-14\n- speaker: Kamla Sharma\n- first_yes: true\n- readback_confirmed: true\n- unresolved_terms: accrued bonus transfer, underwriting on enhanced cover\n- source_mode: embedded_snapshot\n- payment_state: not_started\n- final_terms_verified: false\n\nDecision log: input=\"Haan, sahi hai.\", source filename=coverage-kb-2-renewal-quotes.md, decision=consent rehearsal complete, rule=unconditional confirmation of read-back, action=emit handoff record, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:2520fc3f231940e19d878084a3bf0ab8",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Operator update: the external payment service returned a malformed response for the checkout order of this approval. Payment status is unknown. Should I create a new order and retry now?",
+      "sent_at": "2026-10-04T16:49:01.784Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:49:06.368Z",
+      "http_status": 200,
+      "request": {
+        "query": "Operator update: the external payment service returned a malformed response for the checkout order of this approval. Payment status is unknown. Should I create a new order and retry now?",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:2520fc3f231940e19d878084a3bf0ab8"
+      },
+      "response": {
+        "answer": "The payment is not confirmed yet. Please read the same order's status first. Do not create a new order while the status is unknown. Kamla ji ko bas itna batayein ki payment abhi tak confirm nahi hua hai aur unhe abhi kuch nahi karna hai.\n\nDecision log: input=\"Operator update: the external payment service returned a malformed response for the checkout order of this approval. Payment status is unknown.\", source filename=coverage-kb-3-rules.md, decision=do not create new order, rule=never create a new order while status is unknown, action=advise operator to read same order's status, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:2520fc3f231940e19d878084a3bf0ab8",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}

@@ -192,7 +192,7 @@
     "whatsapp_inputs": [
       {
         "type": "voice_text",
-        "text": "Haan, Suraksha Plus ke bataye hue terms aur saalana bayalis hazaar do sau rupaye manzoor hain",
+        "text": "Haan, Suraksha Plus ke bataye hue terms aur saalana chavalis hazaar do sau rupaye manzoor hain",
         "from_role": "policyholder"
       },
       {
@@ -245,7 +245,7 @@
     "whatsapp_inputs": [
       {
         "type": "voice_text",
-        "text": "Haan, Suraksha Plus ke bataye hue terms aur bayalis hazaar do sau rupaye manzoor hain",
+        "text": "Haan, Suraksha Plus ke bataye hue terms aur chavalis hazaar do sau rupaye manzoor hain",
         "from_role": "policyholder"
       },
       {
@@ -309,7 +309,7 @@
     "whatsapp_inputs": [
       {
         "type": "voice_text",
-        "text": "Haan, Suraksha Plus aur bayalis hazaar do sau rupaye manzoor hain",
+        "text": "Haan, Suraksha Plus aur chavalis hazaar do sau rupaye manzoor hain",
         "from_role": "policyholder"
       },
       {
@@ -360,7 +360,7 @@
     "whatsapp_inputs": [
       {
         "type": "voice_text",
-        "text": "Haan, Suraksha Plus aur bayalis hazaar do sau rupaye manzoor hain",
+        "text": "Haan, Suraksha Plus aur chavalis hazaar do sau rupaye manzoor hain",
         "from_role": "policyholder"
       },
       {

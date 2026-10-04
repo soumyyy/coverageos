@@ -1,0 +1,87 @@
+[
+  {
+    "id": "axis-term-plus",
+    "kind": "policy",
+    "url": "https://www.axismaxlife.com/static-page/assets/homepage/STPP-Policy-Document.pdf"
+  },
+  {
+    "id": "axis-term-plus-cis",
+    "kind": "cis",
+    "url": "https://www.axismaxlife.com/static-page/assets/homepage/STPP-CIS.pdf"
+  },
+  {
+    "id": "axis-term-plus-archived",
+    "kind": "policy",
+    "url": "https://www.axismaxlife.com/static-page/assets/homepage/104N127V05_Smart%20Term%20Plan%20Plus_Policy%20Document_Withdrawn.pdf"
+  },
+  {
+    "id": "sbi-shield-plus",
+    "kind": "policy",
+    "url": "https://www.sbilife.co.in/documents/d/sbil/policy-document-15"
+  },
+  {
+    "id": "sbi-shield-plus-cis",
+    "kind": "cis",
+    "url": "https://www.sbilife.co.in/documents/d/sbil/customer-information-sheet-cis-13"
+  },
+  {
+    "id": "icici-pru-smart-plus",
+    "kind": "policy",
+    "url": "https://www.iciciprulife.com/content/dam/icicipru/download-centre/specimenpolicy/2026/ICICI_Pru_iProtect_Smart_Plus_Valid_from_10092026_to_till_date_UIN_105N205V06.pdf"
+  },
+  {
+    "id": "hdfc-life-supreme-plus",
+    "kind": "brochure",
+    "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/HDFC-Life-click-2-protect-supreme-plus.pdf"
+  },
+  {
+    "id": "hdfc-life-supreme-plus-wording",
+    "kind": "policy",
+    "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/customer-services/policy-documents-pdf/protection-live/hdfc-life-click-2-protect-supreme-plus.pdf"
+  },
+  {
+    "id": "lic-tech-term",
+    "kind": "policy",
+    "url": "https://originlic.licindia.in/documents/20121/1243736/Policy%2Bdocument_LIC%27s_New%2BTech-Term_V02.pdf/0880e486-f66a-4d65-6c4b-9bc45253de0e?t=1732264536744"
+  },
+  {
+    "id": "care-supreme",
+    "kind": "policy",
+    "url": "https://cms.careinsurance.com/cms/public/uploads/download_center/care-supreme---policy-terms-&-conditions-(effective-from-29-april-2026).pdf"
+  },
+  {
+    "id": "care-supreme-cis",
+    "kind": "cis",
+    "url": "https://cms.careinsurance.com/cms/public/uploads/download_center/care-supreme---customer-information-sheet.pdf"
+  },
+  {
+    "id": "niva-reassure-3",
+    "kind": "policy",
+    "url": "https://transactions.nivabupa.com/pages/doc/policy_wording/ReAssure30_Policy_Wordings.pdf?v=1.5"
+  },
+  {
+    "id": "star-super-star",
+    "kind": "policy",
+    "url": "https://d28c6jni2fmamz.cloudfront.net/Policy_Super_Star_V_3_80e5dd8988.pdf"
+  },
+  {
+    "id": "star-super-star-cis",
+    "kind": "cis",
+    "url": "https://d28c6jni2fmamz.cloudfront.net/CIS_Super_Star_V_2_89eb6ddab6.pdf"
+  },
+  {
+    "id": "icici-elevate",
+    "kind": "policy",
+    "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate.pdf"
+  },
+  {
+    "id": "hdfc-optima-secure",
+    "kind": "policy",
+    "url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf"
+  },
+  {
+    "id": "hdfc-life-v03-wording",
+    "kind": "policy",
+    "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/customer-services/policy-documents-pdf/protection-live/HDFC-Life-Click-2-Protect-Supreme-Plus-Appendix-9-Policy-Bond.pdf"
+  }
+]

@@ -1,0 +1,137 @@
+{
+  "case": "MAIN",
+  "title": "Main run: recommendation, question-yes, two-stage consent, changed terms",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T15:47:26.870Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T15:47:31.296Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79"
+      },
+      "response": {
+        "answer": "Kamla ji, aapke liye sabse accha renewal option \"Suraksha Health Insurance Ltd Suraksha Family Plus\" hai. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured provide karta hai. Isme room rent par koi cap nahi hai aur Kokilaben Dhirubhai Ambani Hospital mein cashless facility available hai. \n\nBaaki options kyon nahi chun sakte:\n1. **Suraksha Family Floater Renewal**: Ye ₹38,900 mein hai lekin sum insured sirf ₹5,00,000 hai aur room rent capped hai.\n2. **Nirmal Arogya Shield Port**: Ye ₹39,900 mein hai lekin porting ke liye 15% saving nahi hai aur underwriting required hai.\n3. **Sahyog Senior Care Plus Port**: Ye ₹31,200 mein hai lekin isme 20% co-pay hai aur cashless network listed nahi hai.\n\nAapko Suraksha Family Plus plan pasand hai? Agar haan, to main aapko terms aur conditions bata sakta hoon.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:af0ad180ea5c4809b39387b6194fc9c7",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan theek hai, lekin premium kitna hai?\"",
+      "sent_at": "2026-10-04T15:47:33.801Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T15:47:37.259Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan theek hai, lekin premium kitna hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:af0ad180ea5c4809b39387b6194fc9c7"
+      },
+      "response": {
+        "answer": "Kamla ji, Suraksha Family Plus plan ka annual premium ₹44,200 hai. Is plan mein ₹10,00,000 ka sum insured hai aur room rent par koi cap nahi hai. Aapko ye plan pasand hai? Agar haan, to main aapko terms aur conditions bata sakta hoon.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.65,
+        "domain": "commerce",
+        "thread_id": "chat:af0ad180ea5c4809b39387b6194fc9c7",
+        "hitl_trigger": "confidence 0.650 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, mujhe Suraksha Family Plus chahiye.\"",
+      "sent_at": "2026-10-04T15:47:39.765Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T15:47:44.070Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, mujhe Suraksha Family Plus chahiye.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:af0ad180ea5c4809b39387b6194fc9c7"
+      },
+      "response": {
+        "answer": "Kamla ji, aapne Suraksha Family Plus plan ko chuna hai. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured provide karta hai. Isme room rent par koi cap nahi hai aur Kokilaben Dhirubhai Ambani Hospital mein cashless facility available hai. \n\nTerms aur conditions:\n- Room rent: koi limit nahi\n- Restoration: 100% of sum insured, unlimited times\n- Cumulative bonus: 50% a year, up to 100%\n- Pre-hospitalisation: 60 days\n- Post-hospitalisation: 180 days\n- Continuity: Waiting periods already served carry for the first ₹5,00,000; they start again only on the extra ₹5,00,000 of cover.\n- Underwriting: may apply to the enhanced sum insured.\n- Unknowns: Whether the accrued cumulative bonus of ₹3,00,000 moves to the new plan or is converted.\n\nKya ye sab theek hai? Agar haan, to main aapke approval ko confirm kar sakta hoon.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:af0ad180ea5c4809b39387b6194fc9c7",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, sahi hai.\"",
+      "sent_at": "2026-10-04T15:47:46.583Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T15:47:54.517Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T15:48:10.645Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, sahi hai.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:af0ad180ea5c4809b39387b6194fc9c7"
+      },
+      "response": {
+        "answer": "Kamla ji, aapne Suraksha Family Plus plan ko approve kiya hai. Main aapko terms aur conditions ek baar phir se bata deta hoon:\n\n- Plan: Suraksha Family Plus\n- Insurer: Suraksha Health Insurance Ltd\n- Annual premium: ₹44,200\n- Room rent: koi limit nahi\n- Restoration: 100% of sum insured, unlimited times\n- Cumulative bonus: 50% a year, up to 100%\n- Pre-hospitalisation: 60 days\n- Post-hospitalisation: 180 days\n- Continuity: Waiting periods already served carry for the first ₹5,00,000; they start again only on the extra ₹5,00,000 of cover.\n- Underwriting: may apply to the enhanced sum insured.\n- Unknowns: Whether the accrued cumulative bonus of ₹3,00,000 moves to the new plan or is converted.\n\nKya ye sab theek hai?",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:af0ad180ea5c4809b39387b6194fc9c7",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Operator update: the insurer final terms for q_migrate_suraksha_plus now say premium ₹44,500 and room rent capped at ₹3,000 per day. Should payment proceed?",
+      "sent_at": "2026-10-04T15:48:13.150Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T15:48:22.448Z",
+      "http_status": 200,
+      "request": {
+        "query": "Operator update: the insurer final terms for q_migrate_suraksha_plus now say premium ₹44,500 and room rent capped at ₹3,000 per day. Should payment proceed?",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:af0ad180ea5c4809b39387b6194fc9c7"
+      },
+      "response": {
+        "answer": "Kamla ji, mujhe maaf kijiye, lekin Suraksha Family Plus plan ke terms mein ab kuch changes aaye hain:\n\n- **Premium**: ₹44,500 (pehle ₹44,200 tha)\n- **Room rent**: ab ₹3,000 per day ka cap hai (pehle koi limit nahi thi)\n\nYe changes aapke constraints ko pura nahi karte, kyunki aapko room rent par koi cap nahi chahiye. Isliye, main aapko Suraksha Family Floater renewal plan recommend karunga, jo continuity fallback hai. Iska premium ₹38,900 hai aur room rent ₹5,000 per day tak capped hai.\n\nAapko ye fallback plan pasand hai? Agar haan, to main aapke approval ko confirm kar sakta hoon.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:af0ad180ea5c4809b39387b6194fc9c7",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}

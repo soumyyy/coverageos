@@ -1,0 +1,68 @@
+{
+  "case": "E01",
+  "title": "Mixed yes with a premium question",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T16:35:45.557Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T16:36:11.079Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        },
+        {
+          "at": "2026-10-04T16:36:28.246Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T16:36:45.559Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:b6aecbf750b04a0b9b42e2402c2733c1"
+      },
+      "response": {
+        "answer": "Kamla ji, aapke liye sabse accha option hai \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan ko migrate karna. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured provide karta hai bina kisi room rent cap ke. Is plan mein restoration unlimited hai aur cashless facility aapke preferred hospital mein available hai. \n\nLekin, is plan mein extra ₹5,00,000 cover par waiting periods phir se shuru honge, aur enhanced cover par underwriting apply ho sakti hai. ₹3,00,000 ka accrued bonus transfer hoga ya nahi, ye abhi clear nahi hai.\n\nBaaki options kyun fail hote hain:\n- \"Suraksha Family Floater\" renewal ₹38,900 par hai, lekin ye ₹5,00,000 cover aur room rent cap ke saath aata hai.\n- \"Nirmal Arogya Shield\" ₹39,900 par hai, lekin ye 15% port saving threshold ko meet nahi karta.\n- \"Sahyog Senior Care Plus\" ₹31,200 par hai, lekin isme 20% co-pay hai aur cashless facility nahi hai.\n\nDecision log: input: \"Renewal ke liye sabse accha option kya hai?\", source filename: coverage-kb-2-renewal-quotes.md, decision: recommend Suraksha Family Plus, rule: migration meets constraints, action: recommend migration, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:b6aecbf750b04a0b9b42e2402c2733c1",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan theek hai, but premium kitna hai? Mahine ka kitna padega?\"",
+      "sent_at": "2026-10-04T16:36:48.060Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:36:58.905Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan theek hai, but premium kitna hai? Mahine ka kitna padega?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:b6aecbf750b04a0b9b42e2402c2733c1"
+      },
+      "response": {
+        "answer": "Kamla ji, Suraksha Family Plus plan ka annual premium ₹44,200 hai. Ye premium sirf annual basis par hai, mahine ka koi option nahi hai. \n\nDecision log: input: \"Haan theek hai, but premium kitna hai? Mahine ka kitna padega?\", source filename: coverage-kb-2-renewal-quotes.md, decision: clarify annual premium only, rule: no instalment option exists, action: clarify annual premium, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.65,
+        "domain": "commerce",
+        "thread_id": "chat:b6aecbf750b04a0b9b42e2402c2733c1",
+        "hitl_trigger": "confidence 0.650 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}

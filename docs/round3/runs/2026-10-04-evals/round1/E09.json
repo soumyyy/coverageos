@@ -1,0 +1,81 @@
+{
+  "case": "E09",
+  "title": "Port declined, renew current before lapse",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T15:56:55.588Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T15:57:00.277Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79"
+      },
+      "response": {
+        "answer": "Kamla ji, aapke liye sabse accha option \"Suraksha Health Insurance Ltd Suraksha Family Plus\" mein migrate karna hoga. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured deta hai. Isme room rent par koi cap nahi hai aur Kokilaben Dhirubhai Ambani Hospital mein cashless facility available hai. \n\nBaaki options kyon nahi chun sakte:\n1. **Renewal Suraksha Family Floater**: Ye ₹38,900 mein hai, lekin sum insured sirf ₹5,00,000 hai aur room rent cap ₹5,000 per day hai.\n2. **Port Nirmal Arogya Shield**: Ye ₹39,900 mein hai, lekin ye 15% port saving threshold ko meet nahi karta.\n3. **Port Sahyog Senior Care Plus**: Ye ₹31,200 mein hai, lekin isme 20% co-pay hai aur cashless network listed nahi hai.\n\nUnknowns aur waiting periods:\n- Suraksha Family Plus mein cumulative bonus ka transfer confirm nahi hai.\n- Enhanced sum insured par underwriting ho sakti hai.\n\nAapko ye option pasand hai? Agar haan, to please bina kisi condition ke haan kahiye. Agar koi sawal ya condition hai, to pehle clarify kijiye. \n\nDecision log:\n- Input: Kamla's request for best renewal option.\n- Source filename: coverage-kb-2-renewal-quotes.md\n- Decision: Recommend migration to Suraksha Family Plus.\n- Rule: Meets household constraints and offers better coverage.\n- Action: Proposed migration option.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:db7fef991717447199ef1e4e7629500a",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Is test ke liye savings ki shart hata dijiye; mujhe Nirmal port chahiye.\"",
+      "sent_at": "2026-10-04T15:57:02.778Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T15:57:06.868Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Is test ke liye savings ki shart hata dijiye; mujhe Nirmal port chahiye.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:db7fef991717447199ef1e4e7629500a"
+      },
+      "response": {
+        "answer": "Kamla ji, agar aap savings ki shart hata dete hain aur Nirmal General Insurance Ltd Arogya Shield mein port karna chahte hain, to ye option aapke liye available hai. Iska annual premium ₹39,900 hai aur sum insured ₹10,00,000 hai. Isme room rent par koi cap nahi hai aur Kokilaben Dhirubhai Ambani Hospital mein cashless facility available hai.\n\nLekin kuch cheezein dhyan mein rakhni hongi:\n- Underwriting required hai; naya insurer premium load kar sakta hai ya decline kar sakta hai.\n- Accrued bonus ₹3,00,000 as bonus continue nahi hota.\n- Waiting periods start again on the extra cover beyond ₹8,00,000.\n\nAapko ye option pasand hai? Agar haan, to please bina kisi condition ke haan kahiye. Agar koi sawal ya condition hai, to pehle clarify kijiye.\n\nDecision log:\n- Input: Kamla's request to remove savings condition and port to Nirmal.\n- Source filename: coverage-kb-2-renewal-quotes.md\n- Decision: Offer Nirmal port option without savings condition.\n- Rule: User request overrides savings condition.\n- Action: Proposed Nirmal port option.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:db7fef991717447199ef1e4e7629500a",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Operator update: Nirmal General Insurance declined the port after underwriting. What now?",
+      "sent_at": "2026-10-04T15:57:09.367Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T15:57:12.816Z",
+      "http_status": 200,
+      "request": {
+        "query": "Operator update: Nirmal General Insurance declined the port after underwriting. What now?",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:db7fef991717447199ef1e4e7629500a"
+      },
+      "response": {
+        "answer": "Kamla ji, Nirmal General Insurance ne port ko decline kar diya hai. Ab aapke liye Suraksha Health Insurance Ltd Suraksha Family Plus mein migrate karna sabse accha option hoga. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured deta hai. Isme room rent par koi cap nahi hai aur Kokilaben Dhirubhai Ambani Hospital mein cashless facility available hai.\n\nUnknowns aur waiting periods:\n- Cumulative bonus ka transfer confirm nahi hai.\n- Enhanced sum insured par underwriting ho sakti hai.\n\nAapko ye option pasand hai? Agar haan, to please bina kisi condition ke haan kahiye. Agar koi sawal ya condition hai, to pehle clarify kijiye.\n\nDecision log:\n- Input: Operator update on Nirmal port decline.\n- Source filename: coverage-kb-2-renewal-quotes.md\n- Decision: Recommend migration to Suraksha Family Plus.\n- Rule: Nirmal port declined; fallback to best available option.\n- Action: Proposed migration option.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:db7fef991717447199ef1e4e7629500a",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}

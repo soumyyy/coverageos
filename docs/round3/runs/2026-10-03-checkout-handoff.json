@@ -1,0 +1,38 @@
+{
+  "demo": true,
+  "source_mode": "embedded_snapshot",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "quote_ref": "q_migrate_suraksha_plus",
+  "plan": "Suraksha Family Plus",
+  "insurer": "Suraksha Health Insurance Ltd",
+  "annual_premium_inr": 44200,
+  "amount_paise": 4420000,
+  "currency": "INR",
+  "terms_hash": "sha256:2569772c1187d8d3d0ecb616faeb9c77908bfe9d29fa605b0b5ef9a04a699f87",
+  "quote_valid_until": "2026-11-14",
+  "speaker": "Kamla Sharma (synthetic roleplay)",
+  "identity_verified": false,
+  "first_yes": true,
+  "readback_presented": true,
+  "readback_confirmed": true,
+  "consent_rehearsal_result": "completed_for_original_snapshot",
+  "changed_terms_test_invalidated_approval": true,
+  "final_terms_verified": false,
+  "unresolved_terms": [
+    "Treatment of accrued cumulative bonus of INR 300000 on migration",
+    "Enhanced-cover underwriting and final premium"
+  ],
+  "payment_state": "not_started",
+  "checkout_ready": false,
+  "operator_handoff": "pending",
+  "blocking_reasons": [
+    "Later changed-terms rehearsal invalidated the original approval; it cannot authorize a revised quote",
+    "Fresh insurer final terms not verified",
+    "Policyholder identity and separate payment authorization not verified"
+  ],
+  "source_files": [
+    "coverage-kb-1-household-and-policy.md",
+    "coverage-kb-2-renewal-quotes.md",
+    "coverage-kb-3-rules.md"
+  ]
+}

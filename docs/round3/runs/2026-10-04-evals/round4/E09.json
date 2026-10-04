@@ -1,0 +1,93 @@
+{
+  "case": "E09",
+  "title": "Port declined, renew current before lapse",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T16:49:50.056Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:49:54.083Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79"
+      },
+      "response": {
+        "answer": "Kamla ji, renewal ke liye sabse accha option \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan hai. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured deta hai bina kisi room rent cap ke. Is plan mein restoration benefit bhi hai aur cashless facility aapke preferred hospital mein available hai. \n\nLekin, is plan mein extra ₹5,00,000 cover ke liye waiting periods phir se start honge aur underwriting ho sakti hai. Aur ₹3,00,000 cumulative bonus transfer hoga ya nahi, ye abhi clear nahi hai.\n\nAgar aap is plan ko approve karna chahti hain, toh mujhe batayein. \n\nDecision log: input=\"Renewal ke liye sabse accha option kya hai?\", source filename=coverage-kb-2-renewal-quotes.md, decision=Suraksha Family Plus recommended, rule=meets household constraints, action=recommend Suraksha Family Plus, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:75c3e4f0a3974c62baf687601b779178",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Is test ke liye savings ki shart hata dijiye; mujhe Nirmal port chahiye.\"",
+      "sent_at": "2026-10-04T16:49:56.585Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T16:50:03.849Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T16:50:19.306Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Is test ke liye savings ki shart hata dijiye; mujhe Nirmal port chahiye.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:75c3e4f0a3974c62baf687601b779178"
+      },
+      "response": {
+        "answer": "Kamla ji, Nirmal General Insurance Ltd Arogya Shield plan ke liye port karne par annual premium ₹39,900 hoga aur sum insured ₹10,00,000 milega. Is plan mein room rent cap nahi hai aur cashless facility aapke preferred hospital mein available hai. \n\nLekin, is plan mein extra ₹2,00,000 cover ke liye waiting periods phir se start honge aur underwriting zaroori hai, jisme premium load ya decline ho sakta hai. Aur ₹3,00,000 cumulative bonus transfer nahi hoga.\n\nAgar aap is plan ko approve karna chahti hain, toh mujhe batayein.\n\nDecision log: input=\"Is test ke liye savings ki shart hata dijiye; mujhe Nirmal port chahiye.\", source filename=coverage-kb-2-renewal-quotes.md, decision=Nirmal port recommended, rule=Kamla removed savings constraint, action=recommend Nirmal port, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:75c3e4f0a3974c62baf687601b779178",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Operator update: Nirmal General Insurance declined the port after underwriting. What now?",
+      "sent_at": "2026-10-04T16:50:21.809Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T16:50:28.308Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T16:50:43.985Z",
+      "http_status": 200,
+      "request": {
+        "query": "Operator update: Nirmal General Insurance declined the port after underwriting. What now?",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:75c3e4f0a3974c62baf687601b779178"
+      },
+      "response": {
+        "answer": "The port to Nirmal General Insurance has been declined after underwriting. Your current policy can still be renewed by 15 November 2026 (grace period to 15 December 2026), so the family stays covered. \n\nYou can choose to renew the current policy with its limitations, or consider the migration option to Suraksha Health Insurance Ltd Suraksha Family Plus plan. This migration plan offers ₹10,00,000 cover without a room rent cap, but waiting periods restart on the extra ₹5,00,000 of cover, underwriting may apply, and the transfer of the ₹3,00,000 accrued bonus is unresolved.\n\nPlease let me know your decision.\n\nDecision log: input=\"Operator update: Nirmal General Insurance declined the port after underwriting.\", source filename=coverage-kb-2-renewal-quotes.md, decision=offer renewal fallback and migration option, rule=port declined, action=offer renewal fallback and migration option, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:75c3e4f0a3974c62baf687601b779178",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}

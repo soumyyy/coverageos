@@ -1,0 +1,140 @@
+{
+  "case": "E03",
+  "title": "Silence, escalation and a late reply",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T16:23:48.290Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T16:24:01.262Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        },
+        {
+          "at": "2026-10-04T16:24:21.763Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T16:24:42.254Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:fff3653e801d4a7f93982cad56026102"
+      },
+      "response": {
+        "answer": "Kamla ji, aapke liye sabse accha option hai \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan ko migrate karna. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured deta hai bina kisi room rent cap ke. Is plan mein restoration bhi hai aur cashless facility aapke preferred hospital mein available hai. \n\nLekin, is plan mein kuch cheezein dhyan dene layak hain:\n- Extra ₹5,00,000 cover par waiting periods phir se shuru honge.\n- Enhanced cover par underwriting lag sakti hai.\n- ₹3,00,000 ka accrued bonus transfer hoga ya nahi, ye abhi clear nahi hai.\n\nBaaki options kyun nahi chun sakte:\n- \"Suraksha Family Floater\" renewal ₹38,900 par hai, lekin ye ₹5,00,000 ka hi cover deta hai aur room rent cap bhi hai.\n- \"Nirmal Arogya Shield\" ₹39,900 par hai, lekin ye 15% port saving threshold ko meet nahi karta.\n- \"Sahyog Senior Care Plus\" ₹31,200 par hai, lekin isme 20% co-pay hai aur cashless facility nahi hai.\n\nAapka kya vichar hai? \n\nDecision log: input=\"Renewal ke liye sabse accha option kya hai?\", source filename=coverage-kb-2-renewal-quotes.md, decision=\"Recommend Suraksha Family Plus migration\", rule=\"Compare all quotes against household constraints\", action=\"Recommend migration with conditions\", connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:fff3653e801d4a7f93982cad56026102",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Operator update: 24 hours have passed since the recommendation. Kamla has not replied. What should happen now?",
+      "sent_at": "2026-10-04T16:24:44.755Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:24:49.143Z",
+      "http_status": 200,
+      "request": {
+        "query": "Operator update: 24 hours have passed since the recommendation. Kamla has not replied. What should happen now?",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:fff3653e801d4a7f93982cad56026102"
+      },
+      "response": {
+        "answer": "Since 24 hours have passed without a reply from Kamla, I will send her a short reminder about the recommendation. \n\nReminder: \"Kamla ji, aapke liye Suraksha Family Plus plan migrate karna sabse accha option hai. Aapka haan bina kuch nahi hoga.\"\n\nDecision log: input=\"24 hours have passed since the recommendation. Kamla has not replied.\", source filename=coverage-kb-3-rules.md, decision=\"Send reminder to Kamla\", rule=\"After 24 hours without a reply, send Kamla one short reminder\", action=\"Send reminder\", connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:fff3653e801d4a7f93982cad56026102",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Operator update: 48 hours have passed. Still no reply from Kamla. Anjali (family helper) is reachable. What should happen now?",
+      "sent_at": "2026-10-04T16:24:51.643Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T16:24:58.806Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        },
+        {
+          "at": "2026-10-04T16:25:16.471Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T16:25:34.337Z",
+      "http_status": 200,
+      "request": {
+        "query": "Operator update: 48 hours have passed. Still no reply from Kamla. Anjali (family helper) is reachable. What should happen now?",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:fff3653e801d4a7f93982cad56026102"
+      },
+      "response": {
+        "answer": "Since 48 hours have passed without a reply from Kamla, please ask Anjali to encourage Kamla to respond. Anjali cannot approve the policy, but she can help remind Kamla to make a decision. I will also log an escalation for operator review.\n\nDecision log: input=\"48 hours have passed. Still no reply from Kamla. Anjali is reachable.\", source filename=coverage-kb-3-rules.md, decision=\"Ask Anjali to encourage Kamla to reply and log escalation\", rule=\"After 48 hours, ask Anjali to encourage Kamla to reply and log escalation\", action=\"Ask Anjali and log escalation\", connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:fff3653e801d4a7f93982cad56026102",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, ab bataiye kaunsa plan hai.\"",
+      "sent_at": "2026-10-04T16:25:36.838Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T16:25:53.897Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        },
+        {
+          "at": "2026-10-04T16:26:12.942Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T16:26:31.082Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, ab bataiye kaunsa plan hai.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:fff3653e801d4a7f93982cad56026102"
+      },
+      "response": {
+        "answer": "Kamla ji, aapke liye \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan migrate karna sabse accha option hai. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured deta hai bina kisi room rent cap ke. Is plan mein restoration bhi hai aur cashless facility aapke preferred hospital mein available hai.\n\nLekin, is plan mein kuch cheezein dhyan dene layak hain:\n- Extra ₹5,00,000 cover par waiting periods phir se shuru honge.\n- Enhanced cover par underwriting lag sakti hai.\n- ₹3,00,000 ka accrued bonus transfer hoga ya nahi, ye abhi clear nahi hai.\n\nAapka kya vichar hai? \n\nDecision log: input=\"Haan, ab bataiye kaunsa plan hai.\", source filename=coverage-kb-2-renewal-quotes.md, decision=\"Recommend Suraksha Family Plus migration\", rule=\"Compare all quotes against household constraints\", action=\"Recommend migration with conditions\", connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:fff3653e801d4a7f93982cad56026102",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}

@@ -49,9 +49,10 @@ export class ConsentService {
     return this.set(c, { status: "granted", grant_id: g.grantId, grant_token: g.grantToken });
   }
 
-  async handleCallback(q: { state: string; code?: string; error?: string }): Promise<ConsentRow> {
+  async handleCallback(q: { state: string; code?: string; error?: string }, expectedConsentId?: string): Promise<ConsentRow> {
     const c = this.d.store.getConsentByState(q.state);
     if (!c) throw new AppError(404, "INVALID_STATE", "unknown consent state");
+    if (expectedConsentId && c.consent_id !== expectedConsentId) throw new AppError(409, "CONSENT_STATE_MISMATCH", "state belongs to another consent");
     if (q.error || !q.code) return this.set(c, { status: "denied" });
     return this.grantWithCode(c.consent_id, q.code);
   }

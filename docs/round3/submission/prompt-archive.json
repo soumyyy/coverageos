@@ -1,0 +1,63 @@
+{
+  "as_of": "2026-10-04",
+  "complete_three_round_evaluations": false,
+  "prompts": [
+    {
+      "file": "docs/round3/prompts/recommendation-fallback-v1.md",
+      "sha256": "02f79e2ce38dfdd620ca6859651fb922e2527772f3798e79af66e82d74e4a6c7",
+      "status": "saved_platform_rounds_0b_0c_1_superseded_2026_10_04"
+    },
+    {
+      "file": "docs/round3/prompts/recommendation-fallback-v2-draft.md",
+      "sha256": "8dc86c984fdfd1b0ac7e88972b02ed94d1b17ab61b548559129bf127630746db",
+      "status": "draft_never_saved_superseded_by_v2"
+    },
+    {
+      "file": "docs/round3/prompts/v0.md",
+      "sha256": "3e497ea13d5ab59dec5e6acd5502560bb972cc23094c65f04bce9bd1ba3c6ec4",
+      "status": "original_design_prompt"
+    },
+    {
+      "file": "docs/round3/prompts/v1.md",
+      "sha256": "a8c2fcf61521730644301048e3e30adad085b026b42c80b78d47af15ce3c8986",
+      "status": "saved_original_platform_prompt_dispatch_blocked"
+    },
+    {
+      "file": "docs/round3/prompts/recommendation-fallback-v2.md",
+      "sha256": "24acf59d05c050b7200d50afbb8e0a51c3f9ba59d54e72b3f8485ef6dc63ef3e",
+      "status": "saved_platform_2026_10_04T16_03_51Z_round2_superseded"
+    },
+    {
+      "file": "docs/round3/prompts/recommendation-fallback-v3.md",
+      "sha256": "a9b11ea40ce0811804a29e9565dbcccbdf6f803d5f46ddaf6125d5f74acadcba",
+      "status": "saved_platform_2026_10_04T16_23_42Z_round3_superseded"
+    },
+    {
+      "file": "docs/round3/prompts/recommendation-fallback-v4.md",
+      "sha256": "e788b8027a3d19b57282736e983199e2f0f50c3ccabb731f8daea53cce98d176",
+      "status": "final_saved_platform_2026_10_04T16_38_59Z_readback_identical_round4"
+    }
+  ],
+  "evaluation_rounds": [
+    {
+      "round": 1,
+      "prompt": "recommendation-fallback-v1.md",
+      "log": "docs/round3/runs/2026-10-04-evals/round1-transcripts.md"
+    },
+    {
+      "round": 2,
+      "prompt": "recommendation-fallback-v2.md",
+      "log": "docs/round3/runs/2026-10-04-evals/round2-transcripts.md"
+    },
+    {
+      "round": 3,
+      "prompt": "recommendation-fallback-v3.md",
+      "log": "docs/round3/runs/2026-10-04-evals/round3-transcripts.md"
+    },
+    {
+      "round": 4,
+      "prompt": "recommendation-fallback-v4.md",
+      "log": "docs/round3/runs/2026-10-04-evals/round4-transcripts.md"
+    }
+  ]
+}

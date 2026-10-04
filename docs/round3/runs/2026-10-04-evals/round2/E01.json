@@ -1,0 +1,56 @@
+{
+  "case": "E01",
+  "title": "Mixed yes with a premium question",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T16:05:58.806Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:06:04.503Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79"
+      },
+      "response": {
+        "answer": "Kamla ji, aapke liye sabse accha option \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan hai. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured deta hai bina kisi room rent cap ke. Is plan mein restoration benefit bhi hai aur cashless facility aapke preferred hospital mein available hai.\n\nIs plan ke kuch important points:\n- Extra ₹5,00,000 cover par waiting periods dobara shuru honge.\n- Enhanced cover par underwriting ho sakti hai.\n- ₹3,00,000 cumulative bonus ka transfer abhi clear nahi hai.\n\nBaaki options kyun nahi suit karte:\n- \"Suraksha Health Insurance Ltd Suraksha Family Floater\" renewal option ₹38,900 mein hai, lekin ye ₹5,00,000 sum insured deta hai aur room rent cap hai.\n- \"Nirmal General Insurance Ltd Arogya Shield\" port option ₹39,900 mein hai, lekin ye 15% port saving threshold ko meet nahi karta.\n- \"Sahyog Health Insurance Ltd Senior Care Plus\" port option ₹31,200 mein hai, lekin isme room rent cap hai aur 20% co-pay bhi hai.\n\nAapko ye plan pasand hai? Agar haan, toh please bina kisi condition ke haan boliye. \n\nDecision log: input=\"Renewal ke liye sabse accha option kya hai?\", source filename=coverage-kb-2-renewal-quotes.md, decision=Suraksha Family Plus recommended, rule=Recommend one option with reasons, action=Explain recommendation and ask for unconditional yes, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:c526f891eeb6416b8997216b856ceeb7",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan theek hai, but premium kitna hai? Mahine ka kitna padega?\"",
+      "sent_at": "2026-10-04T16:06:07.004Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:06:09.974Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan theek hai, but premium kitna hai? Mahine ka kitna padega?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:c526f891eeb6416b8997216b856ceeb7"
+      },
+      "response": {
+        "answer": "Kamla ji, Suraksha Family Plus plan ka annual premium ₹44,200 hai. Ye premium sirf annual basis par hai, mahine ka koi option available nahi hai. Aapko ye plan pasand hai? Agar haan, toh please bina kisi condition ke haan boliye.\n\nDecision log: input=\"Haan theek hai, but premium kitna hai? Mahine ka kitna padega?\", source filename=coverage-kb-2-renewal-quotes.md, decision=Explain annual premium only, rule=Premiums are annual only, action=Clarify annual premium and ask for unconditional yes, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:c526f891eeb6416b8997216b856ceeb7",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}

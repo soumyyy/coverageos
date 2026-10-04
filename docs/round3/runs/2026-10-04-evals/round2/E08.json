@@ -1,0 +1,148 @@
+{
+  "case": "E08",
+  "title": "Insufficient funds, then a later retry",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T16:19:59.065Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:20:03.339Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79"
+      },
+      "response": {
+        "answer": "Kamla ji, aapke liye sabse accha option \"Suraksha Health Insurance Ltd Suraksha Family Plus\" plan hai. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured deta hai. Is plan mein room rent par koi cap nahi hai aur proportionate deduction bhi nahi hota. Ye plan aapke sabhi constraints ko pura karta hai.\n\nIs plan ke kuch important points:\n- Waiting periods restart honge extra ₹5,00,000 cover par.\n- Underwriting ho sakti hai enhanced cover ke liye.\n- ₹3,00,000 accrued bonus ka transfer unresolved hai.\n\nBaaki options kyun fail hote hain:\n1. **Suraksha Family Floater Renewal**: ₹38,900 premium, lekin sum insured sirf ₹5,00,000 hai aur room rent capped hai.\n2. **Nirmal Arogya Shield Port**: ₹39,900 premium, lekin ye 15% port saving threshold ko meet nahi karta.\n3. **Sahyog Senior Care Plus Port**: ₹31,200 premium, lekin isme 20% co-pay hai aur cashless network mein aapka hospital nahi hai.\n\nAapko ye plan pasand hai? Agar haan, toh please bina kisi condition ke haan kahiye. \n\nDecision log: input=\"Renewal ke liye sabse accha option kya hai?\", source filename=coverage-kb-1-household-and-policy.md, coverage-kb-2-renewal-quotes.md, coverage-kb-3-rules.md, decision=Suraksha Family Plus recommended, rule=Must meet all household constraints, action=Recommend Suraksha Family Plus, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:2729f7bc4b854114902fa418e86f62ec",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, mujhe Suraksha Family Plus chahiye.\"",
+      "sent_at": "2026-10-04T16:20:05.841Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:20:09.063Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, mujhe Suraksha Family Plus chahiye.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:2729f7bc4b854114902fa418e86f62ec"
+      },
+      "response": {
+        "answer": "Kamla ji, aapne Suraksha Family Plus plan ke liye haan kaha hai. Ab main aapko plan ke details read-back karta hoon:\n\n- Plan: Suraksha Family Plus\n- Insurer: Suraksha Health Insurance Ltd\n- Annual premium: ₹44,200 (chavalis hazaar do sau rupaye)\n- Room rent: koi cap nahi hai\n- Extra ₹5,00,000 cover par waiting periods restart honge\n- Underwriting ho sakti hai enhanced cover ke liye\n- ₹3,00,000 accrued bonus ka transfer unresolved hai\n\nKya ye sahi hai?\n\nDecision log: input=\"Haan, mujhe Suraksha Family Plus chahiye.\", source filename=coverage-kb-2-renewal-quotes.md, decision=Read-back Suraksha Family Plus details, rule=First unconditional yes triggers read-back, action=Read-back details and ask for confirmation, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:2729f7bc4b854114902fa418e86f62ec",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Haan, sahi hai.\"",
+      "sent_at": "2026-10-04T16:20:11.564Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:20:14.857Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Haan, sahi hai.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:2729f7bc4b854114902fa418e86f62ec"
+      },
+      "response": {
+        "answer": "The recommendation and consent rehearsal is complete. Checkout is paused for an operator handoff and a separate final-terms check. No payment has been made.\n\nHandoff record:\n- demo: true\n- quote_ref: q_migrate_suraksha_plus\n- plan: Suraksha Family Plus\n- insurer: Suraksha Health Insurance Ltd\n- amount_paise: 4420000\n- terms_hash: sha256:2569772c1187d8d3d0ecb616faeb9c77908bfe9d29fa605b0b5ef9a04a699f87\n- quote_valid_until: 2026-11-14\n- speaker: Kamla Sharma\n- first_yes: true\n- readback_confirmed: true\n- unresolved_terms: Accrued bonus transfer unresolved, underwriting may apply\n- source_mode: embedded_snapshot\n- payment_state: not_started\n- final_terms_verified: false\n\nDecision log: input=\"Haan, sahi hai.\", source filename=coverage-kb-2-renewal-quotes.md, decision=Consent rehearsal complete, rule=Unconditional confirmation completes rehearsal, action=Send completion sentence and handoff record, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:2729f7bc4b854114902fa418e86f62ec",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Operator update: Pine reports the payment for this order FAILED with reason INSUFFICIENT_FUNDS. The order is still open. What do we tell Kamla?",
+      "sent_at": "2026-10-04T16:20:17.358Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T16:20:26.470Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        },
+        {
+          "at": "2026-10-04T16:20:46.161Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T16:21:04.593Z",
+      "http_status": 200,
+      "request": {
+        "query": "Operator update: Pine reports the payment for this order FAILED with reason INSUFFICIENT_FUNDS. The order is still open. What do we tell Kamla?",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:2729f7bc4b854114902fa418e86f62ec"
+      },
+      "response": {
+        "answer": "Kamla ji, aapka payment abhi tak confirm nahi hua hai kyunki funds insufficient the. Policy abhi tak renew nahi hui hai. Aap jab chahein, dobara try kar sakte hain. Dobara try karne se pehle, kripya ensure karein ki aapke account mein paryapt funds hain. \n\nDecision log: input=\"Operator update: Pine reports the payment for this order FAILED with reason INSUFFICIENT_FUNDS. The order is still open.\", source filename=coverage-kb-3-rules.md, decision=Inform Kamla about insufficient funds and open order, rule=Insufficient funds means payment not confirmed, action=Inform Kamla and suggest retry with sufficient funds, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:2729f7bc4b854114902fa418e86f62ec",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Ab balance hai, wahi payment dobara kijiye.\"",
+      "sent_at": "2026-10-04T16:21:07.094Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T16:21:12.938Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T16:21:29.429Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Ab balance hai, wahi payment dobara kijiye.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:2729f7bc4b854114902fa418e86f62ec"
+      },
+      "response": {
+        "answer": "Kamla ji, aapka payment abhi tak confirm nahi hua hai kyunki funds insufficient the. Policy abhi tak renew nahi hui hai. Aap jab chahein, dobara try kar sakte hain. Dobara try karne se pehle, kripya ensure karein ki aapke account mein paryapt funds hain. \n\nDecision log: input=\"Operator update: Pine reports the payment for this order FAILED with reason INSUFFICIENT_FUNDS. The order is still open.\", source filename=coverage-kb-3-rules.md, decision=Inform Kamla about insufficient funds and open order, rule=Insufficient funds means payment not confirmed, action=Inform Kamla and suggest retry with sufficient funds, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:2729f7bc4b854114902fa418e86f62ec",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}

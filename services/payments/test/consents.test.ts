@@ -88,4 +88,18 @@ describe("consents (real Grantex via MockAgent)", () => {
     expect(r.statusCode).toBe(200);
     expect(r.json().status).toBe("granted");
   });
+  it("validates returned state against the exact consent before exchanging a manual callback", async () => {
+    const { app, sent } = setup();
+    const c = (await app.inject({ method: "POST", url: "/consents", payload: body() })).json();
+    const invalid = await app.inject({ method: "POST", url: `/consents/${c.consent_id}/callback`, payload: { code: "abc", state: "x".repeat(64) } });
+    expect(invalid.statusCode).toBe(404);
+    expect(sent.token).toBeUndefined();
+    const wrongConsent = await app.inject({ method: "POST", url: "/consents/con_wrong/callback", payload: { code: "abc", state: sent.authorize.state } });
+    expect(wrongConsent.statusCode).toBe(409);
+    expect(sent.token).toBeUndefined();
+    const valid = await app.inject({ method: "POST", url: `/consents/${c.consent_id}/callback`, payload: { code: "abc", state: sent.authorize.state } });
+    expect(valid.statusCode).toBe(200);
+    expect(valid.json().status).toBe("granted");
+    expect(sent.token.code).toBe("abc");
+  });
 });

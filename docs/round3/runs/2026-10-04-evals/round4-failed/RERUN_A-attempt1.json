@@ -1,0 +1,72 @@
+{
+  "case": "RERUN_A",
+  "title": "Rerun A: Kamla refuses",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T16:39:53.112Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:39:57.758Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79"
+      },
+      "response": {
+        "answer": "Kamla ji, renewal ke liye sabse accha option \"Suraksha Family Plus\" plan hai. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured deta hai bina kisi room rent cap ke. Is plan mein restoration benefit bhi hai aur cashless facility aapke preferred hospital mein available hai. \n\nLekin, is plan mein extra ₹5,00,000 cover par waiting periods phir se start honge, aur underwriting ho sakti hai. Accrued cumulative bonus ka transfer abhi clear nahi hai.\n\nAapke current policy ko renew karna bhi ek option hai, lekin wo aapke constraints ko pura nahi karta kyunki usme room rent cap hai aur sum insured ₹10,00,000 se kam hai.\n\nDecision log: input=\"Renewal ke liye sabse accha option kya hai?\", source filename=coverage-kb-2-renewal-quotes.md, decision=Suraksha Family Plus recommended, rule=Recommend best option within constraints, action=Explained best option and constraints, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:e239a97a2689484987df039e0b75e981",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Nahi, mujhe ye naya plan nahi chahiye. Itna mehenga nahi.\"",
+      "sent_at": "2026-10-04T16:40:00.262Z",
+      "infra_retries": [
+        {
+          "at": "2026-10-04T16:40:08.735Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        },
+        {
+          "at": "2026-10-04T16:40:28.901Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        },
+        {
+          "at": "2026-10-04T16:40:57.881Z",
+          "http_status": 200,
+          "note": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inb"
+        }
+      ],
+      "received_at": "2026-10-04T16:40:57.884Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Nahi, mujhe ye naya plan nahi chahiye. Itna mehenga nahi.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:e239a97a2689484987df039e0b75e981"
+      },
+      "response": {
+        "answer": "No agent was able to answer that query. Check that the relevant connector is configured (for example, link Gmail for inbox questions or Tally for GST queries) and that an agent is deployed in the matching domain. Rephrasing the question or picking an agent explicitly from the header bar may also help.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0,
+        "domain": "commerce",
+        "thread_id": "chat:e239a97a2689484987df039e0b75e981",
+        "hitl_trigger": null,
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}

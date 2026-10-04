@@ -1,0 +1,37 @@
+[
+  {
+    "id": "hdfc-optima-secure-current",
+    "product": "my:Optima Secure",
+    "uin": "HDFHLIP26058V082526",
+    "effective_from": "2026-04-02",
+    "discovery_url": "https://www.hdfcergo.com/download/policy-wordings/health",
+    "url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+    "captured_at": "2026-10-03T18:37:14.778239+00:00",
+    "use": "reference_only",
+    "decision_ready": false,
+    "quote_obtained": false,
+    "uin_verification": "checked against official PDF by researcher; confirm against actual policy schedule",
+    "content_type": "application/pdf",
+    "status": "captured",
+    "file": "hdfc-optima-secure-current.pdf",
+    "bytes": 925936,
+    "sha256": "195eb0499db969c6789472e7f87ef1c72da110e2a8c7761ecb5add378fe964c1"
+  },
+  {
+    "id": "niva-reassure-2-current",
+    "product": "ReAssure 2.0",
+    "uin": "NBHHLIP26042V022526",
+    "discovery_url": "https://transaction.nivabupa.com/pages/downloads.aspx",
+    "url": "https://transaction.nivabupa.com/pages/doc/policy_wording/ReAssure-2.0-Policy-Wording.pdf?v=1.5",
+    "captured_at": "2026-10-03T18:37:16.397025+00:00",
+    "use": "reference_only",
+    "decision_ready": false,
+    "quote_obtained": false,
+    "uin_verification": "checked against official PDF by researcher; confirm against actual policy schedule",
+    "content_type": "application/pdf",
+    "status": "captured",
+    "file": "niva-reassure-2-current.pdf",
+    "bytes": 670955,
+    "sha256": "bd00c98a432db2c343736278f2c9c787608a036f6ff4eff406ca920286999e0f"
+  }
+]

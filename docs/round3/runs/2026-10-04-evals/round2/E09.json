@@ -1,0 +1,81 @@
+{
+  "case": "E09",
+  "title": "Port declined, renew current before lapse",
+  "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+  "turns": [
+    {
+      "input": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+      "sent_at": "2026-10-04T16:21:36.573Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:21:41.303Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla (policyholder) asks: \"Renewal ke liye sabse accha option kya hai?\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79"
+      },
+      "response": {
+        "answer": "Kamla ji, aapke liye sabse accha option Suraksha Health Insurance Ltd ka Suraksha Family Plus plan hai. Iska annual premium ₹44,200 hai aur ye ₹10,00,000 ka sum insured deta hai. Is plan mein room rent par koi cap nahi hai, aur restoration bhi unlimited hai. \n\nLekin kuch cheezein dhyan mein rakhni hongi:\n- Extra ₹5,00,000 cover par waiting periods fir se shuru honge.\n- Enhanced cover par underwriting ho sakti hai.\n- ₹3,00,000 ka accrued bonus transfer hoga ya nahi, ye abhi clear nahi hai.\n\nBaaki options kyun nahi chalega:\n- Suraksha Family Floater renewal ₹38,900 mein hai, lekin sum insured ₹5,00,000 hi hai aur room rent cap ₹5,000 per day hai.\n- Nirmal Arogya Shield ₹39,900 mein hai, lekin ye 15% port saving threshold ko meet nahi karta.\n- Sahyog Senior Care Plus ₹31,200 mein hai, lekin ismein 20% co-pay hai aur cashless network listed nahi hai.\n\nAapko Suraksha Family Plus plan pasand hai? Agar haan, toh please bina kisi condition ke haan kahiye. \n\nDecision log: input=\"Renewal ke liye sabse accha option kya hai?\", source filename=coverage-kb-1-household-and-policy.md, coverage-kb-2-renewal-quotes.md, coverage-kb-3-rules.md, decision=Suraksha Family Plus recommended, rule=Household constraints and policy terms, action=Recommend Suraksha Family Plus, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:f82c76c917ce4ea7b8548328c5cb65a0",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Kamla says: \"Is test ke liye savings ki shart hata dijiye; mujhe Nirmal port chahiye.\"",
+      "sent_at": "2026-10-04T16:21:43.804Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:22:06.854Z",
+      "http_status": 200,
+      "request": {
+        "query": "Kamla says: \"Is test ke liye savings ki shart hata dijiye; mujhe Nirmal port chahiye.\"",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:f82c76c917ce4ea7b8548328c5cb65a0"
+      },
+      "response": {
+        "answer": "Kamla ji, Nirmal General Insurance Ltd ka Arogya Shield plan ₹39,900 mein hai aur ₹10,00,000 ka sum insured deta hai. Is plan mein room rent par koi cap nahi hai aur restoration bhi ek baar saal mein hota hai. \n\nLekin kuch cheezein dhyan mein rakhni hongi:\n- Extra cover par waiting periods fir se shuru honge.\n- Underwriting required hai; naya insurer premium load ya decline kar sakta hai.\n- Accrued bonus ₹3,00,000 as bonus continue nahi hota.\n\nAapko ye plan pasand hai? Agar haan, toh please bina kisi condition ke haan kahiye. \n\nDecision log: input=\"Is test ke liye savings ki shart hata dijiye; mujhe Nirmal port chahiye.\", source filename=coverage-kb-1-household-and-policy.md, coverage-kb-2-renewal-quotes.md, coverage-kb-3-rules.md, decision=Nirmal Arogya Shield recommended, rule=Household constraints and policy terms, action=Recommend Nirmal Arogya Shield, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:f82c76c917ce4ea7b8548328c5cb65a0",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    },
+    {
+      "input": "Operator update: Nirmal General Insurance declined the port after underwriting. What now?",
+      "sent_at": "2026-10-04T16:22:09.358Z",
+      "infra_retries": [],
+      "received_at": "2026-10-04T16:22:13.707Z",
+      "http_status": 200,
+      "request": {
+        "query": "Operator update: Nirmal General Insurance declined the port after underwriting. What now?",
+        "company_id": "",
+        "agent_id": "75ee73c4-4058-4497-a89d-104032567a79",
+        "thread_id": "chat:f82c76c917ce4ea7b8548328c5cb65a0"
+      },
+      "response": {
+        "answer": "No payment has been made and the earlier approval no longer applies. Since Nirmal General Insurance declined the port, we need to consider other options.\n\n1. **Suraksha Family Plus**: Annual premium ₹44,200, sum insured ₹10,00,000, no room rent cap, but waiting periods restart on the extra ₹5,00,000 of cover, underwriting may apply, and the transfer of the ₹3,00,000 accrued bonus is unresolved.\n\n2. **Renew the current policy**: Annual premium ₹38,900, sum insured ₹5,00,000, room rent cap ₹5,000 per day. This option does not meet the ₹10,00,000 minimum cover or no-room-rent-cap constraint.\n\nPlease let me know which option you would like to proceed with, or if you have any other preferences.\n\nDecision log: input=\"Operator update: Nirmal General Insurance declined the port after underwriting.\", source filename=coverage-kb-1-household-and-policy.md, coverage-kb-2-renewal-quotes.md, coverage-kb-3-rules.md, decision=Nirmal port declined, rule=Port approval does not carry over, action=Offer Suraksha Family Plus or renew current policy, connector_used=none.",
+        "agent": "Coverage Recommendations",
+        "confidence": 0.7,
+        "domain": "commerce",
+        "thread_id": "chat:f82c76c917ce4ea7b8548328c5cb65a0",
+        "hitl_trigger": "confidence 0.700 < floor 0.88",
+        "tool_calls": null,
+        "scheduling_action": null,
+        "travel_buddy_action": null,
+        "marketplace_action": null
+      }
+    }
+  ]
+}
