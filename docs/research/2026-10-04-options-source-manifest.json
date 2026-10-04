@@ -243,5 +243,22 @@
       "HDFHLIP26058V082526"
     ],
     "file": "hdfc-optima-secure.pdf"
+  },
+  {
+    "id": "hdfc-life-v03-wording",
+    "kind": "policy",
+    "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/customer-services/policy-documents-pdf/protection-live/HDFC-Life-Click-2-Protect-Supreme-Plus-Appendix-9-Policy-Bond.pdf",
+    "discovery_url": "https://www.hdfclife.com/policy-documents",
+    "checked_at": "2026-10-04T08:25:21.418556+00:00",
+    "use": "reference_only",
+    "quote_obtained": false,
+    "status": "captured",
+    "sha256": "2f511e09980b5a7b3fd40b1e81d38b0c720ef93740d16e2405fe28032158e940",
+    "bytes": 1686839,
+    "pages": 66,
+    "detected_uins": [
+      "101N189V03"
+    ],
+    "file": "hdfc-life-v03-wording.pdf"
   }
 ]

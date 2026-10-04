@@ -182,10 +182,10 @@
     "uin": "101N189V03",
     "product_url": "https://www.hdfclife.com/term-insurance-plans/click-2-protect-supreme-plus",
     "checked_on": "2026-10-04",
-    "scope": "Brochure evidence only; obtain the matching V03 contract.",
-    "evidence_status": "brochure_captured",
+    "scope": "Life, Life Plus and Life Goal variants need comparable quotes.",
+    "evidence_status": "wording_captured",
     "notes": [
-      "V03 brochure captured. A matching V03 policy wording has not been captured; older V02 wording must not supply its terms."
+      "Matching V03 policy bond and brochure captured. Selected options and final schedule still require insurer confirmation."
     ],
     "facts": [
       {
@@ -222,6 +222,14 @@
         "capture_status": "captured",
         "sha256": "bae4950f7666def2c1760594ed07c4359338fdf851ae70f17fcd3c3f16bc41b2",
         "pages": 32,
+        "uin_verified_in_capture": true
+      },
+      {
+        "label": "Policy wording — matching V03",
+        "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/customer-services/policy-documents-pdf/protection-live/HDFC-Life-Click-2-Protect-Supreme-Plus-Appendix-9-Policy-Bond.pdf",
+        "capture_status": "captured",
+        "sha256": "2f511e09980b5a7b3fd40b1e81d38b0c720ef93740d16e2405fe28032158e940",
+        "pages": 66,
         "uin_verified_in_capture": true
       }
     ],

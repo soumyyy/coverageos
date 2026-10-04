@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ChangeEvent, useEffect, useRef, useState } from "react";
 import { PolicyOptions } from "./policy-options";
+import { ReviewedComparison } from "./reviewed-comparison";
 import {
   axisWithdrawalSource,
   isWithdrawnAxisVersion,
@@ -44,6 +45,8 @@ const labels: Record<string, string> = {
   provider: "Insurer",
   product: "Product",
   uin: "Product UIN",
+  variant: "Variant / benefit option",
+  exclusions: "Exclusions / loadings",
   illustrated_on: "Document / illustration date",
   quote_valid_until: "Quote validity date",
   cover: "Cover amount (₹)",
@@ -62,6 +65,8 @@ const common = [
   "provider",
   "product",
   "uin",
+  "variant",
+  "exclusions",
   "cover",
   "premium_first",
   "premium_later",
@@ -252,6 +257,16 @@ export function OnboardingApp({
                 [key]: { value, page: null, status: "user_entered" },
               },
             },
+      ),
+    );
+    invalidate();
+  }
+  function classifyDocument(id: string, value: string) {
+    setDocs((previous) =>
+      previous.map((doc) =>
+        doc.id === id
+          ? { ...doc, document_type: value, confirmed: false }
+          : doc,
       ),
     );
     invalidate();
@@ -676,6 +691,28 @@ export function OnboardingApp({
                       ? "Benefit illustration: premiums and benefits shown at preparation time. Issuance, eligibility and current quote validity are not confirmed."
                       : "Confirm whether this is an issued policy, renewal or offer using the original document. The reader does not establish policy status."}
                   </p>
+                  {!doc.sample && (
+                    <label className="onboard-document-type">
+                      <span>Document type · your review</span>
+                      <select
+                        aria-label={`Document type for ${doc.label}`}
+                        value={doc.document_type}
+                        onChange={(e) =>
+                          classifyDocument(doc.id, e.target.value)
+                        }
+                      >
+                        <option value="unclassified">Not confirmed</option>
+                        <option value="existing_policy">
+                          Existing issued policy
+                        </option>
+                        <option value="benefit_illustration">
+                          Benefit illustration
+                        </option>
+                        <option value="quote">Dated insurer quote</option>
+                        <option value="renewal_offer">Renewal offer</option>
+                      </select>
+                    </label>
+                  )}
                   <div className="onboard-field-grid">
                     {factKeys(kind).map((key) => (
                       <label key={key}>
@@ -734,6 +771,20 @@ export function OnboardingApp({
                 </button>
               </section>
             </>
+          )}
+          {step === 3 && reviewed && (
+            <div hidden={showOptions}>
+              <ReviewedComparison
+                key={kind}
+                kind={kind}
+                docs={active}
+                onChoose={(id) => {
+                  setChosen(id);
+                  setSavedDecision(false);
+                  setDecisionAck(false);
+                }}
+              />
+            </div>
           )}
           {!showOptions && step === 3 && (
             <>
@@ -805,10 +856,13 @@ export function OnboardingApp({
                         </dt>
                         <dd>{money(doc.fields.cover?.value)}</dd>
                       </div>
-                      {(kind === "life"
-                        ? ["term_years", "pay_years", "riders"]
-                        : ["room", "copay", "waiting", "network"]
-                      ).map((key) => (
+                      {[
+                        "variant",
+                        "exclusions",
+                        ...(kind === "life"
+                          ? ["term_years", "pay_years", "riders"]
+                          : ["room", "copay", "waiting", "network"]),
+                      ].map((key) => (
                         <div key={key}>
                           <dt>{labels[key].replace(/ \(.*\)/, "")}</dt>
                           <dd>

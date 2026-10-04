@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ProviderDirectory } from "./provider-directory";
 import {
   evidenceLabels,
   policyOptions,
@@ -83,6 +84,7 @@ export function PolicyOptions({
         entire Indian market. Public documents describe products; your price,
         eligibility and availability need a fresh insurer quote.
       </section>
+      <ProviderDirectory kind={kind} />
       <div className="policy-library-toolbar">
         <p>
           <strong>

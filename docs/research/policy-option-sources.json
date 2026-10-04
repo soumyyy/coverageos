@@ -78,5 +78,10 @@
     "id": "hdfc-optima-secure",
     "kind": "policy",
     "url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf"
+  },
+  {
+    "id": "hdfc-life-v03-wording",
+    "kind": "policy",
+    "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/customer-services/policy-documents-pdf/protection-live/HDFC-Life-Click-2-Protect-Supreme-Plus-Appendix-9-Policy-Bond.pdf"
   }
 ]

@@ -98,10 +98,10 @@ test("source gaps and current UINs remain visible instead of fabricating contrac
 }) => {
   await page.goto("/options");
   await page.getByLabel("Filter product evidence").selectOption("wording");
-  await expect(page.locator(".policy-reference")).toHaveCount(3);
-  await page.getByLabel("Filter product evidence").selectOption("pending");
-  await expect(page.locator(".policy-reference")).toHaveCount(2);
+  await expect(page.locator(".policy-reference")).toHaveCount(4);
   await expect(page.getByText("UIN 101N189V03", { exact: true })).toBeVisible();
+  await page.getByLabel("Filter product evidence").selectOption("pending");
+  await expect(page.locator(".policy-reference")).toHaveCount(1);
   await expect(page.getByText("UIN 105N205V07", { exact: true })).toBeVisible();
   await expect(page.getByText(/direct download was rejected/)).toBeVisible();
   await page.getByRole("button", { name: "Health insurance" }).click();
@@ -163,4 +163,34 @@ test("phone comparison scrolls inside its table without widening the page", asyn
   await expect(
     page.getByRole("region", { name: /Scroll shortlisted/ }),
   ).toContainText("0–50%");
+});
+
+test("provider discovery is searchable and does not become a quote", async ({
+  page,
+}) => {
+  await page.goto("/options");
+  await page
+    .getByText("Browse the broader provider directory", { exact: true })
+    .click();
+  await expect(page.locator(".provider-directory-list li")).toHaveCount(26);
+  await page.getByLabel("Search provider names").fill("Bandhan");
+  await expect(page.locator(".provider-directory-list li")).toHaveCount(1);
+  await expect(page.locator(".provider-directory")).toContainText(
+    "offer not verified",
+  );
+  await page.getByLabel("Search provider names").fill("");
+  await page.getByRole("button", { name: "Health insurance" }).click();
+  await expect(page.locator(".provider-directory-list li")).toHaveCount(34);
+  await expect(page.locator(".provider-directory-list")).not.toContainText(
+    "SCOR",
+  );
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBeTruthy();
+  await expect(
+    page.getByRole("button", { name: /04.*Compare cover/ }),
+  ).toBeDisabled();
 });
