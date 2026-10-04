@@ -1,4 +1,5 @@
-import { OnboardingApp } from "@/components/onboarding-app";
+import { FamilyHome } from "@/components/family-home";
+
 export default function Home() {
-  return <OnboardingApp />;
+  return <FamilyHome />;
 }

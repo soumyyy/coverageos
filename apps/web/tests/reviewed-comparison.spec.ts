@@ -18,7 +18,7 @@ test("two reviewed offers reach the real comparison service without sending bene
       },
     });
   });
-  await page.goto("/");
+  await page.goto("/documents");
   await page.getByRole("button", { name: "Start with life insurance" }).click();
   await page.getByRole("checkbox", { name: /I have removed identity/ }).check();
   for (const index of [1, 2]) {
@@ -131,7 +131,7 @@ test("missing facts stay unknown and cross-origin or oversized input is rejected
   page,
   request,
 }) => {
-  await page.goto("/");
+  await page.goto("/documents");
   await page.getByRole("button", { name: "Start with life insurance" }).click();
   await page
     .getByRole("button", { name: /Try a clearly labelled sample/ })

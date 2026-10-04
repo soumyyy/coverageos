@@ -9,7 +9,7 @@ const lifeNames = [
 test("reference shortlists stay separate from quote documents and preserve the journey", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/documents");
   await page.getByRole("button", { name: "Start with life insurance" }).click();
   await page
     .getByRole("button", { name: /Try a clearly labelled sample/ })
@@ -122,7 +122,7 @@ test("source gaps and current UINs remain visible instead of fabricating contrac
 test("withdrawn Axis version triggers a sourced historical-evidence notice", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/documents");
   await page.getByRole("button", { name: "Start with life insurance" }).click();
   await page
     .getByRole("button", { name: /Try a clearly labelled sample/ })

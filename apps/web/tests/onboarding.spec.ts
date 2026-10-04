@@ -4,7 +4,7 @@ for (const kind of ["life", "health"]) {
   test(`${kind}: guided review gates comparison and never authorizes a payment`, async ({
     page,
   }) => {
-    await page.goto("/");
+    await page.goto("/documents");
     if (kind === "health")
       await page.getByRole("button", { name: "Health insurance" }).click();
     await expect(
@@ -62,7 +62,7 @@ for (const kind of ["life", "health"]) {
 test("category switching retains separate documents and does not compare across categories", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/documents");
   await page.getByRole("button", { name: "Start with life insurance" }).click();
   await page
     .getByRole("button", { name: /Try a clearly labelled sample/ })
@@ -95,7 +95,7 @@ test("onboarding fits phone screens", async ({ page }) => {
 test("switching dashboard and policyholder presentation preserves the review session", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/documents");
   await page.getByRole("button", { name: "Start with life insurance" }).click();
   await page
     .getByRole("button", { name: /Try a clearly labelled sample/ })

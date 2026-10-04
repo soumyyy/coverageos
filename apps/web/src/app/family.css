@@ -1,0 +1,109 @@
+/* Family-facing screens. Older tools keep their own scoped layout. */
+.family-app {
+  --family-ink: #2d4336;
+  --family-green: #4a6e55;
+  --family-muted: #6e786c;
+  min-height: 100vh; background: #faf7ef; color: var(--family-ink);
+  font-size: 18px; line-height: 1.55; display: flex; flex-direction: column;
+}
+.family-header { max-width: 1336px; width: 100%; margin: 0 auto; padding: 30px 56px; display: flex; align-items: center; gap: 64px; }
+.family-brand { display: flex; align-items: center; gap: 12px; font-size: 25px; font-weight: 600; letter-spacing: -.9px; color: var(--family-green); }
+.family-nav { display: flex; align-items: center; gap: 32px; margin-left: auto; font-size: 16px; }
+.family-nav a { padding: 9px 0; color: var(--family-muted); }
+.family-nav a[aria-current] { color: var(--family-ink); box-shadow: 0 2px var(--family-green); }
+.family-header-tools { display: flex; align-items: center; gap: 24px; }
+.family-demo { background: #e8ebdf; border-radius: 7px; font-size: 12px; font-weight: 600; padding: 4px 9px; }
+.family-evidence-button { background: transparent; color: var(--family-muted); font-size: 14px; padding: 10px 0; }
+.family-main { max-width: 1224px; width: calc(100% - 112px); margin: 0 auto; flex: 1; padding: 24px 0 12px; }
+.family-kicker { display: block; font-size: 13px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 14px; color: var(--family-green); }
+.family-app h1 { font-size: clamp(38px, 3.5vw, 60px); line-height: 1.12; font-weight: 500; letter-spacing: -2.7px; }
+.family-app h2 { font-weight: 500; letter-spacing: -.8px; font-size: 30px; line-height: 1.22; }
+.family-app h3 { font-weight: 600; font-size: 19px; }
+.family-app p { color: var(--family-muted); }
+.family-button { display: inline-flex; align-items: center; justify-content: center; gap: 28px; min-height: 50px; padding: 13px 24px; border-radius: 12px; background: var(--family-green); color: #fffef8; font-size: 17px; font-weight: 500; text-align: center; }
+.family-button.secondary { background: #e9eddf; color: var(--family-ink); }
+.family-button.light { background: #faf7ef; color: var(--family-ink); }
+.family-button:hover { filter: brightness(.95); }
+.family-welcome { display: flex; align-items: center; justify-content: space-between; margin: 2px 0 38px; }
+.family-welcome p { margin-top: 18px; }
+.family-welcome-art { width: 360px; height: 210px; position: relative; display: flex; align-items: center; justify-content: center; }
+.family-orbit { position: absolute; width: 310px; height: 180px; border: 1px solid #e2e6d7; border-radius: 50%; transform: rotate(-20deg); }
+.family-avatar { flex-shrink: 0; width: 64px; height: 64px; border-radius: 50%; }
+.family-welcome-art .family-avatar { width: 108px; height: 108px; border: 6px solid #faf7ef; z-index: 1; transform: translateY(-14px); }
+.family-welcome-art .suresh { margin-left: -22px; transform: translateY(16px); }
+.family-welcome-art > span { position: absolute; bottom: 3px; font-size: 14px; color: var(--family-muted); }
+.family-members { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px; }
+.family-member-card { background: #fffdf8; padding: 25px 30px 19px; border-radius: 20px; box-shadow: 0 4px 24px #364c3810; }
+.family-member-top { display: flex; align-items: center; gap: 18px; }
+.family-member-top h2 { font-size: 26px; }
+.family-member-top div > span { font-size: 14px; color: var(--family-muted); }
+.family-health-label { margin-left: auto; color: var(--family-green); background: #eff2e7; border-radius: 8px; font-size: 12px; padding: 4px 10px; }
+.family-member-policy { margin: 18px 0; }
+.family-member-policy strong { font-weight: 500; }
+.family-member-policy p { font-size: 15px; margin-top: 2px; }
+.family-renewal { display: flex; align-items: center; gap: 9px; font-size: 15px; }
+.family-renewal strong { font-weight: 500; }
+.family-renewal > span:last-child { margin-left: auto; color: var(--family-muted); font-size: 13px; }
+.family-calendar { font-size: 23px; line-height: 1; color: var(--family-green); }
+.family-member-status { margin-top: 18px; font-size: 15px; color: var(--family-green) !important; }
+.family-member-status span { margin-right: 5px; }
+.family-home-suggestion { background: #52725b; border-radius: 20px; padding: 34px 42px; display: grid; grid-template-columns: 1.4fr 1fr; color: #fffdf3; gap: 48px; }
+.family-home-suggestion .family-kicker { color: #d8e2cc; margin-bottom: 12px; }
+.family-home-suggestion h2 { font-size: 35px; }
+.family-suggestion-copy > p { color: #e1e9d9; font-size: 17px; margin: 14px 0 23px; }
+.family-suggestion-aside { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-left: 50px; }
+.family-suggestion-aside > span { color: #e1e9d9; font-size: 15px; }
+.family-suggestion-aside > strong { font-weight: 500; font-size: 52px; letter-spacing: -2px; line-height: 1.4; }
+.family-suggestion-rule { width: 60px; height: 1px; background: #cadbc180; margin: 17px 0; }
+.family-suggestion-aside p { color: #fffdf3; font-size: 23px; }
+.family-suggestion-aside small { font-size: 15px; color: #e1e9d9; }
+.family-suggestion-aside .family-provisional { font-size: 12px; margin-top: 16px; }
+.family-home-bottom { display: flex; align-items: center; justify-content: space-between; font-size: 16px; padding: 22px 6px; }
+.family-home-bottom p > span { font-size: 23px; margin-right: 8px; color: var(--family-green); }
+.family-home-bottom a { font-weight: 500; }
+.family-footer { width: calc(100% - 112px); max-width: 1224px; margin: 24px auto 0; padding: 16px 0 25px; display: flex; justify-content: space-between; gap: 20px; font-size: 12px; color: var(--family-muted); }
+.family-evidence { position: fixed; inset: 0 0 0 auto; margin: 0; height: 100dvh; max-height: 100dvh; width: min(640px, 100%); max-width: 100%; border: 0; padding: 30px 36px; background: #fffdf8; color: #2d4336; font-size: 17px; line-height: 1.6; }
+.family-evidence::backdrop { background: #1f342c55; backdrop-filter: blur(3px); }
+.family-drawer-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.family-drawer-head .family-kicker { margin: 0; }
+.family-drawer-head button { padding: 5px 12px; font-size: 27px; background: #edf0e4; border-radius: 8px; }
+.family-evidence h2 { font-size: 36px; font-weight: 500; margin: 24px 0 12px; }
+.family-evidence h3 { font-size: 18px; margin: 24px 0 14px; }
+.family-evidence p { color: #6e786c; }
+.family-provenance { background: #f4f4eb; border-radius: 16px; padding: 20px; margin: 24px 0; font-size: 14px; }
+.family-provenance div + div { margin-top: 16px; }
+.family-provenance dt { color: #6e786c; }
+.family-provenance dd { margin: 2px 0 0; }
+.family-provenance code { overflow-wrap: anywhere; font-size: 11px; }
+.family-source-list { display: grid; gap: 8px; }
+.family-source-list button { background: #e9eddf; text-align: left; display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 10px; }
+.family-source { margin-top: 24px; }
+.family-source > p { font-size: 12px; overflow-wrap: anywhere; margin-bottom: 16px; }
+.family-source .source-text { white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; font-size: 14px; background: #f4f4eb; padding: 18px; border-radius: 12px; }
+.family-evidence-history { margin: 24px 0; font-size: 14px; }
+.family-evidence-history summary { cursor: pointer; font-size: 16px; }
+.family-evidence-history p { margin-top: 12px; }
+.family-small { font-size: 13px; margin: 18px 0 !important; }
+@media (min-width: 1600px) { .family-main { padding-top: 32px; } .family-welcome { margin-bottom: 42px; } .family-header { padding-top: 34px; padding-bottom: 34px; } }
+@media (max-width: 900px) { .family-header { padding: 22px 28px; gap: 24px; } .family-nav { gap: 20px; } .family-header-tools { gap: 14px; } .family-main, .family-footer { width: calc(100% - 56px); } .family-welcome-art { width: 230px; } .family-orbit { width: 210px; } .family-home-suggestion { gap: 24px; padding: 30px; } .family-suggestion-aside { padding-left: 12px; } }
+@media (max-width: 600px) {
+  .family-app { font-size: 17px; } .family-header { padding: 20px 22px 10px; flex-wrap: wrap; gap: 16px; } .family-brand { font-size: 24px; } .family-header-tools { margin-left: auto; gap: 15px; } .family-nav { order: 3; width: 100%; margin-left: 0; justify-content: space-between; font-size: 15px; padding-top: 6px; } .family-main { width: calc(100% - 44px); padding-top: 25px; } .family-app h1 { font-size: 40px; letter-spacing: -1.8px; } .family-welcome { margin-bottom: 28px; } .family-welcome-art { display: none; } .family-welcome p { margin-top: 14px; } .desktop-break { display: none; } .family-members { grid-template-columns: 1fr; gap: 16px; margin-bottom: 22px; } .family-member-card { padding: 22px; } .family-member-top { gap: 15px; } .family-member-top h2 { font-size: 24px; } .family-member-policy { margin: 16px 0; } .family-member-policy p { font-size: 14px; } .family-renewal { font-size: 14px; gap: 6px; } .family-renewal > span:last-child { font-size: 12px; } .family-member-status { font-size: 14px; } .family-home-suggestion { grid-template-columns: 1fr; padding: 28px 25px; gap: 30px; } .family-home-suggestion h2 { font-size: 31px; } .family-suggestion-copy > p { font-size: 17px; } .family-suggestion-aside { padding-left: 0; } .family-suggestion-aside > strong { font-size: 46px; } .family-suggestion-rule { margin: 12px 0; } .family-home-bottom { flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px 0; } .family-home-bottom p { font-size: 15px; } .family-footer { width: calc(100% - 44px); flex-direction: column; gap: 5px; font-size: 11px; margin-top: 10px; } .family-evidence { padding: 24px; }
+}
+@media (min-width: 901px) {
+  .family-header { padding-top: 24px; padding-bottom: 24px; }
+  .family-main { padding-top: 18px; }
+  .family-welcome { margin-bottom: 26px; }
+  .family-welcome h1 { font-size: 54px; line-height: 1.08; }
+  .family-welcome .family-kicker { margin-bottom: 10px; }
+  .family-welcome p { margin-top: 14px; font-size: 17px; }
+  .family-welcome-art { height: 185px; }
+  .family-member-card { padding-top: 22px; padding-bottom: 17px; }
+  .family-member-policy { margin: 14px 0; }
+  .family-member-status { margin-top: 14px; }
+  .family-members { margin-bottom: 24px; }
+  .family-home-suggestion { padding-top: 27px; padding-bottom: 27px; }
+  .family-home-suggestion h2 { font-size: 32px; }
+  .family-suggestion-copy > p { margin: 12px 0 18px; }
+  .family-home-bottom { padding: 16px 6px; }
+  .family-footer { margin-top: 8px; padding-top: 10px; padding-bottom: 18px; }
+}
